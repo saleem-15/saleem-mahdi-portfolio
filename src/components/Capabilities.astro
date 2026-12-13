@@ -8,9 +8,10 @@ interface Props {
 const { capabilities } = Astro.props;
 ---
 
-<section class="section" id="capabilities" aria-labelledby="capabilities-heading">
+<section class="section section--tinted" id="capabilities" aria-labelledby="capabilities-heading">
   <div class="container">
     <div class="section-header">
+      <p class="section-tag">{capabilities.sectionEyebrow}</p>
       <h2 id="capabilities-heading" class="section-title">
         {capabilities.sectionTitle}
       </h2>

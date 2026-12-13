@@ -1,12 +1,16 @@
 ---
 import { ArrowDownRight, ArrowUpRight } from '@lucide/astro';
 import type { HeroContent } from '../i18n/types';
+import { MEDIA_BY_ID } from '../data/media-manifest';
 
 interface Props {
   hero: HeroContent;
 }
 
 const { hero } = Astro.props;
+const showcase = hero.showcaseItems
+  .map((item) => ({ item, asset: MEDIA_BY_ID[item.assetId] }))
+  .filter((entry) => entry.asset !== undefined);
 ---
 
 <section class="section section--flush hero" aria-labelledby="hero-heading">
@@ -64,4 +68,30 @@ const { hero } = Astro.props;
       </div>
     </aside>
   </div>
+
+  {
+    showcase.length > 0 && (
+      <div class="container hero-showcase-wrap">
+        <p class="hero-showcase-label">{hero.showcaseLabel}</p>
+        <div class="hero-showcase">
+          {showcase.map(({ item, asset }) => (
+            <a class="hero-phone" href="#work" aria-label={item.alt}>
+              <span class="hero-phone-frame">
+                <img
+                  src={asset.path}
+                  alt={item.alt}
+                  width={asset.width}
+                  height={asset.height}
+                  loading="eager"
+                  decoding="async"
+                  fetchpriority="high"
+                />
+              </span>
+              <span class="hero-phone-title">{item.title}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    )
+  }
 </section>

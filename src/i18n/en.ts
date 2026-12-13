@@ -4,12 +4,12 @@ export const en: PortfolioDictionary = {
   meta: {
     lang: 'en',
     dir: 'ltr',
-    title: 'Saleem Mahdi | Flutter Software Engineer (Mobile & Web)',
+    title: 'Saleem Mahdi | Flutter Developer (Mobile & Web)',
     description:
-      'Flutter Software Engineer specializing in memory-safe media feeds, Clean Architecture (BLoC/GetIt), offline-first caching, and automated GitHub Actions CI/CD for agencies and product teams.',
-    ogTitle: 'Saleem Mahdi | Flutter Software Engineer',
+      'Flutter developer, about two years out of graduation. I build apps that stay stable on modest Android phones, work offline, and are easy for the next developer to pick up. Arabic and English.',
+    ogTitle: 'Saleem Mahdi | Flutter Developer',
     ogDescription:
-      'Production-minded Flutter engineering: zero-OOM video pipelines, Feature-First Clean Architecture, bilingual LTR/RTL apps, and automated CI/CD.',
+      'Flutter apps built on real phones: a video feed that does not crash on 3 GB RAM, a bilingual news app, tests and automated releases on GitHub.',
     localeName: 'English',
     alternateLocaleName: 'العربية',
     skipToContent: 'Skip to main content',
@@ -41,22 +41,22 @@ export const en: PortfolioDictionary = {
     primaryCta: 'Start a conversation',
   },
   hero: {
-    availabilityBadge: 'Available for agency contracts & Flutter roles',
-    eyebrow: 'Software Engineer · Flutter (Mobile & Web)',
+    availabilityBadge: 'Available for new Flutter work · Remote',
+    eyebrow: 'Flutter developer · Mobile & Web',
     name: 'Saleem Mahdi',
-    role: 'Flutter Software Engineer',
-    headline: 'Flutter engineering built for real device limits, offline networks, and clean handover.',
+    role: 'Flutter Developer',
+    headline: 'I build Flutter apps that hold up on real phones.',
     subheadline:
-      'CS/SE graduate building Flutter applications since 2022. I specialize in stabilizing media-heavy feeds on budget Android hardware, structuring modular Clean Architecture codebases, and automating release pipelines for software agencies and remote product teams.',
-    primaryCta: 'Inspect flagship systems',
-    secondaryCta: 'Work together',
+      'I graduated in 2022 and have built Flutter apps since then. The work I keep getting asked for: stopping video-heavy feeds from crashing on phones with 3 GB of RAM, adding offline caching to apps that did not have it, and setting up tests and release pipelines so handing the code over is painless. I work in Arabic and English.',
+    primaryCta: 'See the apps & screenshots',
+    secondaryCta: 'Get in touch',
     credentials: [
       { label: 'Focus', value: 'Flutter (Mobile & Web)' },
-      { label: 'Experience', value: 'Building since 2022 · ~2 yrs post-grad' },
-      { label: 'Core Architectures', value: 'BLoC / Cubit · GetIt · Clean Arch · GetX' },
-      { label: 'Languages', value: 'Arabic (Native RTL) & English (Fluent)' },
+      { label: 'Experience', value: 'Flutter since 2022 · ~2 yrs post-graduation' },
+      { label: 'How I structure apps', value: 'BLoC / Cubit · GetIt · Clean Architecture · GetX' },
+      { label: 'Languages', value: 'Arabic (native) · English (fluent)' },
     ],
-    focusStackLabel: 'Primary Engineering Stack',
+    focusStackLabel: 'Tools I use every week',
     focusStackItems: [
       'Dart 3 / Flutter',
       'BLoC & Cubit',
@@ -66,52 +66,70 @@ export const en: PortfolioDictionary = {
       'GitHub Actions CI/CD',
       'Firebase Auth & Crashlytics',
     ],
+    showcaseLabel: 'Recent work — tap a phone to open the case study',
+    showcaseItems: [
+      {
+        assetId: 'hero-home',
+        title: 'Home feed',
+        alt: 'Home feed of my Instagram-style social app, with stories tray and posts',
+      },
+      {
+        assetId: 'hero-reel',
+        title: 'Reels player',
+        alt: 'Full-screen Reels video player in my Instagram-style social app',
+      },
+      {
+        assetId: 'hero-story',
+        title: 'Story viewer',
+        alt: 'Story viewer with progress bars in my Instagram-style social app',
+      },
+    ],
   },
   positioning: {
-    sectionEyebrow: 'Who I Work With',
-    sectionTitle: 'Built to slot into agency delivery or ship bilingual client products cleanly.',
+    sectionEyebrow: 'Who I work with',
+    sectionTitle: 'Two ways I usually work with people',
     sectionIntro:
-      'Different teams hire a Flutter engineer for different bottlenecks. My work centers on the two failure points that cost teams the most time: unstable runtime behavior on real user devices and tightly coupled codebases that slow down every new feature.',
+      'Most of my experience so far is with software agencies and small product teams in the Gulf and the wider MENA region. If any of this sounds familiar, it is work I have actually done:',
     audiences: [
       {
         id: 'agencies',
-        tag: 'Primary · Software Agencies',
-        title: 'Reliable Flutter capacity for client delivery and codebase rescue',
+        tag: 'Agencies · contract work or extra hands',
+        title: 'Help shipping a client app, or untangling one that keeps breaking',
         summary:
-          'When an agency needs an engineer who can join mid-sprint, audit a fragile prototype, or take ownership of a module without constant supervision, predictable engineering habits matter more than flashy UI.',
+          'I can join a sprint, take a module off your plate, or look into why an app crashes on cheaper Android phones. I keep changes small enough to review quickly, and I add tests around the parts I touch.',
         outcomes: [
-          'Diagnose and eliminate native memory crashes on low-RAM client devices (such as 3 GB Android phones) without degrading UX.',
-          'Retrofit Dio interceptors, OS keychain token storage, and offline caching into existing apps incrementally without requiring a full rewrite.',
-          'Ship reviewable PRs backed by flutter analyze, BLoC/unit tests, and separated GitHub Actions validation workflows.',
+          'Find and fix the memory crashes that show up on 3 GB phones — then show you the scroll test that proves it.',
+          'Add offline caching, secure token storage, and better network error handling to an existing app, in place, without stopping your roadmap for a rewrite.',
+          'Open pull requests that pass flutter analyze and tests in GitHub Actions before you even review them.',
         ],
       },
       {
         id: 'mena-clients',
-        tag: 'Secondary · Gulf / MENA & Remote Teams',
-        title: 'Bilingual Arabic/English apps ready for App Distribution and release',
+        tag: 'Founders & teams · Gulf / MENA, remote',
+        title: 'An Arabic-and-English app, built and handed over properly',
         summary:
-          'For startups and remote teams across the Gulf and MENA region, shipping an app means proper RTL layout behavior, resilient offline states on spotty connections, and clean handover.',
+          'For a new app I build the Flutter side end to end: the screens, the connection to your backend or Firebase, Arabic RTL layout that actually mirrors, and a release build you can put in front of users. You get documented code the next developer can continue with.',
         outcomes: [
-          'Native Arabic (RTL) and English (LTR) execution with runtime language switching and proper bidirectional layout discipline.',
-          'End-to-end integration with REST backends (Laravel Sanctum) or Firebase (Auth, Crashlytics, App Distribution).',
-          'Clear architectural documentation, decision logs, and scoped dependency cleanup so future developers can onboard fast.',
+          'Arabic (RTL) and English (LTR) in one app, switchable at runtime — tested in both directions, not just translated.',
+          'Works on shaky connections: content shows from the local cache while fresh data loads behind it.',
+          'A handover I would want to receive: short decision notes, a clean dependency tree, and no surprise files.',
         ],
       },
     ],
   },
   capabilities: {
-    sectionEyebrow: 'Technical Capabilities',
-    sectionTitle: 'Architecture, memory safety, and release engineering.',
+    sectionEyebrow: 'What I can do for you',
+    sectionTitle: 'Good at four things. Here is the proof.',
     sectionIntro:
-      'Core systems I design, debug, and maintain across client applications.',
+      'These come up in almost every project below. Each one links back to code you can read on GitHub.',
     stackLabel: 'Tools in active use',
     pillars: [
       {
         id: 'architecture-state',
         code: '01',
-        title: 'Modular Architecture & Concurrency',
+        title: 'Structuring an app so it stays easy to change',
         summary:
-          'Feature-First Clean Architecture separating data, domain, and presentation boundaries, paired with reactive BLoC/Cubit streams and functional Either error handling.',
+          'I split apps into features with clear layers — data, domain, presentation — and use BLoC/Cubit for state. Errors come back as typed values, so a screen never has to guess what went wrong.',
         highlights: [
           'Session-scoped GetIt containers (pushNewScope / popScope) for atomic logout cleanup',
           'bloc_concurrency droppable() pagination and 300ms restartable search debouncing',
@@ -122,9 +140,9 @@ export const en: PortfolioDictionary = {
       {
         id: 'performance-media',
         code: '02',
-        title: 'Media Pipelines & Memory Budgets',
+        title: 'Video and images without the crashes',
         summary:
-          'Lifecycle-safe video and image handling engineered to prevent Android MediaCodec exhaustion and GPU texture bloat under rapid scrolling.',
+          'Phones run out of memory when too many video players stay alive or images decode at full size. I cap both, dispose controllers the moment they leave the screen, and test on a 3 GB phone.',
         highlights: [
           'Ref-counted VideoService with strict Rule of 3 active controller windows',
           'Nullable controller disposal with pending-pause guards against mid-init races',
@@ -135,9 +153,9 @@ export const en: PortfolioDictionary = {
       {
         id: 'offline-security',
         code: '03',
-        title: 'Offline-First Data & Client Security',
+        title: 'Offline support and safe login storage',
         summary:
-          'Local persistence that keeps feeds usable offline while synchronizing silently once connectivity returns, paired with proper credential storage.',
+          'Content saved on the phone shows instantly when the app opens, then refreshes in the background. Login tokens live in the device keychain, never in plain text files.',
         highlights: [
           'Isar async* Stale-While-Revalidate (SWR) streams with flicker-free page patching',
           'Hive-backed local bookmarks and typed OfflineFailure network detection',
@@ -148,9 +166,9 @@ export const en: PortfolioDictionary = {
       {
         id: 'testing-cicd',
         code: '04',
-        title: 'Testing & Automated CI/CD',
+        title: 'Tests and automated releases',
         summary:
-          'Separated validation, tester distribution, and production release pipelines so pull requests stay safe and releases remain repeatable.',
+          'Every pull request runs analysis and tests before merging. Releases are built by GitHub Actions — obfuscated, with crash-report symbols uploaded — so anyone on the team can rebuild them.',
         highlights: [
           'Unit, repository, Dio adapter, and BLoC tests with mockito and bloc_test',
           'PR validation gates running analyze and test without exposing release secrets',
@@ -161,10 +179,10 @@ export const en: PortfolioDictionary = {
     ],
   },
   caseStudies: {
-    sectionEyebrow: 'Flagship Case Studies',
-    sectionTitle: 'Two production-grade Flutter systems inspected down to the service layer.',
+    sectionEyebrow: 'Case studies',
+    sectionTitle: 'Two Flutter apps I built, explained plainly',
     sectionIntro:
-      'Each breakdown below reflects verified code in the repository: the concrete bottleneck, the exact class or pipeline built to fix it, and the trade-offs accepted along the way.',
+      'For each app: what was hard, what I did about it, and how I checked it worked. The source is on GitHub if you want to read the code yourself.',
     labels: {
       role: 'Role',
       scope: 'Project Scope',
@@ -188,17 +206,17 @@ export const en: PortfolioDictionary = {
     projects: [
       {
         id: 'instagram-client',
-        badge: 'Flagship 01 · Performance & Refactoring',
-        title: 'Social Media Architecture (Instagram UI Client)',
-        subtitle: 'Offline-first, memory-bounded social feed and Reels client in Flutter',
-        role: 'Flutter Architecture & Client Engineer',
+        badge: 'App 01 · Fixing crashes on low-end phones',
+        title: 'Instagram-style social app',
+        subtitle: 'A feed-and-Reels app I built to learn how to keep heavy media apps stable on cheap phones',
+        role: 'Flutter client developer',
         scopeNote:
-          'Built the Flutter client alongside backend collaborator Mohammed Al-Ajil, who authored the Laravel / MySQL / Sanctum REST API.',
+          'I built the Flutter app. Mohammed Al-Ajil, a backend developer I worked with, wrote the Laravel / MySQL / Sanctum API it talks to.',
         repoUrl: 'https://github.com/saleem-15/instagram-clone',
         secondaryRepoUrl: 'https://github.com/Mohammed-Alijl/instagram-API',
-        secondaryRepoLabel: 'Collaborator Backend (Laravel)',
+        secondaryRepoLabel: 'Backend by Mohammed Al-Ajil (Laravel)',
         summary:
-          'Started as a prototype with scattered HTTP calls and undisposed video controllers, then refactored incrementally into a memory-safe, offline-capable client. The focus was solving real Android hardware limits (3 GB RAM devices) and blank offline screens without rewriting the app from scratch.',
+          'I built this social feed and Reels app in Flutter, using the Laravel backend above. The first version crashed on phones with little RAM and showed a blank screen when opened offline. Instead of starting over, I fixed it piece by piece: video players that never got disposed, images decoding at full size, and no local cache. It now runs clean through 100+ scrolls on a Samsung A12 with 3 GB of RAM, and the feed opens instantly from local storage.',
         metrics: [
           {
             label: '3 GB RAM Stability',
@@ -288,9 +306,9 @@ export const en: PortfolioDictionary = {
           },
         ],
         engineeringHighlights: [
-          'Incremental legacy refactoring: upgraded networking, token storage, video disposal, and offline caching in-place while keeping existing screens shipping.',
-          'Separated cache budgets: ImageCacheService (200 objects, 7-day TTL) isolated from CustomCacheManager video cache (50 objects, 3-day TTL) so images never evict pre-cached Reels.',
-          'Optimistic like and save mutations with rollback on API failure.',
+          'I upgraded the networking, token storage, video cleanup, and offline cache one piece at a time. The screens already built kept working throughout.',
+          'Images and videos use separate caches (images: 200 files, 7 days; video: 50 files, 3 days) so scrolling photos never pushes out a Reel that is about to play.',
+          'Like and save update instantly on screen, then roll back quietly if the server call fails.',
         ],
         mediaCaptions: [
           {
@@ -402,15 +420,15 @@ export const en: PortfolioDictionary = {
       },
       {
         id: 'nuntium',
-        badge: 'Flagship 02 · Clean Architecture & CI/CD',
-        title: 'Nuntium: Clean Architecture News Client',
-        subtitle: 'Modular BLoC news reader with scoped DI, optimistic sync, and automated releases',
-        role: 'Sole Flutter Engineer (Architecture, Tests, CI/CD)',
+        badge: 'App 02 · Built solo, Arabic + English',
+        title: 'Nuntium — a news reader app',
+        subtitle: 'A bilingual (Arabic/English) news app with bookmarks, tests, and automated releases',
+        role: 'Built it on my own — app, tests, and release setup',
         scopeNote:
-          'Designed, tested, and automated solo in Flutter 3.38 / Dart 3.10 with documented testing and CI trade-off logs.',
+          'Solo project in Flutter 3.38 / Dart 3.10. I kept notes on the testing and CI decisions in the repo (docs/TESTING_DECISIONS.md, docs/CI_DECISIONS.md).',
         repoUrl: 'https://github.com/saleem-15/new_nuntium',
         summary:
-          'A strictly layered Feature-First Clean Architecture news client engineered for long-term maintainability. Every feature isolates data, domain, and presentation behind functional Either<Failure, Success> boundaries, paired with session-scoped dependency injection, BLoC concurrency transformers, unit tests, and a 3-stage GitHub Actions release pipeline.',
+          'A news reader I designed and built on my own to practise structuring a larger Flutter app: features split into data, domain, and presentation layers, each user session cleaned up completely on logout, bookmarks that update instantly and stay in sync between screens, and three GitHub Actions workflows that check, distribute, and release the app. It switches between Arabic (RTL) and English (LTR) at runtime.',
         metrics: [
           {
             label: 'Test Coverage',
@@ -503,9 +521,9 @@ export const en: PortfolioDictionary = {
           },
         ],
         engineeringHighlights: [
-          'Caught and fixed a real BookmarksCubit constructor emission race (using scheduleMicrotask) instead of loosening blocTest assertions.',
-          'Decoupled ErrorHandler from FirebaseCrashlytics behind a CrashReporter interface registered in GetIt for clean unit testing.',
-          'Runtime Arabic (RTL) and English (LTR) switching verified across feeds, bookmarks, and auth flows.',
+          'I caught a real timing bug in BookmarksCubit (it emitted state before listeners were ready) and fixed it with scheduleMicrotask instead of weakening the test.',
+          'Crash reporting sits behind a small CrashReporter interface, so unit tests use a fake instead of Firebase.',
+          'I tested the Arabic/English switch on the feed, bookmarks, and login screens — layout mirrors properly in both.',
         ],
         mediaCaptions: [
           {
@@ -541,81 +559,81 @@ export const en: PortfolioDictionary = {
     ],
   },
   workflow: {
-    sectionEyebrow: 'How I Deliver',
-    sectionTitle: 'Disciplined engineering workflow, accelerated by AI without sacrificing architecture.',
+    sectionEyebrow: 'How I work',
+    sectionTitle: 'How I work on a project',
     sectionIntro:
-      'Speed only helps a client or agency if the code stays readable six months later. My workflow pairs structured architectural boundaries with modern AI-assisted execution.',
+      'Three habits, in order. They are why the code in the projects above is still easy to change a year later.',
     principles: [
       {
         step: '01',
-        title: 'Boundary & Failure-Mode Design First',
+        title: 'Plan for failure first',
         description:
-          'Before writing widgets, I define state lifecycles, dependency scopes, error types (Either or sealed results), and device constraints like decoder or image memory caps.',
+          'Before I write widgets, I decide how state lives and dies, what depends on what, how errors come back to the screen, and what the phone can actually afford in memory. Most bugs I meet later are design questions I skipped here.',
       },
       {
         step: '02',
-        title: 'Incremental Refactoring Over Risky Rewrites',
+        title: 'Fix in small steps',
         description:
-          'When joining an existing app, I isolate the highest-risk failure points first (auth token storage, network error mapping, controller disposal) while keeping features deliverable.',
+          'On an existing app I start with the riskiest part — usually token storage, network errors, or undisposed video controllers — and change one thing at a time. Working screens keep working while I do it.',
       },
       {
         step: '03',
-        title: 'Decision Logs & Reproducible CI Gates',
+        title: 'Write decisions down, automate the checks',
         description:
-          'Non-obvious fixes, test seams, and CI workarounds are documented in the repo alongside automated analyze and test checks so the next engineer never hits the same trap twice.',
+          'Tricky fixes and CI workarounds go into a short note in the repo. Analysis and tests run in GitHub Actions on every pull request, so the next person does not step in the same hole.',
       },
     ],
     aiDelivery: {
-      eyebrow: 'AI-Accelerated Delivery',
-      title: 'Using AI coding agents under strict architectural control',
+      eyebrow: 'AI tools',
+      title: 'How I use AI coding tools',
       summary:
-        'In modern delivery workflows, including AI-directed web builds outside my Flutter work, I use AI tools to accelerate boilerplate, test scaffolding, and repetitive refactors while keeping architectural ownership completely human.',
+        'I use AI tools for boilerplate and test scaffolding — both in Flutter and in web work outside it (this site included). The architecture decisions stay mine, and I review everything a tool generates before it goes in.',
       guardrails: [
         {
-          title: 'Spec-driven prompts before code generation',
+          title: 'A written spec before any code is generated',
           detail:
-            'Models work from explicit layer contracts, naming rules, and edge-case checklists rather than vague feature requests.',
+            'The tool works from layer rules, naming conventions, and an edge-case checklist I wrote — not a vague one-line request.',
         },
         {
-          title: 'Human ownership of state & lifecycles',
+          title: 'I check state and cleanup paths by hand',
           detail:
-            'Every generated BLoC event, GetIt scope boundary, stream subscription, and controller disposal path is reviewed manually.',
+            'Every BLoC event, GetIt scope, stream subscription, and controller disposal the tool produces gets read before merging.',
         },
         {
-          title: 'Automated gates on every change',
+          title: 'Nothing merges on trust',
           detail:
-            'Nothing merges without passing flutter analyze, unit/BLoC tests, and real-device checks for memory and layout direction.',
+            'Changes still have to pass flutter analyze, the test suite, and a run on a real phone before they land.',
         },
       ],
     },
   },
   faq: {
-    sectionEyebrow: 'Engagement & FAQ',
-    sectionTitle: 'Working together with agencies and product teams.',
+    sectionEyebrow: 'Working together',
+    sectionTitle: 'Working with me',
     sectionIntro:
-      'Clear expectations for contract delivery, team integration, and technical scope.',
-    modelsHeading: 'Engagement Models',
+      'Price and timing depend on the app, so I will not quote figures here. These are the questions people ask first, answered straight.',
+    modelsHeading: 'Ways we can work together',
     engagementModels: [
       {
         id: 'agency-reinforcement',
-        title: 'Agency Contract / Team Reinforcement',
-        fit: 'Best for software agencies with active Flutter client backlogs',
+        title: 'Contract work for agencies',
+        fit: 'For agencies with Flutter work in their backlog',
         details:
-          'Plug directly into your Git workflow, Jira/Linear sprints, and PR reviews to deliver features, stabilize legacy modules, or set up CI/CD.',
+          'I join your Git workflow, sprint board, and code reviews. Good fits: shipping features, stabilising a shaky module, or setting up tests and CI where there were none.',
       },
       {
         id: 'project-delivery',
-        title: 'End-to-End Flutter Client Delivery',
-        fit: 'Best for MENA startups & teams pairing Flutter with REST or Firebase',
+        title: 'Building your app end to end',
+        fit: 'For founders in the Gulf/MENA with a REST backend or Firebase',
         details:
-          'Full client implementation from Clean Architecture setup through bilingual LTR/RTL polish, Crashlytics, and App Distribution / store-ready builds.',
+          'I build the Flutter app from the first screen to a distributable build: Arabic/English included, crash reporting wired up, and a handover note for whoever maintains it next.',
       },
       {
         id: 'full-time-remote',
-        title: 'Full-Time / Long-Term Flutter Role',
-        fit: 'Best for product teams hiring a dedicated mobile engineer',
+        title: 'A longer-term remote role',
+        fit: 'For product teams hiring a dedicated Flutter developer',
         details:
-          'Long-term ownership of Flutter architecture, automated test coverage, and release reliability across Android, iOS, and Web.',
+          'Ongoing ownership of the Flutter app — new features, test coverage, and releases — across Android, iOS, and web.',
       },
     ],
     faqHeading: 'Common Questions',
@@ -623,7 +641,7 @@ export const en: PortfolioDictionary = {
       {
         question: 'Can you work inside an existing GetX or legacy codebase, or only greenfield Clean Architecture?',
         answer:
-          'Both. Nuntium is greenfield Feature-First Clean Architecture with BLoC/Cubit and GetIt scopes, while the Instagram UI Client started as a prototype and was refactored incrementally in GetX to add Isar SWR caching, Dio interceptors, OS keychain storage, and zero-OOM video management without breaking existing screens.',
+          'Both. Nuntium started from scratch with Feature-First Clean Architecture, BLoC/Cubit, and GetIt scopes. The Instagram-style social app started as a rough prototype in GetX; I upgraded it in place — Isar offline caching, Dio interceptors, keychain token storage, and the video memory fixes — without breaking the screens that already worked.',
       },
       {
         question: 'How do you handle Arabic RTL and English LTR in production Flutter apps?',
@@ -640,24 +658,34 @@ export const en: PortfolioDictionary = {
         answer:
           'My focus is the Flutter client (mobile and web). I regularly integrate against custom REST APIs (such as collaborating alongside a Laravel Sanctum backend engineer) as well as Firebase Auth, Crashlytics, and App Distribution.',
       },
+      {
+        question: 'How long will my app take?',
+        answer:
+          'Honestly, it depends on the screens and the backend. A focused app — a feed, a list, a login, settings in two languages — is usually a matter of weeks, not months. Tell me what you are picturing and I will break it into milestones with dates I can keep, and flag anything that looks like it will slip before it does.',
+      },
+      {
+        question: 'Can I try your apps before we talk?',
+        answer:
+          'Yes. Scroll to Case Studies above: each app has screenshots and short demos you can play, sized honestly so there are no surprises on mobile data. The full source is on GitHub too. If you would like an installable build to test on your own phone, email me and I will send the latest tester build.',
+      },
+      {
+        question: 'Where do you work, and how do we stay in touch day to day?',
+        answer:
+          'I work remotely and reply in Arabic or English. Send me your timezone, your deadline, and how your team communicates (GitHub, Jira, Linear, Slack — I can fit in), and I will tell you plainly whether I can make your timeline before we agree anything.',
+      },
     ],
   },
   contact: {
     sectionEyebrow: 'Contact',
-    sectionTitle: 'Need a dependable Flutter engineer on your next build?',
+    sectionTitle: 'Tell me about your app',
     sectionSubtitle:
-      'Send a brief note about your codebase, timeline, or open role. I reply promptly in English or Arabic.',
+      'A few lines is plenty: what the app is, where the code stands, and when you need it. I reply in English or Arabic.',
     email: 'saleemmahdi10@gmail.com',
     copyEmailLabel: 'Copy email',
     copiedLabel: 'Email copied',
+    copyFailedLabel: 'Copy did not work here — my email is:',
     emailActionLabel: 'Send email',
     links: [
-      {
-        id: 'email',
-        label: 'Email',
-        handle: 'saleemmahdi10@gmail.com',
-        url: 'mailto:saleemmahdi10@gmail.com',
-      },
       {
         id: 'linkedin',
         label: 'LinkedIn',
@@ -671,13 +699,14 @@ export const en: PortfolioDictionary = {
         url: 'https://github.com/saleem-15',
       },
     ],
-    responseNote: 'Available for remote contracts, agency partnerships, and Flutter engineering roles.',
+    responseNote:
+      'Email is fastest. If you are hiring for a role, a line or two about the team and the codebase helps me reply properly.',
   },
   footer: {
     name: 'Saleem Mahdi',
-    role: 'Software Engineer · Flutter (Mobile & Web)',
-    copyright: '© 2026 Saleem Mahdi. Engineered with verified project metrics.',
-    builtWith: 'Static bilingual Astro build (EN / AR)',
+    role: 'Flutter Developer · Mobile & Web',
+    copyright: '© 2026 Saleem Mahdi. Every number on this page comes from the linked repositories.',
+    builtWith: 'Built with Astro · English / العربية',
     backToTop: 'Back to top',
     localeNote: 'Switch to العربية',
   },

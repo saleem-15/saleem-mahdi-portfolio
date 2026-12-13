@@ -58,9 +58,10 @@ Saleem builds production-minded Flutter clients focused on runtime stability, cl
 - **Aesthetic Direction:** Editorial Technical Craft. Precision-engineered dark slate/obsidian default theme paired with an optional warm architectural light theme (persisted in `localStorage`, zero-flash head initialization).
 - **Color Discipline:** High-contrast neutral surfaces, crisp `1px` hairline structural borders, and an engineering teal/emerald-cyan accent. Avoid generic purple/indigo gradient aesthetics.
 - **Typography:**
-  - English Display: `Space Grotesk`
-  - English Body: `Plus Jakarta Sans`
-  - Arabic Display & Body: `IBM Plex Sans Arabic` (tuned line-height and logical spacing for `:lang(ar)`)
+  - English Display: `Bricolage Grotesque`
+  - English Body: `Public Sans`
+  - Arabic Display & Body: `IBM Plex Sans Arabic` at weight 600 max for headings (tuned line-height and logical spacing for `:lang(ar)`)
+  - Palette: warm ink/paper with a muted clay accent reserved for primary actions and active states (v2, post-review)
   - Technical Tags, Metrics & Symbols: `JetBrains Mono` / `IBM Plex Mono`
 - **LTR / RTL Parity:** Full CSS logical properties (`margin-inline`, `padding-inline`, `inset-inline-start`, `text-align: start`) so `/ar` renders as a native RTL layout rather than a mirrored afterthought. Code symbols, package names, and URLs remain LTR inside RTL prose.
 
@@ -68,8 +69,9 @@ Saleem builds production-minded Flutter clients focused on runtime stability, cl
 
 ## 6. Bilingual Copy & Technical Glossary Decisions
 
-- **English Tone:** Pragmatic senior Flutter engineer speaking to an engineering lead or agency technical director. Short sentences, active verbs, exact symbol/class names where helpful, clear problem-mechanism-outcome structure.
-- **Arabic Tone:** Natural, executive/technical Modern Standard Arabic suited to Gulf and MENA software agencies and founders. Avoid stiff word-for-word translation and overly academic phrasing. Keep industry-standard technical terms (`Flutter`, `BLoC`, `GetIt`, `Isar`, `Hive`, `Dio`, `CI/CD`, `MediaCodec`, `OOM`) in Latin script alongside clear Arabic explanation.
+- **Positioning (v2, post-review):** Honest ~2-years-post-grad Flutter developer. Lead with reliability, execution, and visible proof (real phone screenshots in the hero, playable demos), not senior/architect framing. Projects are named for what they are: an "Instagram-style social app" built to stress-test video/memory on low-end phones, and a solo bilingual news app — never "production-grade systems".
+- **English Tone:** Plain, direct sentences a person would say on a call. No "not X, but Y" contrasts, no forced triads, no staged essay openers. Specifics (device, class, number) over slogans.
+- **Arabic Tone:** Conversational-professional Arabic as a MENA developer actually writes to founders and tech leads — written natively, not translated from English. Banned calques: `أنابيب الوسائط`, `ميزانية الذاكرة`, `سلامة الذاكرة`, `هندسة الإطلاق`, `تهيئة دافئة`, `حارس` for a code guard, `بوابة تحقق لطلبات السحب`, `الوكالات البرمجية`, `المهندس المنفرد`. Inline Latin code tokens in Arabic prose are phrased so they sit mid-sentence followed by Arabic words (no trailing `()`, `[]`, `*` clusters that invert under BiDi); standalone symbols live in isolated `.tech-tag` chips.
 
 ### Canonical EN ↔ AR Technical Glossary
 
@@ -118,14 +120,18 @@ Saleem builds production-minded Flutter clients focused on runtime stability, cl
 ## 7. Personal Touch & Open Decisions for Saleem
 
 ### Bio Tone Options
-1. **Option A — Direct Systems Engineer (Shipped in v1):** Matter-of-fact tone centered on runtime stability, clean module boundaries, memory budgets, and testable delivery. Best fit for agency technical leads and senior hiring managers.
+1. **Option A — Direct Systems Engineer (v1, retired):** Matter-of-fact tone centered on runtime stability, clean module boundaries, memory budgets, and testable delivery. Best fit for agency technical leads and senior hiring managers. Retired in v2: it clashed with the honest ~2-years-post-grad positioning and read as senior cosplay.
 2. **Option B — Agency Delivery Partner:** Emphasizes dropping into existing client repositories, resolving technical debt incrementally, and hitting sprint milestones.
 3. **Option C — Product-Minded Builder:** Balances mobile UX craft and Arabic/English product polish with architectural rigor for direct MENA founders.
+4. **Option D — Honest builder with visible proof (Shipped in v2):** Plain-spoken Flutter developer (~2 yrs post-graduation); headline promise is apps that hold up on real phones; three real phone screenshots sit in the hero; every claim traces to linked repos.
 
 ### Custom Tagline Candidates (EN + AR)
-1. **Candidate 1 (Shipped in v1):**
+1. **Candidate 1 (v1, retired):**
    - EN: `Flutter engineering built for real device limits, offline networks, and clean handover.`
    - AR: `تطوير تطبيقات Flutter بمعايير الإنتاج الفعلية، تحت قيود الأجهزة والشبكات الحقيقية.`
+2. **Candidate 1 (Shipped in v2):**
+   - EN: `I build Flutter apps that hold up on real phones.`
+   - AR: `أبني تطبيقات Flutter تصمد على الهواتف الحقيقية.`
 2. **Candidate 2:**
    - EN: `Memory-safe media pipelines, Clean Architecture, and automated Flutter releases.`
    - AR: `إدارة دقيقة للذاكرة، بنية نظيفة، وخطوط إطلاق مؤتمتة لتطبيقات Flutter.`

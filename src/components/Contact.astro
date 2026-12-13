@@ -13,6 +13,7 @@ const { contact } = Astro.props;
   <div class="container">
     <div class="contact-panel">
       <div class="contact-main">
+        <p class="section-tag">{contact.sectionEyebrow}</p>
         <h2 id="contact-heading" class="section-title">
           {contact.sectionTitle}
         </h2>
@@ -31,6 +32,7 @@ const { contact } = Astro.props;
             data-email={contact.email}
             data-default-label={contact.copyEmailLabel}
             data-copied-label={contact.copiedLabel}
+            data-failed-label={contact.copyFailedLabel}
           >
             <span data-copy-icon aria-hidden="true">
               <Copy size={15} />
@@ -60,7 +62,7 @@ const { contact } = Astro.props;
                 <span class="contact-link-label">{link.label}</span>
                 <span class="contact-link-handle mono">{link.handle}</span>
               </span>
-              <ArrowUpRight size={16} aria-hidden="true" style="color: var(--accent);" />
+              <ArrowUpRight size={16} aria-hidden="true" style="color: var(--text-muted);" />
             </a>
           ))
         }
@@ -77,28 +79,59 @@ const { contact } = Astro.props;
     var email = copyBtn.getAttribute('data-email') || '';
     var defaultLabel = copyBtn.getAttribute('data-default-label') || 'Copy email';
     var copiedLabel = copyBtn.getAttribute('data-copied-label') || 'Copied';
+    var failedLabel = copyBtn.getAttribute('data-failed-label') || 'Copy failed — my email is:';
     var textSpan = copyBtn.querySelector('[data-copy-text]');
     var copyIcon = copyBtn.querySelector('[data-copy-icon]');
     var copiedIcon = copyBtn.querySelector('[data-copied-icon]');
     var liveStatus = document.querySelector('[data-copy-status]');
     var resetTimer = null;
 
-    copyBtn.addEventListener('click', function () {
-      if (!navigator.clipboard) return;
-      navigator.clipboard.writeText(email).then(function () {
-        if (textSpan) textSpan.textContent = copiedLabel;
-        if (copyIcon) copyIcon.setAttribute('hidden', '');
-        if (copiedIcon) copiedIcon.removeAttribute('hidden');
-        if (liveStatus) liveStatus.textContent = copiedLabel;
+    function showSuccess() {
+      if (textSpan) textSpan.textContent = copiedLabel;
+      if (copyIcon) copyIcon.setAttribute('hidden', '');
+      if (copiedIcon) copiedIcon.removeAttribute('hidden');
+      if (liveStatus) liveStatus.textContent = copiedLabel;
 
-        if (resetTimer) clearTimeout(resetTimer);
-        resetTimer = setTimeout(function () {
-          if (textSpan) textSpan.textContent = defaultLabel;
-          if (copiedIcon) copiedIcon.setAttribute('hidden', '');
-          if (copyIcon) copyIcon.removeAttribute('hidden');
-          if (liveStatus) liveStatus.textContent = '';
-        }, 2500);
-      });
+      if (resetTimer) clearTimeout(resetTimer);
+      resetTimer = setTimeout(function () {
+        if (textSpan) textSpan.textContent = defaultLabel;
+        if (copiedIcon) copiedIcon.setAttribute('hidden', '');
+        if (copyIcon) copyIcon.removeAttribute('hidden');
+        if (liveStatus) liveStatus.textContent = '';
+      }, 2500);
+    }
+
+    function showFailure() {
+      // Never a silent no-op: tell the visitor the address they can type.
+      if (liveStatus) liveStatus.textContent = failedLabel + ' ' + email;
+      if (textSpan) textSpan.textContent = failedLabel + ' ' + email;
+    }
+
+    function legacyCopy() {
+      var textarea = document.createElement('textarea');
+      textarea.value = email;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      var ok = false;
+      try {
+        ok = document.execCommand('copy');
+      } catch (e) {
+        ok = false;
+      }
+      document.body.removeChild(textarea);
+      if (ok) showSuccess();
+      else showFailure();
+    }
+
+    copyBtn.addEventListener('click', function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(showSuccess, legacyCopy);
+      } else {
+        legacyCopy();
+      }
     });
   })();
 </script>

@@ -27,13 +27,28 @@ const POSTER_BY_GIF_ID: Record<string, string> = {
   'stories-demo': 'story',
   'quick-peek-demo': 'quick-peek',
   'offline-mode-demo': 'post-on-home-feed',
+  'articles-infinite-scrolling-demo': 'nuntium-articles-poster',
+  'bookmark-article-demo': 'nuntium-bookmark-poster',
+  'change-language-demo': 'nuntium-language-poster',
+  'google-sign-in-demo': 'nuntium-signin-poster',
 };
+
+/** Curated gallery: show the strongest screens instead of dumping all ten. */
+const FEATURED_SCREENSHOT_IDS = new Set([
+  'home',
+  'post-on-home-feed',
+  'reel',
+  'story',
+  'explorer',
+  'profile',
+]);
 
 const uiStrings =
   lang === 'ar'
     ? {
         playDemo: 'تشغيل العرض',
         stopDemo: 'إيقاف العرض',
+        loadingDemo: 'جارٍ تحميل العرض…',
         gifLabel: 'GIF',
         screenLabel: 'لقطة شاشة',
         mbUnit: 'MB',
@@ -41,6 +56,7 @@ const uiStrings =
     : {
         playDemo: 'Play demo',
         stopDemo: 'Stop demo',
+        loadingDemo: 'Loading demo…',
         gifLabel: 'GIF',
         screenLabel: 'Screen',
         mbUnit: 'MB',
@@ -58,6 +74,7 @@ function resolveProjectMedia(captionId: string): MediaAsset | undefined {
 <section class="section" id="work" aria-labelledby="work-heading">
   <div class="container">
     <div class="section-header">
+      <p class="section-tag">{caseStudies.sectionEyebrow}</p>
       <h2 id="work-heading" class="section-title">
         {caseStudies.sectionTitle}
       </h2>
@@ -68,7 +85,11 @@ function resolveProjectMedia(captionId: string): MediaAsset | undefined {
       {
         projects.map((project) => {
           const gifs = project.mediaCaptions.filter((m) => m.kind === 'gif');
-          const screenshots = project.mediaCaptions.filter((m) => m.kind === 'screenshot');
+          const screenshots = project.mediaCaptions.filter(
+            (m) =>
+              m.kind === 'screenshot' &&
+              (project.id !== 'instagram-client' || FEATURED_SCREENSHOT_IDS.has(m.id)),
+          );
           const allProjectMedia = [...gifs, ...screenshots];
 
           return (
@@ -299,6 +320,7 @@ function resolveProjectMedia(captionId: string): MediaAsset | undefined {
                                 data-gif-alt={item.alt}
                                 data-play-label={`${uiStrings.playDemo} (${sizeLabel})`}
                                 data-stop-label={uiStrings.stopDemo}
+                                data-loading-label={uiStrings.loadingDemo}
                               >
                                 <button
                                   type="button"
@@ -560,6 +582,7 @@ function resolveProjectMedia(captionId: string): MediaAsset | undefined {
       var gifAlt = card.getAttribute('data-gif-alt') || '';
       var playLabel = card.getAttribute('data-play-label') || 'Play demo';
       var stopLabel = card.getAttribute('data-stop-label') || 'Stop demo';
+      var loadingLabel = card.getAttribute('data-loading-label') || 'Loading demo…';
       var playIcon = toggleBtn.querySelector('[data-gif-icon-play]');
       var stopIcon = toggleBtn.querySelector('[data-gif-icon-stop]');
       var btnText = toggleBtn.querySelector('[data-gif-btn-text]');
@@ -573,8 +596,28 @@ function resolveProjectMedia(captionId: string): MediaAsset | undefined {
           img.src = gifSrc;
           img.alt = gifAlt;
           img.decoding = 'async';
+          var loader = document.createElement('div');
+          loader.className = 'media-gif-loading';
+          loader.setAttribute('role', 'status');
+          var spinner = document.createElement('span');
+          spinner.className = 'media-gif-spinner';
+          spinner.setAttribute('aria-hidden', 'true');
+          var loaderText = document.createElement('span');
+          loaderText.textContent = loadingLabel;
+          loader.appendChild(spinner);
+          loader.appendChild(loaderText);
+          stage.setAttribute('aria-busy', 'true');
+          img.addEventListener('load', function () {
+            loader.remove();
+            stage.removeAttribute('aria-busy');
+          });
+          img.addEventListener('error', function () {
+            loader.remove();
+            stage.removeAttribute('aria-busy');
+          });
           stage.innerHTML = '';
           stage.appendChild(img);
+          stage.appendChild(loader);
           if (badge) stage.appendChild(badge);
           if (pill) stage.appendChild(pill);
 

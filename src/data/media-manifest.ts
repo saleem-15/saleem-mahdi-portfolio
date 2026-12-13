@@ -227,14 +227,94 @@ export const NUNTIUM_DEMOS: readonly MediaAsset[] = [
 
 export const NUNTIUM_MEDIA: readonly MediaAsset[] = [...NUNTIUM_DEMOS];
 
+/** First-frame posters extracted from the Nuntium GIFs (page ~35%), shown before playback. */
+export const NUNTIUM_POSTERS: readonly MediaAsset[] = [
+  {
+    id: 'nuntium-articles-poster',
+    path: '/media/nuntium/posters/articles-infinite-scrolling-demo.jpg',
+    kind: 'screenshot',
+    project: 'nuntium',
+    fileSizeKb: 45,
+    width: 480,
+    height: 800,
+    defaultAlt: 'Nuntium news feed with article cards',
+  },
+  {
+    id: 'nuntium-bookmark-poster',
+    path: '/media/nuntium/posters/bookmark-article-demo.jpg',
+    kind: 'screenshot',
+    project: 'nuntium',
+    fileSizeKb: 55,
+    width: 480,
+    height: 800,
+    defaultAlt: 'Nuntium article with bookmark action',
+  },
+  {
+    id: 'nuntium-language-poster',
+    path: '/media/nuntium/posters/change-language-demo.jpg',
+    kind: 'screenshot',
+    project: 'nuntium',
+    fileSizeKb: 35,
+    width: 480,
+    height: 800,
+    defaultAlt: 'Nuntium language settings screen',
+  },
+  {
+    id: 'nuntium-signin-poster',
+    path: '/media/nuntium/posters/google-sign-in-demo.jpg',
+    kind: 'screenshot',
+    project: 'nuntium',
+    fileSizeKb: 40,
+    width: 480,
+    height: 800,
+    defaultAlt: 'Nuntium sign-in screen',
+  },
+];
+
+/** Lightweight (540px) phone shots shown directly in the hero. */
+export const HERO_MEDIA: readonly MediaAsset[] = [
+  {
+    id: 'hero-home',
+    path: '/media/hero/home.jpg',
+    kind: 'screenshot',
+    project: 'instagram',
+    fileSizeKb: 83,
+    width: 540,
+    height: 1200,
+    defaultAlt: 'Home feed of the Instagram-style social app',
+  },
+  {
+    id: 'hero-reel',
+    path: '/media/hero/reel.jpg',
+    kind: 'screenshot',
+    project: 'instagram',
+    fileSizeKb: 54,
+    width: 540,
+    height: 1200,
+    defaultAlt: 'Reels player in the Instagram-style social app',
+  },
+  {
+    id: 'hero-story',
+    path: '/media/hero/story.jpg',
+    kind: 'screenshot',
+    project: 'instagram',
+    fileSizeKb: 73,
+    width: 540,
+    height: 1200,
+    defaultAlt: 'Story viewer in the Instagram-style social app',
+  },
+];
+
 export const ALL_MEDIA: readonly MediaAsset[] = [
   ...INSTAGRAM_MEDIA,
   ...NUNTIUM_MEDIA,
 ];
 
-export const MEDIA_BY_ID: Readonly<Record<string, MediaAsset>> = ALL_MEDIA.reduce<
-  Record<string, MediaAsset>
->((acc, asset) => {
+export const MEDIA_BY_ID: Readonly<Record<string, MediaAsset>> = [
+  ...ALL_MEDIA,
+  ...NUNTIUM_POSTERS,
+  ...HERO_MEDIA,
+].reduce<Record<string, MediaAsset>>((acc, asset) => {
   acc[asset.id] = asset;
   return acc;
 }, {});

@@ -12,6 +12,7 @@ const { workflow } = Astro.props;
 <section class="section" id="workflow" aria-labelledby="workflow-heading">
   <div class="container">
     <div class="section-header">
+      <p class="section-tag">{workflow.sectionEyebrow}</p>
       <h2 id="workflow-heading" class="section-title">
         {workflow.sectionTitle}
       </h2>
@@ -36,7 +37,7 @@ const { workflow } = Astro.props;
       </ol>
 
       <aside class="ai-panel" aria-labelledby="ai-delivery-heading">
-        <div style="display: flex; align-items: center; gap: 0.6rem; color: var(--accent);">
+        <div style="display: flex; align-items: center; gap: 0.6rem; color: var(--text-secondary);">
           <ShieldCheck size={18} aria-hidden="true" />
           <span class="audience-tag">{workflow.aiDelivery.eyebrow}</span>
         </div>

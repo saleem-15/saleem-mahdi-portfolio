@@ -45,6 +45,12 @@ export interface CredentialItem {
   value: string;
 }
 
+export interface HeroShowcaseItem {
+  assetId: string;
+  title: string;
+  alt: string;
+}
+
 export interface HeroContent {
   availabilityBadge: string;
   eyebrow: string;
@@ -57,6 +63,8 @@ export interface HeroContent {
   credentials: CredentialItem[];
   focusStackLabel: string;
   focusStackItems: string[];
+  showcaseLabel: string;
+  showcaseItems: HeroShowcaseItem[];
 }
 
 export interface AudienceCard {
@@ -222,6 +230,7 @@ export interface ContactContent {
   email: string;
   copyEmailLabel: string;
   copiedLabel: string;
+  copyFailedLabel: string;
   emailActionLabel: string;
   links: ContactLink[];
   responseNote: string;
