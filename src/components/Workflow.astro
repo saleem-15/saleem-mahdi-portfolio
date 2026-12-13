@@ -1,0 +1,64 @@
+---
+import { ShieldCheck } from '@lucide/astro';
+import type { WorkflowContent } from '../i18n/types';
+
+interface Props {
+  workflow: WorkflowContent;
+}
+
+const { workflow } = Astro.props;
+---
+
+<section class="section" id="workflow" aria-labelledby="workflow-heading">
+  <div class="container">
+    <div class="section-header">
+      <h2 id="workflow-heading" class="section-title">
+        {workflow.sectionTitle}
+      </h2>
+      <p class="section-intro">{workflow.sectionIntro}</p>
+    </div>
+
+    <div class="workflow-grid">
+      <ol class="workflow-steps">
+        {
+          workflow.principles.map((item) => (
+            <li class="workflow-step">
+              <span class="workflow-step-num tabular" aria-hidden="true">
+                {item.step}
+              </span>
+              <div class="workflow-step-content">
+                <h3 class="workflow-step-title">{item.title}</h3>
+                <p class="workflow-step-desc">{item.description}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+
+      <aside class="ai-panel" aria-labelledby="ai-delivery-heading">
+        <div style="display: flex; align-items: center; gap: 0.6rem; color: var(--accent);">
+          <ShieldCheck size={18} aria-hidden="true" />
+          <span class="audience-tag">{workflow.aiDelivery.eyebrow}</span>
+        </div>
+
+        <h3 id="ai-delivery-heading" class="audience-title">
+          {workflow.aiDelivery.title}
+        </h3>
+        <p class="audience-summary" style="font-size: var(--text-sm);">
+          {workflow.aiDelivery.summary}
+        </p>
+
+        <ul class="ai-guardrails">
+          {
+            workflow.aiDelivery.guardrails.map((guardrail) => (
+              <li class="ai-guardrail">
+                <span class="ai-guardrail-title">{guardrail.title}</span>
+                <span class="ai-guardrail-detail">{guardrail.detail}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>

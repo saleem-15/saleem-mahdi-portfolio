@@ -1,0 +1,55 @@
+---
+import { ChevronDown } from '@lucide/astro';
+import type { FaqContent } from '../i18n/types';
+
+interface Props {
+  faq: FaqContent;
+}
+
+const { faq } = Astro.props;
+---
+
+<section class="section" id="faq" aria-labelledby="faq-heading">
+  <div class="container">
+    <div class="section-header">
+      <h2 id="faq-heading" class="section-title">
+        {faq.sectionTitle}
+      </h2>
+      <p class="section-intro">{faq.sectionIntro}</p>
+    </div>
+
+    <div class="engagement-faq-grid">
+      <div>
+        <h3 class="sub-heading">{faq.modelsHeading}</h3>
+        <div class="engagement-list">
+          {
+            faq.engagementModels.map((model) => (
+              <article class="engagement-card">
+                <h4 class="engagement-title">{model.title}</h4>
+                <span class="engagement-fit">{model.fit}</span>
+                <p class="engagement-details">{model.details}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+
+      <div>
+        <h3 class="sub-heading">{faq.faqHeading}</h3>
+        <div class="faq-list">
+          {
+            faq.items.map((item, idx) => (
+              <details class="faq-item" open={idx === 0}>
+                <summary class="faq-summary">
+                  <span>{item.question}</span>
+                  <ChevronDown size={18} class="faq-chevron" aria-hidden="true" />
+                </summary>
+                <p class="faq-answer">{item.answer}</p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

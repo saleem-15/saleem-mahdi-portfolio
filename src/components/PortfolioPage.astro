@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from './Navbar.astro';
+import Hero from './Hero.astro';
+import Positioning from './Positioning.astro';
+import Capabilities from './Capabilities.astro';
+import CaseStudies from './CaseStudies.astro';
+import Workflow from './Workflow.astro';
+import EngagementFaq from './EngagementFaq.astro';
+import Contact from './Contact.astro';
+import Footer from './Footer.astro';
+import type { PortfolioDictionary } from '../i18n/types';
+
+interface Props {
+  dict: PortfolioDictionary;
+}
+
+const { dict } = Astro.props;
+const canonicalPath = dict.meta.lang === 'ar' ? '/ar/' : '/';
+---
+
+<BaseLayout meta={dict.meta} canonicalPath={canonicalPath}>
+  <Navbar nav={dict.nav} homeHref={canonicalPath} />
+
+  <main id="main-content" tabindex="-1">
+    <Hero hero={dict.hero} />
+    <Positioning positioning={dict.positioning} />
+    <Capabilities capabilities={dict.capabilities} />
+    <CaseStudies caseStudies={dict.caseStudies} lang={dict.meta.lang} />
+    <Workflow workflow={dict.workflow} />
+    <EngagementFaq faq={dict.faq} />
+    <Contact contact={dict.contact} />
+  </main>
+
+  <Footer footer={dict.footer} nav={dict.nav} />
+</BaseLayout>

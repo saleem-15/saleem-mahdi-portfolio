@@ -1,0 +1,39 @@
+---
+import { ArrowUp, Globe } from '@lucide/astro';
+import type { FooterContent, NavContent } from '../i18n/types';
+
+interface Props {
+  footer: FooterContent;
+  nav: NavContent;
+}
+
+const { footer, nav } = Astro.props;
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-meta">
+      <p class="footer-copy">
+        <strong>{footer.name}</strong> · {footer.role}
+      </p>
+      <p class="footer-sub">{footer.copyright}</p>
+      <p class="footer-sub">{footer.builtWith}</p>
+    </div>
+
+    <div class="nav-actions">
+      <a
+        class="btn btn--ghost"
+        href={nav.langToggle.targetHref}
+        data-lang-toggle
+        data-base-href={nav.langToggle.targetHref}
+      >
+        <Globe size={15} aria-hidden="true" />
+        <span>{footer.localeNote}</span>
+      </a>
+      <a class="btn btn--secondary" href="#top">
+        <ArrowUp size={15} aria-hidden="true" />
+        <span>{footer.backToTop}</span>
+      </a>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,679 @@
+---
+import {
+  ExternalLink,
+  Layers,
+  Play,
+  Square,
+  Maximize2,
+  X,
+  ChevronLeft,
+  ChevronRight,
+  Check,
+} from '@lucide/astro';
+import type { FlagshipCaseStudiesContent, Locale } from '../i18n/types';
+import { MEDIA_BY_ID, type MediaAsset } from '../data/media-manifest';
+
+interface Props {
+  caseStudies: FlagshipCaseStudiesContent;
+  lang: Locale;
+}
+
+const { caseStudies, lang } = Astro.props;
+const { labels, projects } = caseStudies;
+
+const POSTER_BY_GIF_ID: Record<string, string> = {
+  'home-feed-demo': 'home',
+  'reels-demo': 'reel',
+  'stories-demo': 'story',
+  'quick-peek-demo': 'quick-peek',
+  'offline-mode-demo': 'post-on-home-feed',
+};
+
+const uiStrings =
+  lang === 'ar'
+    ? {
+        playDemo: 'تشغيل العرض',
+        stopDemo: 'إيقاف العرض',
+        gifLabel: 'GIF',
+        screenLabel: 'لقطة شاشة',
+        mbUnit: 'MB',
+      }
+    : {
+        playDemo: 'Play demo',
+        stopDemo: 'Stop demo',
+        gifLabel: 'GIF',
+        screenLabel: 'Screen',
+        mbUnit: 'MB',
+      };
+
+function formatSizeMb(sizeKb: number): string {
+  return `${(sizeKb / 1024).toFixed(1)} ${uiStrings.mbUnit}`;
+}
+
+function resolveProjectMedia(captionId: string): MediaAsset | undefined {
+  return MEDIA_BY_ID[captionId];
+}
+---
+
+<section class="section" id="work" aria-labelledby="work-heading">
+  <div class="container">
+    <div class="section-header">
+      <h2 id="work-heading" class="section-title">
+        {caseStudies.sectionTitle}
+      </h2>
+      <p class="section-intro">{caseStudies.sectionIntro}</p>
+    </div>
+
+    <div class="case-studies-stack">
+      {
+        projects.map((project) => {
+          const gifs = project.mediaCaptions.filter((m) => m.kind === 'gif');
+          const screenshots = project.mediaCaptions.filter((m) => m.kind === 'screenshot');
+          const allProjectMedia = [...gifs, ...screenshots];
+
+          return (
+            <article class="case-study" id={project.id}>
+              <div class="case-study-head">
+                <div class="case-study-title-group">
+                  <span class="case-study-badge">{project.badge}</span>
+                  <h3 class="case-study-title">{project.title}</h3>
+                  <p class="case-study-subtitle">{project.subtitle}</p>
+                  <div class="case-study-links">
+                    <a
+                      class="btn btn--secondary"
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span>{labels.viewRepo}</span>
+                      <ExternalLink size={15} aria-hidden="true" />
+                    </a>
+                    {project.secondaryRepoUrl && project.secondaryRepoLabel && (
+                      <a
+                        class="btn btn--ghost"
+                        href={project.secondaryRepoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <span>{project.secondaryRepoLabel}</span>
+                        <ExternalLink size={14} aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
+                </div>
+
+                <div class="case-study-meta">
+                  <div class="meta-pair">
+                    <span class="meta-label">{labels.role}</span>
+                    <span class="meta-value">{project.role}</span>
+                  </div>
+                  <div class="meta-pair">
+                    <span class="meta-label">{labels.scope}</span>
+                    <span class="meta-value">{project.scopeNote}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="metrics-strip">
+                {project.metrics.map((metric) => (
+                  <div class="metric-cell">
+                    <span class="metric-label">{metric.label}</span>
+                    <span class="metric-value">{metric.value}</span>
+                    <span class="metric-detail">{metric.detail}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div class="tabs-shell" data-tabs-root>
+                <div class="tabs-bar" role="tablist" aria-label={project.title}>
+                  <button
+                    type="button"
+                    role="tab"
+                    class="tab-btn"
+                    id={`${project.id}-tab-overview`}
+                    aria-selected="true"
+                    tabindex="0"
+                    data-tab-target={`${project.id}-panel-overview`}
+                  >
+                    {labels.overviewTab}
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    class="tab-btn"
+                    id={`${project.id}-tab-arch`}
+                    aria-selected="false"
+                    tabindex="-1"
+                    data-tab-target={`${project.id}-panel-arch`}
+                  >
+                    <Layers size={15} aria-hidden="true" />
+                    <span>{labels.architectureTab}</span>
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    class="tab-btn"
+                    id={`${project.id}-tab-media`}
+                    aria-selected="false"
+                    tabindex="-1"
+                    data-tab-target={`${project.id}-panel-media`}
+                  >
+                    <Play size={15} aria-hidden="true" />
+                    <span>
+                      {labels.mediaTab} ({allProjectMedia.length})
+                    </span>
+                  </button>
+                </div>
+
+                {/* Panel 1: Overview & Metrics */}
+                <div
+                  role="tabpanel"
+                  id={`${project.id}-panel-overview`}
+                  aria-labelledby={`${project.id}-tab-overview`}
+                >
+                  <div class="tab-panel-body">
+                    <div class="overview-grid">
+                      <div class="overview-summary">
+                        <p class="overview-prose">{project.summary}</p>
+                        <div class="matrix-cell-foot">
+                          <span class="matrix-stack-label">{labels.stack}</span>
+                          <ul class="tag-cluster">
+                            {project.stack.map((item) => (
+                              <li class="tech-tag">{item}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
+
+                      <div class="highlights-box">
+                        <h4 class="highlights-title">{labels.highlightsHeading}</h4>
+                        <ul class="check-list">
+                          {project.engineeringHighlights.map((item) => (
+                            <li class="check-item">
+                              <Check size={16} class="check-icon" aria-hidden="true" />
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Panel 2: Architecture Deep-Dive */}
+                <div
+                  role="tabpanel"
+                  id={`${project.id}-panel-arch`}
+                  aria-labelledby={`${project.id}-tab-arch`}
+                  hidden="until-found"
+                >
+                  <div class="tab-panel-body">
+                    <div class="arch-layout" data-tabs-root>
+                      <div
+                        class="arch-tablist"
+                        role="tablist"
+                        aria-label={`${project.title} — ${labels.architectureTab}`}
+                      >
+                        {project.architectureTabs.map((subTab, index) => (
+                          <button
+                            type="button"
+                            role="tab"
+                            class="arch-tab-btn"
+                            id={`${project.id}-subtab-${subTab.id}`}
+                            aria-selected={index === 0 ? 'true' : 'false'}
+                            tabindex={index === 0 ? '0' : '-1'}
+                            data-tab-target={`${project.id}-subpanel-${subTab.id}`}
+                          >
+                            <span>{subTab.label}</span>
+                          </button>
+                        ))}
+                      </div>
+
+                      <div>
+                        {project.architectureTabs.map((subTab, index) => (
+                          <div
+                            role="tabpanel"
+                            id={`${project.id}-subpanel-${subTab.id}`}
+                            aria-labelledby={`${project.id}-subtab-${subTab.id}`}
+                            hidden={index === 0 ? undefined : 'until-found'}
+                          >
+                            <div class="arch-detail-card">
+                              <h4 class="arch-detail-headline">{subTab.headline}</h4>
+
+                              <div class="arch-spec-grid">
+                                <div class="arch-spec-block">
+                                  <span class="arch-spec-label">{labels.problemLabel}</span>
+                                  <p class="arch-spec-text">{subTab.problem}</p>
+                                </div>
+                                <div class="arch-spec-block">
+                                  <span class="arch-spec-label">{labels.mechanismLabel}</span>
+                                  <p class="arch-spec-text">{subTab.mechanism}</p>
+                                </div>
+                                <div class="arch-spec-block">
+                                  <span class="arch-spec-label">{labels.outcomeLabel}</span>
+                                  <p class="arch-spec-text">{subTab.outcome}</p>
+                                </div>
+                              </div>
+
+                              <div class="symbols-row">
+                                <span class="matrix-stack-label">{labels.symbolsLabel}</span>
+                                <ul class="tag-cluster">
+                                  {subTab.codeSymbols.map((sym) => (
+                                    <li class="tech-tag">{sym}</li>
+                                  ))}
+                                </ul>
+                              </div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Panel 3: Demos & Screenshots */}
+                <div
+                  role="tabpanel"
+                  id={`${project.id}-panel-media`}
+                  aria-labelledby={`${project.id}-tab-media`}
+                  hidden="until-found"
+                >
+                  <div class="tab-panel-body" data-media-gallery={project.id}>
+                    {gifs.length > 0 && (
+                      <div class="media-section">
+                        <h4 class="media-group-title">{labels.gifsHeading}</h4>
+                        <div class="media-grid">
+                          {gifs.map((item) => {
+                            const asset = resolveProjectMedia(item.id);
+                            if (!asset) return null;
+                            const posterId = POSTER_BY_GIF_ID[asset.id];
+                            const posterAsset = posterId ? MEDIA_BY_ID[posterId] : undefined;
+                            const sizeLabel = formatSizeMb(asset.fileSizeKb);
+
+                            return (
+                              <article
+                                class="media-card"
+                                data-gif-card
+                                data-gif-src={asset.path}
+                                data-poster-src={posterAsset?.path ?? ''}
+                                data-gif-alt={item.alt}
+                                data-play-label={`${uiStrings.playDemo} (${sizeLabel})`}
+                                data-stop-label={uiStrings.stopDemo}
+                              >
+                                <button
+                                  type="button"
+                                  class="media-trigger"
+                                  data-lightbox-open
+                                  data-gallery={project.id}
+                                  data-media-src={asset.path}
+                                  data-media-title={item.title}
+                                  data-media-caption={item.caption}
+                                  data-media-alt={item.alt}
+                                  aria-label={`${labels.inspectMedia}: ${item.title}`}
+                                >
+                                  <div class="media-frame" data-gif-stage>
+                                    {posterAsset ? (
+                                      <img
+                                        src={posterAsset.path}
+                                        alt={item.alt}
+                                        width={posterAsset.width}
+                                        height={posterAsset.height}
+                                        loading="lazy"
+                                        decoding="async"
+                                      />
+                                    ) : (
+                                      <div class="media-gif-poster">
+                                        <span class="media-gif-play-badge" aria-hidden="true">
+                                          <Play size={20} />
+                                        </span>
+                                        <span class="media-gif-poster-title">{item.title}</span>
+                                        <span class="media-gif-poster-meta">
+                                          {uiStrings.gifLabel} · {sizeLabel}
+                                        </span>
+                                      </div>
+                                    )}
+                                    <span class="media-kind-badge">
+                                      {uiStrings.gifLabel} · {sizeLabel}
+                                    </span>
+                                    <span class="media-inspect-pill" aria-hidden="true">
+                                      <Maximize2 size={12} />
+                                      <span>{labels.inspectMedia}</span>
+                                    </span>
+                                  </div>
+                                </button>
+
+                                <div class="media-card-body">
+                                  <div>
+                                    <h5 class="media-card-title">{item.title}</h5>
+                                    <p class="media-card-caption">{item.caption}</p>
+                                  </div>
+                                  <div class="media-card-actions">
+                                    <button
+                                      type="button"
+                                      class="media-action-btn media-action-btn--accent"
+                                      data-gif-toggle
+                                      aria-pressed="false"
+                                    >
+                                      <span data-gif-icon-play aria-hidden="true">
+                                        <Play size={13} />
+                                      </span>
+                                      <span data-gif-icon-stop hidden aria-hidden="true">
+                                        <Square size={12} />
+                                      </span>
+                                      <span data-gif-btn-text>
+                                        {uiStrings.playDemo} ({sizeLabel})
+                                      </span>
+                                    </button>
+                                  </div>
+                                </div>
+                              </article>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
+
+                    {screenshots.length > 0 && (
+                      <div class="media-section">
+                        <h4 class="media-group-title">{labels.screenshotsHeading}</h4>
+                        <div class="media-grid">
+                          {screenshots.map((item) => {
+                            const asset = resolveProjectMedia(item.id);
+                            if (!asset) return null;
+
+                            return (
+                              <article class="media-card">
+                                <button
+                                  type="button"
+                                  class="media-trigger"
+                                  data-lightbox-open
+                                  data-gallery={project.id}
+                                  data-media-src={asset.path}
+                                  data-media-title={item.title}
+                                  data-media-caption={item.caption}
+                                  data-media-alt={item.alt}
+                                  aria-label={`${labels.inspectMedia}: ${item.title}`}
+                                >
+                                  <div class="media-frame">
+                                    <img
+                                      src={asset.path}
+                                      alt={item.alt}
+                                      width={asset.width}
+                                      height={asset.height}
+                                      loading="lazy"
+                                      decoding="async"
+                                    />
+                                    <span class="media-kind-badge">{uiStrings.screenLabel}</span>
+                                    <span class="media-inspect-pill" aria-hidden="true">
+                                      <Maximize2 size={12} />
+                                      <span>{labels.inspectMedia}</span>
+                                    </span>
+                                  </div>
+                                </button>
+
+                                <div class="media-card-body">
+                                  <h5 class="media-card-title">{item.title}</h5>
+                                  <p class="media-card-caption">{item.caption}</p>
+                                </div>
+                              </article>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+  </div>
+
+  <dialog
+    id="media-lightbox"
+    class="lightbox-dialog"
+    closedby="any"
+    aria-labelledby="lightbox-title"
+  >
+    <div class="lightbox-shell">
+      <div class="lightbox-header">
+        <h3 id="lightbox-title" class="lightbox-title"></h3>
+        <button
+          type="button"
+          id="lightbox-close"
+          class="icon-btn"
+          aria-label={labels.closeLightbox}
+          autofocus
+        >
+          <X size={18} aria-hidden="true" />
+        </button>
+      </div>
+
+      <div class="lightbox-stage">
+        <img id="lightbox-img" alt="" hidden />
+      </div>
+
+      <div class="lightbox-footer">
+        <p id="lightbox-caption" class="lightbox-caption"></p>
+        <div class="lightbox-nav">
+          <button
+            type="button"
+            id="lightbox-prev"
+            class="icon-btn"
+            aria-label={labels.prevMedia}
+          >
+            <ChevronLeft size={18} aria-hidden="true" />
+          </button>
+          <span id="lightbox-counter" class="mono" style="font-size: 0.78rem;"></span>
+          <button
+            type="button"
+            id="lightbox-next"
+            class="icon-btn"
+            aria-label={labels.nextMedia}
+          >
+            <ChevronRight size={18} aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</section>
+
+<script is:inline>
+  (function () {
+    // 1. Accessible Tabs (with RTL arrow support & hidden="until-found" beforematch)
+    var tabRoots = document.querySelectorAll('[data-tabs-root]');
+
+    function activateTab(tab, shouldFocus) {
+      var tablist = tab.closest('[role="tablist"]');
+      if (!tablist) return;
+      var tabs = Array.prototype.slice.call(tablist.querySelectorAll(':scope > [role="tab"]'));
+      tabs.forEach(function (t) {
+        var isSelected = t === tab;
+        t.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+        t.setAttribute('tabindex', isSelected ? '0' : '-1');
+        var panelId = t.getAttribute('data-tab-target');
+        var panel = panelId ? document.getElementById(panelId) : null;
+        if (panel) {
+          if (isSelected) {
+            panel.removeAttribute('hidden');
+          } else {
+            panel.setAttribute('hidden', 'until-found');
+          }
+        }
+      });
+      if (shouldFocus) tab.focus();
+    }
+
+    tabRoots.forEach(function (root) {
+      var tablist = root.querySelector(':scope > [role="tablist"]');
+      if (!tablist) return;
+      var tabs = Array.prototype.slice.call(tablist.querySelectorAll(':scope > [role="tab"]'));
+
+      tabs.forEach(function (tab, idx) {
+        tab.addEventListener('click', function () {
+          activateTab(tab, false);
+        });
+
+        tab.addEventListener('keydown', function (event) {
+          var isRtl = document.documentElement.dir === 'rtl';
+          var nextKey = isRtl ? 'ArrowLeft' : 'ArrowRight';
+          var prevKey = isRtl ? 'ArrowRight' : 'ArrowLeft';
+          var targetIndex = null;
+
+          if (event.key === nextKey || event.key === 'ArrowDown') {
+            targetIndex = (idx + 1) % tabs.length;
+          } else if (event.key === prevKey || event.key === 'ArrowUp') {
+            targetIndex = (idx - 1 + tabs.length) % tabs.length;
+          } else if (event.key === 'Home') {
+            targetIndex = 0;
+          } else if (event.key === 'End') {
+            targetIndex = tabs.length - 1;
+          }
+
+          if (targetIndex !== null) {
+            event.preventDefault();
+            activateTab(tabs[targetIndex], true);
+          }
+        });
+
+        var panelId = tab.getAttribute('data-tab-target');
+        var panel = panelId ? document.getElementById(panelId) : null;
+        if (panel) {
+          panel.addEventListener('beforematch', function () {
+            activateTab(tab, false);
+          });
+        }
+      });
+    });
+
+    // 2. On-demand GIF Demo Playback (Zero initial GIF download)
+    document.querySelectorAll('[data-gif-card]').forEach(function (card) {
+      var toggleBtn = card.querySelector('[data-gif-toggle]');
+      var stage = card.querySelector('[data-gif-stage]');
+      if (!toggleBtn || !stage) return;
+
+      var originalMarkup = stage.innerHTML;
+      var gifSrc = card.getAttribute('data-gif-src') || '';
+      var gifAlt = card.getAttribute('data-gif-alt') || '';
+      var playLabel = card.getAttribute('data-play-label') || 'Play demo';
+      var stopLabel = card.getAttribute('data-stop-label') || 'Stop demo';
+      var playIcon = toggleBtn.querySelector('[data-gif-icon-play]');
+      var stopIcon = toggleBtn.querySelector('[data-gif-icon-stop]');
+      var btnText = toggleBtn.querySelector('[data-gif-btn-text]');
+
+      toggleBtn.addEventListener('click', function () {
+        var isPlaying = toggleBtn.getAttribute('aria-pressed') === 'true';
+        if (!isPlaying) {
+          var badge = stage.querySelector('.media-kind-badge');
+          var pill = stage.querySelector('.media-inspect-pill');
+          var img = document.createElement('img');
+          img.src = gifSrc;
+          img.alt = gifAlt;
+          img.decoding = 'async';
+          stage.innerHTML = '';
+          stage.appendChild(img);
+          if (badge) stage.appendChild(badge);
+          if (pill) stage.appendChild(pill);
+
+          toggleBtn.setAttribute('aria-pressed', 'true');
+          if (playIcon) playIcon.setAttribute('hidden', '');
+          if (stopIcon) stopIcon.removeAttribute('hidden');
+          if (btnText) btnText.textContent = stopLabel;
+        } else {
+          stage.innerHTML = originalMarkup;
+          toggleBtn.setAttribute('aria-pressed', 'false');
+          if (stopIcon) stopIcon.setAttribute('hidden', '');
+          if (playIcon) playIcon.removeAttribute('hidden');
+          if (btnText) btnText.textContent = playLabel;
+        }
+      });
+    });
+
+    // 3. Native <dialog> Lightbox
+    var dialog = document.getElementById('media-lightbox');
+    var dialogImg = document.getElementById('lightbox-img');
+    var dialogTitle = document.getElementById('lightbox-title');
+    var dialogCaption = document.getElementById('lightbox-caption');
+    var dialogCounter = document.getElementById('lightbox-counter');
+    var closeBtn = document.getElementById('lightbox-close');
+    var prevBtn = document.getElementById('lightbox-prev');
+    var nextBtn = document.getElementById('lightbox-next');
+
+    var activeGalleryItems = [];
+    var activeIndex = 0;
+
+    function renderLightboxItem() {
+      var trigger = activeGalleryItems[activeIndex];
+      if (!trigger || !dialogImg || !dialogTitle || !dialogCaption || !dialogCounter) return;
+      dialogImg.src = trigger.getAttribute('data-media-src') || '';
+      dialogImg.alt = trigger.getAttribute('data-media-alt') || '';
+      dialogImg.removeAttribute('hidden');
+      dialogTitle.textContent = trigger.getAttribute('data-media-title') || '';
+      dialogCaption.textContent = trigger.getAttribute('data-media-caption') || '';
+      dialogCounter.textContent = activeIndex + 1 + ' / ' + activeGalleryItems.length;
+    }
+
+    document.querySelectorAll('[data-lightbox-open]').forEach(function (trigger) {
+      trigger.addEventListener('click', function () {
+        if (!dialog) return;
+        var galleryName = trigger.getAttribute('data-gallery');
+        activeGalleryItems = Array.prototype.slice.call(
+          document.querySelectorAll('[data-lightbox-open][data-gallery="' + galleryName + '"]')
+        );
+        activeIndex = Math.max(0, activeGalleryItems.indexOf(trigger));
+        renderLightboxItem();
+        dialog.showModal();
+      });
+    });
+
+    function stepLightbox(delta) {
+      if (!activeGalleryItems.length) return;
+      activeIndex = (activeIndex + delta + activeGalleryItems.length) % activeGalleryItems.length;
+      renderLightboxItem();
+    }
+
+    if (prevBtn) prevBtn.addEventListener('click', function () { stepLightbox(-1); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { stepLightbox(1); });
+    if (closeBtn && dialog) {
+      closeBtn.addEventListener('click', function () {
+        dialog.close();
+      });
+    }
+
+    if (dialog) {
+      dialog.addEventListener('close', function () {
+        if (dialogImg) {
+          dialogImg.removeAttribute('src');
+          dialogImg.setAttribute('hidden', '');
+        }
+      });
+
+      dialog.addEventListener('keydown', function (event) {
+        var isRtl = document.documentElement.dir === 'rtl';
+        if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          stepLightbox(isRtl ? 1 : -1);
+        } else if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          stepLightbox(isRtl ? -1 : 1);
+        }
+      });
+
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        dialog.addEventListener('click', function (event) {
+          if (event.target !== dialog) return;
+          var rect = dialog.getBoundingClientRect();
+          var inside =
+            event.clientX >= rect.left &&
+            event.clientX <= rect.right &&
+            event.clientY >= rect.top &&
+            event.clientY <= rect.bottom;
+          if (!inside) dialog.close();
+        });
+      }
+    }
+  })();
+</script>

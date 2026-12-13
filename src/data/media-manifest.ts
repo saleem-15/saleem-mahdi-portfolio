@@ -1,0 +1,240 @@
+export type MediaKind = 'gif' | 'screenshot';
+export type ProjectId = 'instagram' | 'nuntium';
+
+export interface MediaAsset {
+  id: string;
+  path: string;
+  kind: MediaKind;
+  project: ProjectId;
+  fileSizeKb: number;
+  width: number;
+  height: number;
+  defaultAlt: string;
+}
+
+export const INSTAGRAM_DEMOS: readonly MediaAsset[] = [
+  {
+    id: 'home-feed-demo',
+    path: '/media/instagram/home-feed-demo.gif',
+    kind: 'gif',
+    project: 'instagram',
+    fileSizeKb: 3202,
+    width: 480,
+    height: 800,
+    defaultAlt:
+      'Flutter Instagram client launching offline with Isar local persistence and instant home feed hydration',
+  },
+  {
+    id: 'reels-demo',
+    path: '/media/instagram/reels-demo.gif',
+    kind: 'gif',
+    project: 'instagram',
+    fileSizeKb: 4602,
+    width: 480,
+    height: 800,
+    defaultAlt:
+      'Reels vertical video feed demonstrating pre-initialized decoders and zero-latency swipe playback',
+  },
+  {
+    id: 'stories-demo',
+    path: '/media/instagram/stories-demo.gif',
+    kind: 'gif',
+    project: 'instagram',
+    fileSizeKb: 4778,
+    width: 480,
+    height: 800,
+    defaultAlt:
+      'Stories viewer with auto-advance progress bars, tap navigation, and hold-to-pause behavior',
+  },
+  {
+    id: 'quick-peek-demo',
+    path: '/media/instagram/quick-peek-demo.gif',
+    kind: 'gif',
+    project: 'instagram',
+    fileSizeKb: 1031,
+    width: 480,
+    height: 800,
+    defaultAlt:
+      'Explorer grid long-press Quick Peek modal preview with blurred backdrop and instant dismissal',
+  },
+  {
+    id: 'offline-mode-demo',
+    path: '/media/instagram/offline-mode-demo.gif',
+    kind: 'gif',
+    project: 'instagram',
+    fileSizeKb: 480,
+    width: 480,
+    height: 800,
+    defaultAlt:
+      'Home feed double-tap to like interaction with animated heart overlay and optimistic counter update',
+  },
+] as const;
+
+export const INSTAGRAM_SCREENSHOTS: readonly MediaAsset[] = [
+  {
+    id: 'home',
+    path: '/media/instagram/home.jpg',
+    kind: 'screenshot',
+    project: 'instagram',
+    fileSizeKb: 875,
+    width: 1080,
+    height: 2400,
+    defaultAlt: 'Home feed screen showing stories tray and paginated posts list',
+  },
+  {
+    id: 'post-on-home-feed',
+    path: '/media/instagram/post-on-home-feed.jpg',
+    kind: 'screenshot',
+    project: 'instagram',
+    fileSizeKb: 704,
+    width: 1080,
+    height: 2400,
+    defaultAlt: 'Single media post card on the home feed with engagement actions and caption',
+  },
+  {
+    id: 'reel',
+    path: '/media/instagram/reel.jpg',
+    kind: 'screenshot',
+    project: 'instagram',
+    fileSizeKb: 749,
+    width: 1080,
+    height: 2400,
+    defaultAlt: 'Full-screen vertical Reel player with author metadata and action rail',
+  },
+  {
+    id: 'story',
+    path: '/media/instagram/story.jpg',
+    kind: 'screenshot',
+    project: 'instagram',
+    fileSizeKb: 846,
+    width: 1080,
+    height: 2400,
+    defaultAlt: 'Story viewer screen with segmented progress indicator and reply bar',
+  },
+  {
+    id: 'explorer',
+    path: '/media/instagram/explorer.jpg',
+    kind: 'screenshot',
+    project: 'instagram',
+    fileSizeKb: 784,
+    width: 1080,
+    height: 2400,
+    defaultAlt: 'Explore discovery staggered media grid and search bar',
+  },
+  {
+    id: 'comments',
+    path: '/media/instagram/comments.jpg',
+    kind: 'screenshot',
+    project: 'instagram',
+    fileSizeKb: 337,
+    width: 1080,
+    height: 2400,
+    defaultAlt: 'Post comments sheet with threaded replies and input composer',
+  },
+  {
+    id: 'profile',
+    path: '/media/instagram/profile.jpg',
+    kind: 'screenshot',
+    project: 'instagram',
+    fileSizeKb: 278,
+    width: 1080,
+    height: 2400,
+    defaultAlt: 'User profile screen with bio header, follower counts, and post grid',
+  },
+  {
+    id: 'followers',
+    path: '/media/instagram/followers.jpg',
+    kind: 'screenshot',
+    project: 'instagram',
+    fileSizeKb: 364,
+    width: 1080,
+    height: 2400,
+    defaultAlt: 'Followers and following list screen with follow state controls',
+  },
+  {
+    id: 'edit-profile',
+    path: '/media/instagram/edit-profile.jpg',
+    kind: 'screenshot',
+    project: 'instagram',
+    fileSizeKb: 149,
+    width: 1080,
+    height: 2400,
+    defaultAlt: 'Edit profile form screen for updating avatar, name, username, and bio',
+  },
+  {
+    id: 'quick-peek',
+    path: '/media/instagram/quick-peek.jpg',
+    kind: 'screenshot',
+    project: 'instagram',
+    fileSizeKb: 82,
+    width: 576,
+    height: 1280,
+    defaultAlt: 'Long-press Quick Peek overlay previewing a post above a blurred explore grid',
+  },
+] as const;
+
+export const INSTAGRAM_MEDIA: readonly MediaAsset[] = [
+  ...INSTAGRAM_DEMOS,
+  ...INSTAGRAM_SCREENSHOTS,
+];
+
+export const NUNTIUM_DEMOS: readonly MediaAsset[] = [
+  {
+    id: 'articles-infinite-scrolling-demo',
+    path: '/media/nuntium/articles-infinite-scrolling-demo.gif',
+    kind: 'gif',
+    project: 'nuntium',
+    fileSizeKb: 4755,
+    width: 480,
+    height: 800,
+    defaultAlt:
+      'Nuntium news feed infinite scrolling powered by BLoC droppable() pagination concurrency',
+  },
+  {
+    id: 'bookmark-article-demo',
+    path: '/media/nuntium/bookmark-article-demo.gif',
+    kind: 'gif',
+    project: 'nuntium',
+    fileSizeKb: 976,
+    width: 480,
+    height: 800,
+    defaultAlt:
+      'Optimistic bookmark toggling persisted in Hive with instant cross-screen reactive sync',
+  },
+  {
+    id: 'change-language-demo',
+    path: '/media/nuntium/change-language-demo.gif',
+    kind: 'gif',
+    project: 'nuntium',
+    fileSizeKb: 142,
+    width: 480,
+    height: 800,
+    defaultAlt:
+      'Runtime English LTR and Arabic RTL localization switching with easy_localization',
+  },
+  {
+    id: 'google-sign-in-demo',
+    path: '/media/nuntium/google-sign-in-demo.gif',
+    kind: 'gif',
+    project: 'nuntium',
+    fileSizeKb: 473,
+    width: 480,
+    height: 800,
+    defaultAlt:
+      'Firebase Google Sign-In flow creating a scoped GetIt user session',
+  },
+] as const;
+
+export const NUNTIUM_MEDIA: readonly MediaAsset[] = [...NUNTIUM_DEMOS];
+
+export const ALL_MEDIA: readonly MediaAsset[] = [
+  ...INSTAGRAM_MEDIA,
+  ...NUNTIUM_MEDIA,
+];
+
+export const MEDIA_BY_ID: Readonly<Record<string, MediaAsset>> = ALL_MEDIA.reduce<
+  Record<string, MediaAsset>
+>((acc, asset) => {
+  acc[asset.id] = asset;
+  return acc;
+}, {});

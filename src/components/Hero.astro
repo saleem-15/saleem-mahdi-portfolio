@@ -1,0 +1,67 @@
+---
+import { ArrowDownRight, ArrowUpRight } from '@lucide/astro';
+import type { HeroContent } from '../i18n/types';
+
+interface Props {
+  hero: HeroContent;
+}
+
+const { hero } = Astro.props;
+---
+
+<section class="section section--flush hero" aria-labelledby="hero-heading">
+  <div class="container hero-grid">
+    <div class="hero-main">
+      <div class="availability-pill">
+        <span class="availability-dot" aria-hidden="true"></span>
+        <span>{hero.availabilityBadge}</span>
+      </div>
+
+      <div class="hero-identity">
+        <p class="hero-name">{hero.name}</p>
+        <p class="hero-role">{hero.role}</p>
+      </div>
+
+      <h1 id="hero-heading" class="hero-headline" tabindex="-1">
+        {hero.headline}
+      </h1>
+
+      <p class="hero-subheadline">{hero.subheadline}</p>
+
+      <div class="hero-actions">
+        <a class="btn btn--primary" href="#work">
+          <span>{hero.primaryCta}</span>
+          <ArrowDownRight size={16} aria-hidden="true" />
+        </a>
+        <a class="btn btn--secondary" href="#contact">
+          <span>{hero.secondaryCta}</span>
+          <ArrowUpRight size={16} aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+
+    <aside class="hero-dossier" aria-label={hero.focusStackLabel}>
+      <div class="dossier-head">
+        <span>{hero.eyebrow}</span>
+      </div>
+
+      <dl class="dossier-list">
+        {
+          hero.credentials.map((item) => (
+            <div class="dossier-row">
+              <dt class="dossier-label">{item.label}</dt>
+              <dd class="dossier-value">{item.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+
+      <div class="dossier-stack">
+        <p class="dossier-stack-label">{hero.focusStackLabel}</p>
+        <ul class="tag-cluster">
+          {hero.focusStackItems.map((tag) => <li class="tech-tag">{tag}</li>)}
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>

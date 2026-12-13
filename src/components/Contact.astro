@@ -1,0 +1,104 @@
+---
+import { Copy, Check, Mail, ArrowUpRight } from '@lucide/astro';
+import type { ContactContent } from '../i18n/types';
+
+interface Props {
+  contact: ContactContent;
+}
+
+const { contact } = Astro.props;
+---
+
+<section class="section" id="contact" aria-labelledby="contact-heading">
+  <div class="container">
+    <div class="contact-panel">
+      <div class="contact-main">
+        <h2 id="contact-heading" class="section-title">
+          {contact.sectionTitle}
+        </h2>
+        <p class="section-intro">{contact.sectionSubtitle}</p>
+
+        <div class="contact-actions">
+          <a class="btn btn--primary" href={`mailto:${contact.email}`}>
+            <Mail size={16} aria-hidden="true" />
+            <span>{contact.emailActionLabel}</span>
+          </a>
+
+          <button
+            type="button"
+            class="btn btn--secondary"
+            data-copy-email
+            data-email={contact.email}
+            data-default-label={contact.copyEmailLabel}
+            data-copied-label={contact.copiedLabel}
+          >
+            <span data-copy-icon aria-hidden="true">
+              <Copy size={15} />
+            </span>
+            <span data-copied-icon hidden aria-hidden="true">
+              <Check size={15} />
+            </span>
+            <span data-copy-text>{contact.copyEmailLabel}</span>
+          </button>
+
+          <span class="visually-hidden" aria-live="polite" data-copy-status></span>
+        </div>
+
+        <p class="contact-note">{contact.responseNote}</p>
+      </div>
+
+      <div class="contact-links">
+        {
+          contact.links.map((link) => (
+            <a
+              class="contact-link-row"
+              href={link.url}
+              target={link.id === 'email' ? undefined : '_blank'}
+              rel={link.id === 'email' ? undefined : 'noopener noreferrer'}
+            >
+              <span style="display: grid; gap: 0.15rem;">
+                <span class="contact-link-label">{link.label}</span>
+                <span class="contact-link-handle mono">{link.handle}</span>
+              </span>
+              <ArrowUpRight size={16} aria-hidden="true" style="color: var(--accent);" />
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    var copyBtn = document.querySelector('[data-copy-email]');
+    if (!copyBtn) return;
+
+    var email = copyBtn.getAttribute('data-email') || '';
+    var defaultLabel = copyBtn.getAttribute('data-default-label') || 'Copy email';
+    var copiedLabel = copyBtn.getAttribute('data-copied-label') || 'Copied';
+    var textSpan = copyBtn.querySelector('[data-copy-text]');
+    var copyIcon = copyBtn.querySelector('[data-copy-icon]');
+    var copiedIcon = copyBtn.querySelector('[data-copied-icon]');
+    var liveStatus = document.querySelector('[data-copy-status]');
+    var resetTimer = null;
+
+    copyBtn.addEventListener('click', function () {
+      if (!navigator.clipboard) return;
+      navigator.clipboard.writeText(email).then(function () {
+        if (textSpan) textSpan.textContent = copiedLabel;
+        if (copyIcon) copyIcon.setAttribute('hidden', '');
+        if (copiedIcon) copiedIcon.removeAttribute('hidden');
+        if (liveStatus) liveStatus.textContent = copiedLabel;
+
+        if (resetTimer) clearTimeout(resetTimer);
+        resetTimer = setTimeout(function () {
+          if (textSpan) textSpan.textContent = defaultLabel;
+          if (copiedIcon) copiedIcon.setAttribute('hidden', '');
+          if (copyIcon) copyIcon.removeAttribute('hidden');
+          if (liveStatus) liveStatus.textContent = '';
+        }, 2500);
+      });
+    });
+  })();
+</script>
