@@ -37,6 +37,9 @@ export interface NavContent {
   };
   menuOpenLabel: string;
   menuCloseLabel: string;
+  primaryLabel: string;
+  mobileLabel: string;
+  navigationLabel: string;
   primaryCta: string;
 }
 
@@ -51,6 +54,11 @@ export interface HeroShowcaseItem {
   alt: string;
 }
 
+export interface HeroProofChip {
+  label: string;
+  href: string;
+}
+
 export interface HeroContent {
   availabilityBadge: string;
   eyebrow: string;
@@ -61,6 +69,7 @@ export interface HeroContent {
   primaryCta: string;
   secondaryCta: string;
   credentials: CredentialItem[];
+  proofChips: HeroProofChip[];
   focusStackLabel: string;
   focusStackItems: string[];
   showcaseLabel: string;
@@ -96,6 +105,7 @@ export interface CapabilitiesContent {
   sectionTitle: string;
   sectionIntro: string;
   stackLabel: string;
+  proofLinkLabel: string;
   pillars: CapabilityPillar[];
 }
 
@@ -157,6 +167,7 @@ export interface CaseStudiesLabels {
   gifsHeading: string;
   screenshotsHeading: string;
   inspectMedia: string;
+  opensNewTab: string;
   closeLightbox: string;
   prevMedia: string;
   nextMedia: string;
@@ -232,6 +243,7 @@ export interface ContactContent {
   copiedLabel: string;
   copyFailedLabel: string;
   emailActionLabel: string;
+  opensNewTab: string;
   links: ContactLink[];
   responseNote: string;
 }

@@ -4,6 +4,7 @@ export type ProjectId = 'instagram' | 'nuntium';
 export interface MediaAsset {
   id: string;
   path: string;
+  thumbPath?: string;
   kind: MediaKind;
   project: ProjectId;
   fileSizeKb: number;
@@ -74,6 +75,7 @@ export const INSTAGRAM_SCREENSHOTS: readonly MediaAsset[] = [
   {
     id: 'home',
     path: '/media/instagram/home.jpg',
+    thumbPath: '/media/instagram/thumbs/home.jpg',
     kind: 'screenshot',
     project: 'instagram',
     fileSizeKb: 875,
@@ -84,6 +86,7 @@ export const INSTAGRAM_SCREENSHOTS: readonly MediaAsset[] = [
   {
     id: 'post-on-home-feed',
     path: '/media/instagram/post-on-home-feed.jpg',
+    thumbPath: '/media/instagram/thumbs/post-on-home-feed.jpg',
     kind: 'screenshot',
     project: 'instagram',
     fileSizeKb: 704,
@@ -94,6 +97,7 @@ export const INSTAGRAM_SCREENSHOTS: readonly MediaAsset[] = [
   {
     id: 'reel',
     path: '/media/instagram/reel.jpg',
+    thumbPath: '/media/instagram/thumbs/reel.jpg',
     kind: 'screenshot',
     project: 'instagram',
     fileSizeKb: 749,
@@ -104,6 +108,7 @@ export const INSTAGRAM_SCREENSHOTS: readonly MediaAsset[] = [
   {
     id: 'story',
     path: '/media/instagram/story.jpg',
+    thumbPath: '/media/instagram/thumbs/story.jpg',
     kind: 'screenshot',
     project: 'instagram',
     fileSizeKb: 846,
@@ -114,6 +119,7 @@ export const INSTAGRAM_SCREENSHOTS: readonly MediaAsset[] = [
   {
     id: 'explorer',
     path: '/media/instagram/explorer.jpg',
+    thumbPath: '/media/instagram/thumbs/explorer.jpg',
     kind: 'screenshot',
     project: 'instagram',
     fileSizeKb: 784,
@@ -134,6 +140,7 @@ export const INSTAGRAM_SCREENSHOTS: readonly MediaAsset[] = [
   {
     id: 'profile',
     path: '/media/instagram/profile.jpg',
+    thumbPath: '/media/instagram/thumbs/profile.jpg',
     kind: 'screenshot',
     project: 'instagram',
     fileSizeKb: 278,
@@ -234,7 +241,7 @@ export const NUNTIUM_POSTERS: readonly MediaAsset[] = [
     path: '/media/nuntium/posters/articles-infinite-scrolling-demo.jpg',
     kind: 'screenshot',
     project: 'nuntium',
-    fileSizeKb: 45,
+    fileSizeKb: 44,
     width: 480,
     height: 800,
     defaultAlt: 'Nuntium news feed with article cards',
@@ -244,7 +251,7 @@ export const NUNTIUM_POSTERS: readonly MediaAsset[] = [
     path: '/media/nuntium/posters/bookmark-article-demo.jpg',
     kind: 'screenshot',
     project: 'nuntium',
-    fileSizeKb: 55,
+    fileSizeKb: 28,
     width: 480,
     height: 800,
     defaultAlt: 'Nuntium article with bookmark action',
@@ -254,7 +261,7 @@ export const NUNTIUM_POSTERS: readonly MediaAsset[] = [
     path: '/media/nuntium/posters/change-language-demo.jpg',
     kind: 'screenshot',
     project: 'nuntium',
-    fileSizeKb: 35,
+    fileSizeKb: 11,
     width: 480,
     height: 800,
     defaultAlt: 'Nuntium language settings screen',
@@ -264,7 +271,7 @@ export const NUNTIUM_POSTERS: readonly MediaAsset[] = [
     path: '/media/nuntium/posters/google-sign-in-demo.jpg',
     kind: 'screenshot',
     project: 'nuntium',
-    fileSizeKb: 40,
+    fileSizeKb: 23,
     width: 480,
     height: 800,
     defaultAlt: 'Nuntium sign-in screen',

@@ -1,6 +1,6 @@
 # Portfolio Source of Truth — Saleem Mahdi
 
-Last updated: 2026-12-13
+Last updated: 2026-12-15
 Owner: Saleem Mahdi (سليم مهدي)
 Status: Active v1 baseline (pending Saleem review on Open Decisions in Section 7)
 
@@ -9,9 +9,9 @@ Status: Active v1 baseline (pending Saleem review on Open Decisions in Section 7
 ## 1. Positioning & Core Narrative
 
 - **Name:** Saleem Mahdi (سليم مهدي)
-- **Primary Title (EN):** Software Engineer | Flutter (Mobile & Web)
-- **Primary Title (AR):** مهندس برمجيات متخصص في Flutter (تطبيقات الهواتف والويب)
-- **Background:** Computer Science / Software Engineering graduate (~2 years post-graduation), building Flutter applications since 2022.
+- **Primary Title (EN):** Saleem Mahdi | Flutter Developer
+- **Primary Title (AR):** سليم مهدي | مطوّر Flutter
+- **Background:** Building Flutter applications since 2022; looking for first agency/client work (no professional client experience claimed yet).
 - **Contact & Profiles:**
   - Email: `saleemmahdi10@gmail.com`
   - LinkedIn: `https://www.linkedin.com/in/saleem-mahdi`
@@ -55,13 +55,12 @@ Saleem builds production-minded Flutter clients focused on runtime stability, cl
 
 ## 5. Visual Identity & Typography Decisions
 
-- **Aesthetic Direction:** Editorial Technical Craft. Precision-engineered dark slate/obsidian default theme paired with an optional warm architectural light theme (persisted in `localStorage`, zero-flash head initialization).
-- **Color Discipline:** High-contrast neutral surfaces, crisp `1px` hairline structural borders, and an engineering teal/emerald-cyan accent. Avoid generic purple/indigo gradient aesthetics.
+- **Aesthetic Direction:** Editorial Technical Craft. Warm charcoal-brown dark default theme paired with an optional warm paper light theme (persisted in `localStorage`, zero-flash head initialization, OS preference respected on first visit).
+- **Color Discipline:** Warm ink/paper surfaces, crisp `1px` hairline structural borders (border tokens raised for visibility), and a muted clay/terracotta accent reserved for primary actions and active states. Avoid generic purple/indigo gradient aesthetics. Light-theme small text must pass WCAG AA (muted `#655c4d`, accent text `#9c4523`).
 - **Typography:**
   - English Display: `Bricolage Grotesque`
   - English Body: `Public Sans`
-  - Arabic Display & Body: `IBM Plex Sans Arabic` at weight 600 max for headings (tuned line-height and logical spacing for `:lang(ar)`)
-  - Palette: warm ink/paper with a muted clay accent reserved for primary actions and active states (v2, post-review)
+  - Arabic Display & Body: `IBM Plex Sans Arabic` at weight 600 max for headings (tuned line-height and logical spacing for `:lang(ar)`; Arabic display line-height at least 1.35)
   - Technical Tags, Metrics & Symbols: `JetBrains Mono` / `IBM Plex Mono`
 - **LTR / RTL Parity:** Full CSS logical properties (`margin-inline`, `padding-inline`, `inset-inline-start`, `text-align: start`) so `/ar` renders as a native RTL layout rather than a mirrored afterthought. Code symbols, package names, and URLs remain LTR inside RTL prose.
 
@@ -69,7 +68,7 @@ Saleem builds production-minded Flutter clients focused on runtime stability, cl
 
 ## 6. Bilingual Copy & Technical Glossary Decisions
 
-- **Positioning (v2, post-review):** Honest ~2-years-post-grad Flutter developer. Lead with reliability, execution, and visible proof (real phone screenshots in the hero, playable demos), not senior/architect framing. Projects are named for what they are: an "Instagram-style social app" built to stress-test video/memory on low-end phones, and a solo bilingual news app — never "production-grade systems".
+- **Positioning (v2, post-review):** Honest Flutter developer building since 2022, looking for first agency/client work (no client experience is claimed until there is a named engagement). Lead with reliability, execution, and visible proof (real phone screenshots in the hero, playable demos), not senior/architect framing. Experience wording is "Building Flutter apps since 2022" in both locales, with no years-of-experience number. Projects are named for what they are: an "Instagram-style social app" built to stress-test video/memory on low-end phones, and a solo bilingual news app, never "production-grade systems".
 - **English Tone:** Plain, direct sentences a person would say on a call. No "not X, but Y" contrasts, no forced triads, no staged essay openers. Specifics (device, class, number) over slogans.
 - **Arabic Tone:** Conversational-professional Arabic as a MENA developer actually writes to founders and tech leads — written natively, not translated from English. Banned calques: `أنابيب الوسائط`, `ميزانية الذاكرة`, `سلامة الذاكرة`, `هندسة الإطلاق`, `تهيئة دافئة`, `حارس` for a code guard, `بوابة تحقق لطلبات السحب`, `الوكالات البرمجية`, `المهندس المنفرد`. Inline Latin code tokens in Arabic prose are phrased so they sit mid-sentence followed by Arabic words (no trailing `()`, `[]`, `*` clusters that invert under BiDi); standalone symbols live in isolated `.tech-tag` chips.
 
@@ -152,12 +151,12 @@ Saleem builds production-minded Flutter clients focused on runtime stability, cl
 | :--- | :--- | :--- | :--- | :--- |
 | `OD-01` | Bio Tone | Option A (Direct Systems Engineer) | Keep A, or shift emphasis toward Option B (Agency Partner) / Option C (Product Builder) | Pending review |
 | `OD-02` | Tagline Pair | Candidate 1 | Pick from Candidates 1–4 or supply custom line | Pending review |
-| `OD-03` | Availability Label | "Open to agency contracts & Flutter roles" | Customize to specific availability window or contract-only / full-time-only | Pending review |
+| `OD-03` | Availability Label | "Available for new Flutter work · Remote" | Customize to specific availability window or contract-only / full-time-only | Decided 2026-12-15: keep general label; no price, timezone, start date, or hours published yet (never invent these) |
 | `OD-04` | Headshot Photo | Monogram `"SM"` only | Provide high-res portrait (`public/media/avatar.jpg`) or keep typographic mark | Pending review |
 | `OD-05` | GIF Caption Verification | Frame-verified captions for `home-feed-demo` (offline launch + SWR feed) and `offline-mode-demo` (double-tap to like) | Canonical IDs kept synced with `media-manifest.ts`; optional file rename post-v1 | Verified & aligned |
-| `OD-06` | Resume / CV Link | Omitted (not fabricated) | Add `public/resume.pdf` (EN and optional AR) and wire CTA | Pending review |
-| `OD-07` | Contact Mechanism | Copy-email button + `mailto:` + LinkedIn/GitHub | Keep zero-backend static contact, or add static form endpoint (Formspree/Web3Forms) | Pending review |
-| `OD-08` | Custom Domain & Canonical URL | Placeholder canonical base in Astro config | Set final production domain for `og:url` and `hreflang` canonicals | Pending deploy |
+| `OD-06` | Resume / CV Link | Omitted (not fabricated) | Add `public/resume.pdf` (EN and optional AR) and wire CTA | Decided 2026-12-15: omitted for now; add only when a real file exists |
+| `OD-07` | Contact Mechanism | Visible email text + copy-email button + `mailto:` + LinkedIn/GitHub | Keep zero-backend static contact, or add static form endpoint (Formspree/Web3Forms) | Decided 2026-12-15: keep zero-backend static contact with visible address |
+| `OD-08` | Custom Domain & Canonical URL | No `site` key in Astro config yet; canonical/hreflang fall back to relative paths | Set final production domain as `site:` for absolute `og:url`, `hreflang` canonicals, sitemap, and `og:image` | Pending deploy: domain still needed from Saleem; do not invent one |
 
 ---
 

@@ -37,7 +37,7 @@ const { workflow } = Astro.props;
       </ol>
 
       <aside class="ai-panel" aria-labelledby="ai-delivery-heading">
-        <div style="display: flex; align-items: center; gap: 0.6rem; color: var(--text-secondary);">
+        <div class="ai-panel-head">
           <ShieldCheck size={18} aria-hidden="true" />
           <span class="audience-tag">{workflow.aiDelivery.eyebrow}</span>
         </div>
@@ -45,7 +45,7 @@ const { workflow } = Astro.props;
         <h3 id="ai-delivery-heading" class="audience-title">
           {workflow.aiDelivery.title}
         </h3>
-        <p class="audience-summary" style="font-size: var(--text-sm);">
+        <p class="audience-summary ai-panel-summary">
           {workflow.aiDelivery.summary}
         </p>
 

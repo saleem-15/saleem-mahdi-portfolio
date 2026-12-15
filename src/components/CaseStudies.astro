@@ -69,6 +69,11 @@ function formatSizeMb(sizeKb: number): string {
 function resolveProjectMedia(captionId: string): MediaAsset | undefined {
   return MEDIA_BY_ID[captionId];
 }
+
+function codeSearchUrl(repoUrl: string, symbol: string): string {
+  const slug = repoUrl.replace(/\/$/, '').split('/').slice(-2).join('/');
+  return `https://github.com/search?q=${encodeURIComponent(`repo:${slug} ${symbol}`)}&type=code`;
+}
 ---
 
 <section class="section" id="work" aria-labelledby="work-heading">
@@ -105,6 +110,7 @@ function resolveProjectMedia(captionId: string): MediaAsset | undefined {
                       href={project.repoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
+                      aria-label={`${labels.viewRepo}: ${project.title} ${labels.opensNewTab}`}
                     >
                       <span>{labels.viewRepo}</span>
                       <ExternalLink size={15} aria-hidden="true" />
@@ -115,9 +121,10 @@ function resolveProjectMedia(captionId: string): MediaAsset | undefined {
                         href={project.secondaryRepoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
+                        aria-label={`${labels.viewRepo}: ${project.secondaryRepoLabel} ${labels.opensNewTab}`}
                       >
                         <span>{project.secondaryRepoLabel}</span>
-                        <ExternalLink size={14} aria-hidden="true" />
+                        <ExternalLink size={15} aria-hidden="true" />
                       </a>
                     )}
                   </div>
@@ -154,6 +161,7 @@ function resolveProjectMedia(captionId: string): MediaAsset | undefined {
                     id={`${project.id}-tab-overview`}
                     aria-selected="true"
                     tabindex="0"
+                    aria-controls={`${project.id}-panel-overview`}
                     data-tab-target={`${project.id}-panel-overview`}
                   >
                     {labels.overviewTab}
@@ -165,6 +173,7 @@ function resolveProjectMedia(captionId: string): MediaAsset | undefined {
                     id={`${project.id}-tab-arch`}
                     aria-selected="false"
                     tabindex="-1"
+                    aria-controls={`${project.id}-panel-arch`}
                     data-tab-target={`${project.id}-panel-arch`}
                   >
                     <Layers size={15} aria-hidden="true" />
@@ -177,9 +186,10 @@ function resolveProjectMedia(captionId: string): MediaAsset | undefined {
                     id={`${project.id}-tab-media`}
                     aria-selected="false"
                     tabindex="-1"
+                    aria-controls={`${project.id}-panel-media`}
                     data-tab-target={`${project.id}-panel-media`}
                   >
-                    <Play size={15} aria-hidden="true" />
+                    <Play size={15} class="flip-rtl" aria-hidden="true" />
                     <span>
                       {labels.mediaTab} ({allProjectMedia.length})
                     </span>
@@ -233,7 +243,7 @@ function resolveProjectMedia(captionId: string): MediaAsset | undefined {
                       <div
                         class="arch-tablist"
                         role="tablist"
-                        aria-label={`${project.title} — ${labels.architectureTab}`}
+                        aria-label={`${project.title}: ${labels.architectureTab}`}
                       >
                         {project.architectureTabs.map((subTab, index) => (
                           <button
@@ -243,6 +253,7 @@ function resolveProjectMedia(captionId: string): MediaAsset | undefined {
                             id={`${project.id}-subtab-${subTab.id}`}
                             aria-selected={index === 0 ? 'true' : 'false'}
                             tabindex={index === 0 ? '0' : '-1'}
+                            aria-controls={`${project.id}-subpanel-${subTab.id}`}
                             data-tab-target={`${project.id}-subpanel-${subTab.id}`}
                           >
                             <span>{subTab.label}</span>
@@ -280,7 +291,17 @@ function resolveProjectMedia(captionId: string): MediaAsset | undefined {
                                 <span class="matrix-stack-label">{labels.symbolsLabel}</span>
                                 <ul class="tag-cluster">
                                   {subTab.codeSymbols.map((sym) => (
-                                    <li class="tech-tag">{sym}</li>
+                                    <li>
+                                      <a
+                                        class="tech-tag symbol-link"
+                                        href={codeSearchUrl(project.repoUrl, sym)}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        aria-label={`${sym} ${labels.opensNewTab}`}
+                                      >
+                                        {sym}
+                                      </a>
+                                    </li>
                                   ))}
                                 </ul>
                               </div>
@@ -331,13 +352,13 @@ function resolveProjectMedia(captionId: string): MediaAsset | undefined {
                                   data-media-title={item.title}
                                   data-media-caption={item.caption}
                                   data-media-alt={item.alt}
-                                  aria-label={`${labels.inspectMedia}: ${item.title}`}
+                                  aria-label={`${labels.inspectMedia}: ${item.title}, ${uiStrings.gifLabel}, ${sizeLabel}`}
                                 >
                                   <div class="media-frame" data-gif-stage>
                                     {posterAsset ? (
                                       <img
-                                        src={posterAsset.path}
-                                        alt={item.alt}
+                                        src={posterAsset.thumbPath ?? posterAsset.path}
+                                        alt=""
                                         width={posterAsset.width}
                                         height={posterAsset.height}
                                         loading="lazy"
@@ -346,7 +367,7 @@ function resolveProjectMedia(captionId: string): MediaAsset | undefined {
                                     ) : (
                                       <div class="media-gif-poster">
                                         <span class="media-gif-play-badge" aria-hidden="true">
-                                          <Play size={20} />
+                                          <Play size={20} class="flip-rtl" />
                                         </span>
                                         <span class="media-gif-poster-title">{item.title}</span>
                                         <span class="media-gif-poster-meta">
@@ -377,10 +398,10 @@ function resolveProjectMedia(captionId: string): MediaAsset | undefined {
                                       aria-pressed="false"
                                     >
                                       <span data-gif-icon-play aria-hidden="true">
-                                        <Play size={13} />
+                                        <Play size={13} class="flip-rtl" />
                                       </span>
                                       <span data-gif-icon-stop hidden aria-hidden="true">
-                                        <Square size={12} />
+                                        <Square size={13} />
                                       </span>
                                       <span data-gif-btn-text>
                                         {uiStrings.playDemo} ({sizeLabel})
@@ -414,14 +435,14 @@ function resolveProjectMedia(captionId: string): MediaAsset | undefined {
                                   data-media-title={item.title}
                                   data-media-caption={item.caption}
                                   data-media-alt={item.alt}
-                                  aria-label={`${labels.inspectMedia}: ${item.title}`}
+                                  aria-label={`${labels.inspectMedia}: ${item.title}, ${formatSizeMb(asset.fileSizeKb)}`}
                                 >
-                                  <div class="media-frame">
+                                  <div class="media-frame media-frame--tall">
                                     <img
-                                      src={asset.path}
-                                      alt={item.alt}
-                                      width={asset.width}
-                                      height={asset.height}
+                                      src={asset.thumbPath ?? asset.path}
+                                      alt=""
+                                      width={asset.thumbPath ? 480 : asset.width}
+                                      height={asset.thumbPath ? 1067 : asset.height}
                                       loading="lazy"
                                       decoding="async"
                                     />
@@ -434,8 +455,10 @@ function resolveProjectMedia(captionId: string): MediaAsset | undefined {
                                 </button>
 
                                 <div class="media-card-body">
-                                  <h5 class="media-card-title">{item.title}</h5>
-                                  <p class="media-card-caption">{item.caption}</p>
+                                  <div>
+                                    <h5 class="media-card-title">{item.title}</h5>
+                                    <p class="media-card-caption">{item.caption}</p>
+                                  </div>
                                 </div>
                               </article>
                             );
@@ -461,7 +484,7 @@ function resolveProjectMedia(captionId: string): MediaAsset | undefined {
   >
     <div class="lightbox-shell">
       <div class="lightbox-header">
-        <h3 id="lightbox-title" class="lightbox-title"></h3>
+        <p id="lightbox-title" class="lightbox-title"></p>
         <button
           type="button"
           id="lightbox-close"
@@ -488,7 +511,7 @@ function resolveProjectMedia(captionId: string): MediaAsset | undefined {
           >
             <ChevronLeft size={18} aria-hidden="true" />
           </button>
-          <span id="lightbox-counter" class="mono" style="font-size: 0.78rem;"></span>
+          <span id="lightbox-counter" class="mono lightbox-counter" role="status" aria-live="polite"></span>
           <button
             type="button"
             id="lightbox-next"
@@ -612,8 +635,12 @@ function resolveProjectMedia(captionId: string): MediaAsset | undefined {
             stage.removeAttribute('aria-busy');
           });
           img.addEventListener('error', function () {
-            loader.remove();
+            stage.innerHTML = originalMarkup;
             stage.removeAttribute('aria-busy');
+            toggleBtn.setAttribute('aria-pressed', 'false');
+            if (stopIcon) stopIcon.setAttribute('hidden', '');
+            if (playIcon) playIcon.removeAttribute('hidden');
+            if (btnText) btnText.textContent = playLabel;
           });
           stage.innerHTML = '';
           stage.appendChild(img);
@@ -656,7 +683,9 @@ function resolveProjectMedia(captionId: string): MediaAsset | undefined {
       dialogImg.removeAttribute('hidden');
       dialogTitle.textContent = trigger.getAttribute('data-media-title') || '';
       dialogCaption.textContent = trigger.getAttribute('data-media-caption') || '';
-      dialogCounter.textContent = activeIndex + 1 + ' / ' + activeGalleryItems.length;
+      var numFmt = new Intl.NumberFormat(document.documentElement.lang || 'en');
+      dialogCounter.textContent =
+        numFmt.format(activeIndex + 1) + ' / ' + numFmt.format(activeGalleryItems.length);
     }
 
     document.querySelectorAll('[data-lightbox-open]').forEach(function (trigger) {
@@ -705,7 +734,7 @@ function resolveProjectMedia(captionId: string): MediaAsset | undefined {
         }
       });
 
-      if (!('closedBy' in HTMLDialogElement.prototype)) {
+      if (typeof HTMLDialogElement !== 'undefined' && !('closedBy' in HTMLDialogElement.prototype)) {
         dialog.addEventListener('click', function (event) {
           if (event.target !== dialog) return;
           var rect = dialog.getBoundingClientRect();

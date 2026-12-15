@@ -1,13 +1,16 @@
 ---
 import { ArrowUp, Globe } from '@lucide/astro';
-import type { FooterContent, NavContent } from '../i18n/types';
+import type { ContactContent, FooterContent, NavContent } from '../i18n/types';
 
 interface Props {
   footer: FooterContent;
   nav: NavContent;
+  contact: ContactContent;
 }
 
-const { footer, nav } = Astro.props;
+const { footer, nav, contact } = Astro.props;
+const targetLang = nav.langToggle.targetHref.includes('/ar') ? 'ar' : 'en';
+const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
@@ -16,8 +19,27 @@ const { footer, nav } = Astro.props;
       <p class="footer-copy">
         <strong>{footer.name}</strong> · {footer.role}
       </p>
-      <p class="footer-sub">{footer.copyright}</p>
+      <p class="footer-sub">© {year} {footer.copyright}</p>
       <p class="footer-sub">{footer.builtWith}</p>
+    </div>
+
+    <div class="footer-contact">
+      <a class="footer-contact-link" href={`mailto:${contact.email}`}>
+        <bdi class="mono">{contact.email}</bdi>
+      </a>
+      {
+        contact.links.map((link) => (
+          <a
+            class="footer-contact-link"
+            href={link.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${link.label}: ${link.handle} ${contact.opensNewTab}`}
+          >
+            {link.label}
+          </a>
+        ))
+      }
     </div>
 
     <div class="nav-actions">
@@ -26,6 +48,8 @@ const { footer, nav } = Astro.props;
         href={nav.langToggle.targetHref}
         data-lang-toggle
         data-base-href={nav.langToggle.targetHref}
+        aria-label={nav.langToggle.ariaLabel}
+        lang={targetLang}
       >
         <Globe size={15} aria-hidden="true" />
         <span>{footer.localeNote}</span>

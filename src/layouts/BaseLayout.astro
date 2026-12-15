@@ -5,13 +5,16 @@ import type { MetaContent } from '../i18n/types';
 interface Props {
   meta: MetaContent;
   canonicalPath: string;
+  noindex?: boolean;
 }
 
-const { meta, canonicalPath } = Astro.props;
+const { meta, canonicalPath, noindex = false } = Astro.props;
 const siteOrigin = Astro.site ? Astro.site.toString().replace(/\/$/, '') : '';
 const enUrl = siteOrigin ? `${siteOrigin}/` : '/';
 const arUrl = siteOrigin ? `${siteOrigin}/ar/` : '/ar/';
 const canonicalUrl = siteOrigin ? `${siteOrigin}${canonicalPath}` : canonicalPath;
+const ogImageUrl = siteOrigin ? `${siteOrigin}/og-image.jpg` : '/og-image.jpg';
+const alternateLocale = meta.lang === 'ar' ? 'en_US' : 'ar_SA';
 ---
 
 <!doctype html>
@@ -20,14 +23,35 @@ const canonicalUrl = siteOrigin ? `${siteOrigin}${canonicalPath}` : canonicalPat
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14120f" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f2e9" />
+    {noindex && <meta name="robots" content="noindex" />}
     <script is:inline>
       (function () {
         try {
           var saved = localStorage.getItem('portfolio-theme');
-          var theme = saved === 'light' ? 'light' : 'dark';
+          var theme =
+            saved === 'light' || saved === 'dark'
+              ? saved
+              : window.matchMedia('(prefers-color-scheme: light)').matches
+                ? 'light'
+                : 'dark';
           var meta = document.querySelector('meta[name="color-scheme"]');
           if (meta) meta.setAttribute('content', theme);
           document.documentElement.dataset.theme = theme;
+        } catch (e) {}
+      })();
+    </script>
+    <script is:inline>
+      (function () {
+        try {
+          if (document.documentElement.lang !== 'en') return;
+          if (window.location.pathname !== '/') return;
+          var savedLocale = localStorage.getItem('portfolio-locale');
+          var prefersArabic =
+            savedLocale === 'ar' ||
+            (!savedLocale && (navigator.language || '').toLowerCase().indexOf('ar') === 0);
+          if (prefersArabic) window.location.replace('/ar/' + window.location.hash);
         } catch (e) {}
       })();
     </script>
@@ -35,25 +59,40 @@ const canonicalUrl = siteOrigin ? `${siteOrigin}${canonicalPath}` : canonicalPat
     <title>{meta.title}</title>
     <meta name="description" content={meta.description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="alternate" hreflang="en" href={enUrl} />
     <link rel="alternate" hreflang="ar" href={arUrl} />
     <link rel="alternate" hreflang="x-default" href={enUrl} />
 
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={meta.ogTitle} />
     <meta property="og:description" content={meta.ogDescription} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={meta.ogTitle} />
     <meta property="og:locale" content={meta.lang === 'ar' ? 'ar_SA' : 'en_US'} />
+    <meta property="og:locale:alternate" content={alternateLocale} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={meta.ogTitle} />
     <meta name="twitter:description" content={meta.ogDescription} />
+    <meta name="twitter:image" content={ogImageUrl} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <noscript>
+      <style>
+        [role='tabpanel'][hidden] { display: block !important; }
+        [data-lightbox-open], [data-gif-toggle] { display: none !important; }
+      </style>
+    </noscript>
   </head>
   <body>
     <a class="skip-link visually-hidden" href="#main-content">

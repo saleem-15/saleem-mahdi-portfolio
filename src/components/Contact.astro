@@ -19,6 +19,12 @@ const { contact } = Astro.props;
         </h2>
         <p class="section-intro">{contact.sectionSubtitle}</p>
 
+        <p class="contact-email-line">
+          <a class="contact-email" href={`mailto:${contact.email}`}>
+            <bdi class="mono">{contact.email}</bdi>
+          </a>
+        </p>
+
         <div class="contact-actions">
           <a class="btn btn--primary" href={`mailto:${contact.email}`}>
             <Mail size={16} aria-hidden="true" />
@@ -57,12 +63,17 @@ const { contact } = Astro.props;
               href={link.url}
               target={link.id === 'email' ? undefined : '_blank'}
               rel={link.id === 'email' ? undefined : 'noopener noreferrer'}
+              aria-label={
+                link.id === 'email'
+                  ? `${link.label}: ${link.handle}`
+                  : `${link.label}: ${link.handle} ${contact.opensNewTab}`
+              }
             >
-              <span style="display: grid; gap: 0.15rem;">
+              <span class="contact-link-stack">
                 <span class="contact-link-label">{link.label}</span>
                 <span class="contact-link-handle mono">{link.handle}</span>
               </span>
-              <ArrowUpRight size={16} aria-hidden="true" style="color: var(--text-muted);" />
+              <ArrowUpRight size={16} class="flip-rtl contact-link-arrow" aria-hidden="true" />
             </a>
           ))
         }
@@ -79,7 +90,7 @@ const { contact } = Astro.props;
     var email = copyBtn.getAttribute('data-email') || '';
     var defaultLabel = copyBtn.getAttribute('data-default-label') || 'Copy email';
     var copiedLabel = copyBtn.getAttribute('data-copied-label') || 'Copied';
-    var failedLabel = copyBtn.getAttribute('data-failed-label') || 'Copy failed — my email is:';
+    var failedLabel = copyBtn.getAttribute('data-failed-label') || 'Copy failed. My email is:';
     var textSpan = copyBtn.querySelector('[data-copy-text]');
     var copyIcon = copyBtn.querySelector('[data-copy-icon]');
     var copiedIcon = copyBtn.querySelector('[data-copied-icon]');
