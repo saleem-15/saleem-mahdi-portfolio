@@ -1,6 +1,7 @@
 ---
 import { ChevronDown } from '@lucide/astro';
 import type { FaqContent } from '../i18n/types';
+import RichText from './RichText.astro';
 
 interface Props {
   faq: FaqContent;
@@ -16,7 +17,7 @@ const { faq } = Astro.props;
       <h2 id="faq-heading" class="section-title">
         {faq.sectionTitle}
       </h2>
-      <p class="section-intro">{faq.sectionIntro}</p>
+      <p class="section-intro"><RichText text={faq.sectionIntro} /></p>
     </div>
 
     <div class="engagement-faq-grid">
@@ -28,7 +29,7 @@ const { faq } = Astro.props;
               <article class="engagement-card">
                 <h4 class="engagement-title">{model.title}</h4>
                 <span class="engagement-fit">{model.fit}</span>
-                <p class="engagement-details">{model.details}</p>
+                <p class="engagement-details"><RichText text={model.details} /></p>
               </article>
             ))
           }
@@ -45,7 +46,7 @@ const { faq } = Astro.props;
                   <span>{item.question}</span>
                   <ChevronDown size={18} class="faq-chevron" aria-hidden="true" />
                 </summary>
-                <p class="faq-answer">{item.answer}</p>
+                <p class="faq-answer"><RichText text={item.answer} /></p>
               </details>
             ))
           }

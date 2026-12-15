@@ -21,14 +21,7 @@ export interface NavLinkItem {
 
 export interface NavContent {
   brandName: string;
-  brandSublabel: string;
-  brandMark: string;
   links: NavLinkItem[];
-  themeToggle: {
-    label: string;
-    toLight: string;
-    toDark: string;
-  };
   langToggle: {
     label: string;
     shortLabel: string;
@@ -60,7 +53,6 @@ export interface HeroProofChip {
 }
 
 export interface HeroContent {
-  availabilityBadge: string;
   eyebrow: string;
   name: string;
   role: string;
@@ -168,6 +160,8 @@ export interface CaseStudiesLabels {
   screenshotsHeading: string;
   inspectMedia: string;
   opensNewTab: string;
+  showAllMedia: string;
+  showFewerMedia: string;
   closeLightbox: string;
   prevMedia: string;
   nextMedia: string;
@@ -252,7 +246,6 @@ export interface FooterContent {
   name: string;
   role: string;
   copyright: string;
-  builtWith: string;
   backToTop: string;
   localeNote: string;
 }

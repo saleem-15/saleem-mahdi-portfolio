@@ -2,6 +2,7 @@
 import { ArrowDownRight, ArrowUpRight } from '@lucide/astro';
 import type { HeroContent } from '../i18n/types';
 import { MEDIA_BY_ID } from '../data/media-manifest';
+import RichText from './RichText.astro';
 
 interface Props {
   hero: HeroContent;
@@ -16,11 +17,6 @@ const showcase = hero.showcaseItems
 <section class="section section--flush hero" aria-labelledby="hero-heading">
   <div class="container hero-grid">
     <div class="hero-main">
-      <div class="availability-pill">
-        <span class="availability-dot" aria-hidden="true"></span>
-        <span>{hero.availabilityBadge}</span>
-      </div>
-
       <div class="hero-identity">
         <p class="hero-name">{hero.name}</p>
         <p class="hero-role">{hero.role}</p>
@@ -30,7 +26,7 @@ const showcase = hero.showcaseItems
         {hero.headline}
       </h1>
 
-      <p class="hero-subheadline">{hero.subheadline}</p>
+      <p class="hero-subheadline"><RichText text={hero.subheadline} /></p>
 
       <div class="hero-actions">
         <a class="btn btn--primary" href="#work">
@@ -54,52 +50,49 @@ const showcase = hero.showcaseItems
           ))
         }
       </ul>
+    </div>
 
+    <aside class="hero-proof" aria-label={hero.showcaseLabel}>
       {
         showcase.length > 0 && (
-          <div class="hero-showcase-wrap">
-            <p class="hero-showcase-label">{hero.showcaseLabel}</p>
-            <div class="hero-showcase">
-              {showcase.map(({ item, asset }, index) => (
-                <a class="hero-phone" href="#instagram-client" aria-label={item.alt}>
-                  <span class="hero-phone-frame">
-                    <img
-                      src={asset.path}
-                      alt=""
-                      width={asset.width}
-                      height={asset.height}
-                      loading={index === 0 ? 'eager' : 'lazy'}
-                      decoding="async"
-                      fetchpriority={index === 0 ? 'high' : 'auto'}
-                    />
-                  </span>
-                  <span class="hero-phone-title">{item.title}</span>
-                </a>
-              ))}
-            </div>
+          <div class="hero-proof-phones">
+            {showcase.map(({ item, asset }, index) => (
+              <a class="hero-phone" href="#instagram-client" aria-label={item.alt}>
+                <span class="hero-phone-frame">
+                  <img
+                    src={asset.path}
+                    alt=""
+                    width={asset.width}
+                    height={asset.height}
+                    loading={index === 0 ? 'eager' : 'lazy'}
+                    decoding="async"
+                    fetchpriority={index === 0 ? 'high' : 'auto'}
+                  />
+                </span>
+                <span class="hero-phone-title">{item.title}</span>
+              </a>
+            ))}
           </div>
         )
       }
-    </div>
 
-    <aside class="hero-dossier" aria-label={hero.role}>
-      <div class="dossier-head">
-        <span>{hero.eyebrow}</span>
-      </div>
+      <p class="hero-proof-label">{hero.showcaseLabel}</p>
 
-      <dl class="dossier-list">
+      <dl class="hero-cred-strip">
         {
           hero.credentials.map((item) => (
-            <div class="dossier-row">
-              <dt class="dossier-label">{item.label}</dt>
-              <dd class="dossier-value">{item.value}</dd>
+            <div class="hero-cred-row">
+              <dt class="hero-cred-label">{item.label}</dt>
+              <dd class="hero-cred-value">
+                <RichText text={item.value} />
+              </dd>
             </div>
           ))
         }
       </dl>
 
-      <div class="dossier-stack">
-        <p class="dossier-stack-label">{hero.focusStackLabel}</p>
+      <div class="hero-proof-stack">
+        <p class="hero-cred-label">{hero.focusStackLabel}</p>
         <ul class="tag-cluster">
           {hero.focusStackItems.map((tag) => <li class="tech-tag">{tag}</li>)}
         </ul>

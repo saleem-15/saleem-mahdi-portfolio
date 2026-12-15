@@ -16,8 +16,6 @@ export const ar: PortfolioDictionary = {
   },
   nav: {
     brandName: 'سليم مهدي',
-    brandSublabel: 'مطوّر Flutter',
-    brandMark: 'SM',
     links: [
       { id: 'capabilities', label: 'ماذا أجيد', href: '#capabilities' },
       { id: 'work', label: 'دراسات حالة', href: '#work' },
@@ -25,11 +23,6 @@ export const ar: PortfolioDictionary = {
       { id: 'faq', label: 'العمل معي', href: '#faq' },
       { id: 'contact', label: 'تواصل معي', href: '#contact' },
     ],
-    themeToggle: {
-      label: 'تبديل المظهر',
-      toLight: 'التبديل إلى الوضع الفاتح',
-      toDark: 'التبديل إلى الوضع الداكن',
-    },
     langToggle: {
       label: 'English',
       shortLabel: 'EN',
@@ -44,10 +37,9 @@ export const ar: PortfolioDictionary = {
     primaryCta: 'لنبدأ محادثة',
   },
   hero: {
-    availabilityBadge: 'متاح لعمل جديد في Flutter · عن بُعد',
     eyebrow: 'مطوّر Flutter',
     name: 'سليم مهدي',
-    role: 'مطوّر Flutter',
+    role: 'مطوّر Flutter · متاح لعمل جديد · عن بُعد',
     headline: 'أبني تطبيقات Flutter تصمد على الهواتف الحقيقية.',
     subheadline:
       'أساعد الوكالات وفرق المنطقة في إصلاح خلاصات الفيديو التي تنهار على الهواتف ذات الذاكرة 3 جيجابايت، وإضافة الحفظ المحلي للعمل دون اتصال، وإعداد الاختبارات والنشر لتسليم نظيف. أبني تطبيقات Flutter منذ عام 2022، وأبحث الآن عن أول عمل لي مع وكالة أو عميل. أعمل بالعربية والإنجليزية.',
@@ -208,6 +200,8 @@ export const ar: PortfolioDictionary = {
       screenshotsHeading: 'لقطات شاشة مختارة',
       inspectMedia: 'تكبير العرض',
       opensNewTab: '(يُفتح في تبويب جديد)',
+      showAllMedia: 'عرض كل اللقطات',
+      showFewerMedia: 'عرض أقل',
       closeLightbox: 'إغلاق المعاينة',
       prevMedia: 'العنصر السابق',
       nextMedia: 'العنصر التالي',
@@ -569,7 +563,7 @@ export const ar: PortfolioDictionary = {
   workflow: {
     sectionEyebrow: 'أسلوب العمل',
     sectionTitle: 'كيف أعمل على أي مشروع',
-    sectionIntro: 'ثلاث عادات بالترتيب. وهي ما يبقي كود المشاريع أعلاه جاهزًا للتعديل التالي.',
+    sectionIntro: 'ثلاث عادات أتبعها في كل مشروع، بهذا الترتيب.',
     principles: [
       {
         step: '01',
@@ -708,7 +702,6 @@ export const ar: PortfolioDictionary = {
     name: 'سليم مهدي',
     role: 'مطوّر Flutter',
     copyright: 'سليم مهدي. أرقام المشاريع مرتبطة بالمستودعات المذكورة أعلاه.',
-    builtWith: 'بُني بـ Astro · بالعربية والإنجليزية',
     backToTop: 'العودة للأعلى',
     localeNote: 'Switch to English',
   },

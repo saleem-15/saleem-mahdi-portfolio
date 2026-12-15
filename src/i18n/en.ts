@@ -16,8 +16,6 @@ export const en: PortfolioDictionary = {
   },
   nav: {
     brandName: 'Saleem Mahdi',
-    brandSublabel: 'Flutter Developer',
-    brandMark: 'SM',
     links: [
       { id: 'capabilities', label: 'Capabilities', href: '#capabilities' },
       { id: 'work', label: 'Case Studies', href: '#work' },
@@ -25,11 +23,6 @@ export const en: PortfolioDictionary = {
       { id: 'faq', label: 'Engagement', href: '#faq' },
       { id: 'contact', label: 'Contact', href: '#contact' },
     ],
-    themeToggle: {
-      label: 'Toggle color theme',
-      toLight: 'Switch to light theme',
-      toDark: 'Switch to dark theme',
-    },
     langToggle: {
       label: 'العربية',
       shortLabel: 'AR',
@@ -44,10 +37,9 @@ export const en: PortfolioDictionary = {
     primaryCta: 'Start a conversation',
   },
   hero: {
-    availabilityBadge: 'Available for new Flutter work · Remote',
     eyebrow: 'Flutter developer',
     name: 'Saleem Mahdi',
-    role: 'Flutter Developer',
+    role: 'Flutter Developer · Available for new work · Remote',
     headline: 'I build Flutter apps that hold up on real phones.',
     subheadline:
       'I help agencies and MENA teams fix video feeds that crash on phones with 3 GB of RAM, add offline caching, and set up tests and releases for a clean handover. Building Flutter apps since 2022, I am now looking for my first agency or client work. I work in Arabic and English.',
@@ -209,6 +201,8 @@ export const en: PortfolioDictionary = {
       screenshotsHeading: 'Screen Gallery',
       inspectMedia: 'Inspect full size',
       opensNewTab: '(opens in new tab)',
+      showAllMedia: 'Show all screenshots',
+      showFewerMedia: 'Show fewer',
       closeLightbox: 'Close preview',
       prevMedia: 'Previous item',
       nextMedia: 'Next item',
@@ -226,7 +220,7 @@ export const en: PortfolioDictionary = {
         secondaryRepoUrl: 'https://github.com/Mohammed-Alijl/instagram-API',
         secondaryRepoLabel: 'Backend by Mohammed Al-Ajil (Laravel)',
         summary:
-          'I built this social feed and Reels app in Flutter, using the Laravel backend above. The first version crashed on phones with little RAM and showed a blank screen when opened offline. Instead of starting over, I fixed it piece by piece: video players that were never disposed, images decoding at full size, and no local cache. In my Samsung A12 test (3 GB RAM), it completed 100+ scrolls without an OOM crash, and the feed opens instantly from local storage.',
+          'I built this social feed and Reels app in Flutter, using the Laravel backend above. The first version crashed on phones with little RAM and showed a blank screen when opened offline. I fixed it piece by piece: video players that were never disposed, images decoding at full size, and no local cache. In my Samsung A12 test (3 GB RAM), it completed 100+ scrolls without an OOM crash, and the feed opens instantly from local storage.',
         metrics: [
           {
             label: '3 GB RAM Stability',
@@ -571,7 +565,7 @@ export const en: PortfolioDictionary = {
     sectionEyebrow: 'My process',
     sectionTitle: 'How I work on a project',
     sectionIntro:
-      'Three habits, in order. They keep the code in the projects above ready for the next change.',
+      'Three habits I follow on every project, in this order.',
     principles: [
       {
         step: '01',
@@ -716,7 +710,6 @@ export const en: PortfolioDictionary = {
     name: 'Saleem Mahdi',
     role: 'Flutter Developer',
     copyright: 'Saleem Mahdi. Project figures link to the repositories named above.',
-    builtWith: 'Built with Astro · English / العربية',
     backToTop: 'Back to top',
     localeNote: 'Switch to العربية',
   },

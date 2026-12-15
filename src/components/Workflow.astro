@@ -1,6 +1,7 @@
 ---
 import { ShieldCheck } from '@lucide/astro';
 import type { WorkflowContent } from '../i18n/types';
+import RichText from './RichText.astro';
 
 interface Props {
   workflow: WorkflowContent;
@@ -16,7 +17,7 @@ const { workflow } = Astro.props;
       <h2 id="workflow-heading" class="section-title">
         {workflow.sectionTitle}
       </h2>
-      <p class="section-intro">{workflow.sectionIntro}</p>
+      <p class="section-intro"><RichText text={workflow.sectionIntro} /></p>
     </div>
 
     <div class="workflow-grid">
@@ -29,7 +30,7 @@ const { workflow } = Astro.props;
               </span>
               <div class="workflow-step-content">
                 <h3 class="workflow-step-title">{item.title}</h3>
-                <p class="workflow-step-desc">{item.description}</p>
+                <p class="workflow-step-desc"><RichText text={item.description} /></p>
               </div>
             </li>
           ))
@@ -46,7 +47,7 @@ const { workflow } = Astro.props;
           {workflow.aiDelivery.title}
         </h3>
         <p class="audience-summary ai-panel-summary">
-          {workflow.aiDelivery.summary}
+          <RichText text={workflow.aiDelivery.summary} />
         </p>
 
         <ul class="ai-guardrails">
@@ -54,7 +55,7 @@ const { workflow } = Astro.props;
             workflow.aiDelivery.guardrails.map((guardrail) => (
               <li class="ai-guardrail">
                 <span class="ai-guardrail-title">{guardrail.title}</span>
-                <span class="ai-guardrail-detail">{guardrail.detail}</span>
+                <span class="ai-guardrail-detail"><RichText text={guardrail.detail} /></span>
               </li>
             ))
           }

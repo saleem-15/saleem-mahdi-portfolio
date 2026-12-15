@@ -1,8 +1,8 @@
 # Portfolio Source of Truth — Saleem Mahdi
 
-Last updated: 2026-12-15
+Last updated: 2026-12-15 (v3 Warm Studio Editorial redesign merged with deep-review honesty fixes)
 Owner: Saleem Mahdi (سليم مهدي)
-Status: Active v1 baseline (pending Saleem review on Open Decisions in Section 7)
+Status: Active. v3 shipped: light-only warm editorial theme, honest since-2022 / first-client-work positioning, hero visual proof, curated media, BiDi-safe Arabic prose (pending Saleem review on Open Decisions in Section 7)
 
 ---
 
@@ -17,8 +17,8 @@ Status: Active v1 baseline (pending Saleem review on Open Decisions in Section 7
   - LinkedIn: `https://www.linkedin.com/in/saleem-mahdi`
   - GitHub: `https://github.com/saleem-15`
 
-### Positioning Thesis
-Saleem builds production-minded Flutter clients focused on runtime stability, clean module boundaries, offline-first data flows, and automated delivery pipelines. Rather than presenting UI clones or surface-level prototypes, this portfolio foregrounds how he diagnoses hardware bottlenecks, enforces state and dependency lifecycles, retrofits existing codebases safely, and ships verifiable builds.
+### Positioning Thesis (v3, honest mid-level)
+Saleem is a Flutter developer building since 2022, now looking for his first agency or client work, who builds clean mobile apps, fixes hard performance and offline bugs on low-end phones, and writes code other developers can maintain. The portfolio leads with visible proof (real screenshots in the hero, playable demos, linked repos) and names projects for what they are. It never claims senior/principal/architect framing, client experience, or "production-grade systems": the first project is a social feed refactored after OOM crashes on a 3 GB Samsung A12 test, with offline caching added; the second is a modular Clean Architecture news client built with BLoC, tests, and CI/CD. Verified facts (test counts, packages, device tests, solo ownership of Nuntium, backend credit to Mohammed Al-Ajil on `instagram-clone`) stay exact and scoped; no client metrics are invented and no career gap is mentioned.
 
 ---
 
@@ -26,8 +26,8 @@ Saleem builds production-minded Flutter clients focused on runtime stability, cl
 
 | Audience | Priority | What They Are Hiring For | What This Portfolio Proves | Primary Sections Serving Them |
 | :--- | :--- | :--- | :--- | :--- |
-| **Software Agencies (MENA & Global)** | Primary | Dependable Flutter engineers/contractors who can step into active client codebases, refactor legacy modules without breaking releases, prevent crashes on budget Android hardware, and ship clean PRs under CI checks. | Refactoring a live GetX/Dio/Isar client to zero OOM crashes on a 3 GB RAM Samsung A12; strict Feature-First Clean Architecture with BLoC/Cubit and scoped GetIt DI; 3-workflow GitHub Actions CI/CD; candid engineering trade-off logs. | Hero, Capabilities Matrix, Flagship Case Studies (Architecture Deep-Dive), Workflow & AI Delivery, Agency Engagement FAQ |
-| **Gulf / MENA Freelance Clients & Remote Product Teams** | Secondary | Clear Arabic/English communication, native LTR/RTL support, reliable auth and offline caching, predictable milestone delivery, and maintainable handover. | Native bilingual Arabic (RTL) and English (LTR) experience; runtime i18n switching (`easy_localization`); Firebase Auth + social sign-in + Laravel REST integration; clean handover backed by documentation and tests. | Hero, Value Prop Split, Flagship Media Demos, Contact & Engagement Model |
+| **Software teams & agencies (MENA & Global)** | Primary | A dependable Flutter developer who can step into active codebases, fix crashes on budget Android hardware, and ship clean PRs under CI checks. | Refactoring a live GetX/Dio/Isar client with no OOM crashes seen in a 100+ scroll test on a 3 GB RAM Samsung A12; Feature-First Clean Architecture with BLoC/Cubit and scoped GetIt DI; 3-workflow GitHub Actions CI/CD. | Hero (visual proof), Capabilities, Flagship Case Studies, Workflow, Engagement FAQ |
+| **Freelance founders, startups & remote product teams (Gulf / MENA)** | Primary | Clear Arabic/English communication, native LTR/RTL support, reliable auth and offline caching, predictable delivery, maintainable handover. | Native bilingual Arabic (RTL) and English (LTR); runtime i18n switching (`easy_localization`); Firebase Auth + social sign-in + Laravel REST integration (backend by Mohammed Al-Ajil); clean handover backed by documentation and tests. | Hero, Positioning, Flagship Media Demos, Contact & Engagement Model |
 
 ---
 
@@ -53,24 +53,36 @@ Saleem builds production-minded Flutter clients focused on runtime stability, cl
 
 ---
 
-## 5. Visual Identity & Typography Decisions
+## 5. Visual Identity & Typography Decisions (v3 — Warm Studio Editorial, shipped)
 
-- **Aesthetic Direction:** Editorial Technical Craft. Warm charcoal-brown dark default theme paired with an optional warm paper light theme (persisted in `localStorage`, zero-flash head initialization, OS preference respected on first visit).
-- **Color Discipline:** Warm ink/paper surfaces, crisp `1px` hairline structural borders (border tokens raised for visibility), and a muted clay/terracotta accent reserved for primary actions and active states. Avoid generic purple/indigo gradient aesthetics. Light-theme small text must pass WCAG AA (muted `#655c4d`, accent text `#9c4523`).
+- **Aesthetic Direction:** Warm Studio Editorial. **Light-only** experience (dark theme toggle removed from `Navbar.astro`, `BaseLayout.astro`, and `global.css`; `color-scheme: light`). The site should read as a personal studio portfolio, not a dark developer template: warm ivory paper, white cards, hairline borders, restrained single accent, real phone screenshots above the fold.
+- **Palette (exact tokens in `src/styles/global.css`):**
+  - Canvas: `#FAF9F6` · Elevated card surface: `#FFFFFF` · Inset / phone & media frames: `#F1EFE9`
+  - Primary ink: `#18181B` · Secondary ink: `#52525B` · Muted: `#6E6D68`
+  - Hairline borders: `#E5E1D8` · Interactive borders: `#B8B2A6`
+  - Single accent: Deep Forest `#166534` (hover `#14532D`, soft tint `rgba(22, 101, 52, 0.08)`)
+- **Strict 90/8/2 color discipline:** `--accent` is used ONLY for primary buttons, active tabs, and key links/focus. It is never applied to `[01]` labels, `/` list markers, checkmarks, metric numbers, FAQ chevrons, contact arrows, badges, or card hovers — those stay in neutral ink/muted stone. `.media-frame`, `.media-gif-poster`, and `.lightbox-stage` use `#F1EFE9` / `#FFFFFF` with subtle borders; no dark rectangles on light cards, no dark pill badges over media.
 - **Typography:**
-  - English Display: `Bricolage Grotesque`
-  - English Body: `Public Sans`
-  - Arabic Display & Body: `IBM Plex Sans Arabic` at weight 600 max for headings (tuned line-height and logical spacing for `:lang(ar)`; Arabic display line-height at least 1.35)
-  - Technical Tags, Metrics & Symbols: `JetBrains Mono` / `IBM Plex Mono`
-- **LTR / RTL Parity:** Full CSS logical properties (`margin-inline`, `padding-inline`, `inset-inline-start`, `text-align: start`) so `/ar` renders as a native RTL layout rather than a mirrored afterthought. Code symbols, package names, and URLs remain LTR inside RTL prose.
+  - English Hero `h1` only: `Newsreader` (500, `-0.02em` tracking)
+  - English UI, `h2`–`h4`, body: `DM Sans` (400 / 500 / 600; no 700 blocks)
+  - Arabic headings & body (`:lang(ar)`): `IBM Plex Sans Arabic` (400 / 500 / 600 max, generous line-height)
+  - Code / technical tags: `IBM Plex Mono` (400 / 500)
+  - Removed: `Space Grotesk`, `Plus Jakarta Sans`, `JetBrains Mono` (and the interim v2 `Bricolage Grotesque` / `Public Sans`).
+- **Hero (Visual Proof First):** The right column is a Visual Proof Preview — 2–3 real screenshots from `public/media/hero/` framed on `#F1EFE9` — with a compact credential strip (experience since 2022, core stack, languages) beneath. Real Flutter UI must be visible within 3 seconds above the fold; the old text-heavy `hero-dossier` wall is retired.
+- **v3.1 de-templating (shipped):** Navbar brand is a plain text wordmark only (no `SM` box, no sublabel — name/role appear once, in the hero). The availability pill is gone; availability is folded into the hero role line (`Flutter Developer · Available for new work · Remote`). Contact rows carry real LinkedIn/GitHub glyphs from `simple-icons` pinned to `^13.21.0` (v14+ dropped LinkedIn; Lucide ships no brand icons), supplemented — never replaced — by label + handle text. The footer “Built with Astro” line is removed.
+- **Layout variety:** Sections no longer repeat identical 2-column bordered card boxes. Positioning is an editorial hairline list, Capabilities keeps an aligned matrix (`.matrix-cell` uses `grid-template-rows: 1fr auto` so footers line up), Workflow is an open numbered list with a plain AI aside, and Engagement/FAQ uses hairline rows. `sectionEyebrow` / `.section-tag` is rendered cleanly in every section header.
+- **LTR / RTL Parity:** Full CSS logical properties so `/ar` renders as a native RTL layout. Inline Latin identifiers inside Arabic prose (`droppable()`, `[i-1, i, i+1]`, `_debounceRestartable`, `async*`) are wrapped at render time in `<bdi dir="ltr">` by `src/utils/rich-text.ts` via the `RichText` component, so they never invert. Directional icons (`ArrowUpRight`, lightbox chevrons) flip correctly under `[dir="rtl"]`.
+- **Mobile ergonomics (390×844):** `.icon-btn` and `.media-action-btn` minimum touch targets `>= 44px`; `.tablist` bars get a scroll-fade cue when overflowing; `linkedin.com/in/saleem-mahdi` never wraps mid-handle (nowrap, isolated LTR).
+- **Media curation:** Flagship 01 shows its 6 best screenshots by default with a toggle to expand to all 10 screenshots (15 media items total incl. 5 GIFs). Nuntium's 4 GIFs have static first-frame posters in `public/media/nuntium/posters/`, mapped in `POSTER_BY_GIF_ID` (CaseStudies.astro) and `NUNTIUM_POSTERS` (`media-manifest.ts`). `.metrics-strip` is 2×2 on small screens, 4×1 on desktop — never an orphan tile.
+- **Contact:** One email presentation only — primary mailto CTA + copy button + the address shown once as text — plus LinkedIn/GitHub rows with real brand glyphs. No price, personal timezone, start date, or response-time promise is published until Saleem supplies those facts.
 
 ---
 
 ## 6. Bilingual Copy & Technical Glossary Decisions
 
-- **Positioning (v2, post-review):** Honest Flutter developer building since 2022, looking for first agency/client work (no client experience is claimed until there is a named engagement). Lead with reliability, execution, and visible proof (real phone screenshots in the hero, playable demos), not senior/architect framing. Experience wording is "Building Flutter apps since 2022" in both locales, with no years-of-experience number. Projects are named for what they are: an "Instagram-style social app" built to stress-test video/memory on low-end phones, and a solo bilingual news app, never "production-grade systems".
+- **Positioning (v2, post-review):** Honest Flutter developer building since 2022, looking for first agency/client work. Lead with reliability, execution, and visible proof (real phone screenshots in the hero, playable demos), not senior/architect framing. Projects are named for what they are: an "Instagram-style social app" built to stress-test video/memory on low-end phones, and a solo bilingual news app — never "production-grade systems".
 - **English Tone:** Plain, direct sentences a person would say on a call. No "not X, but Y" contrasts, no forced triads, no staged essay openers. Specifics (device, class, number) over slogans.
-- **Arabic Tone:** Conversational-professional Arabic as a MENA developer actually writes to founders and tech leads — written natively, not translated from English. Banned calques: `أنابيب الوسائط`, `ميزانية الذاكرة`, `سلامة الذاكرة`, `هندسة الإطلاق`, `تهيئة دافئة`, `حارس` for a code guard, `بوابة تحقق لطلبات السحب`, `الوكالات البرمجية`, `المهندس المنفرد`. Inline Latin code tokens in Arabic prose are phrased so they sit mid-sentence followed by Arabic words (no trailing `()`, `[]`, `*` clusters that invert under BiDi); standalone symbols live in isolated `.tech-tag` chips.
+- **Arabic Tone:** Conversational-professional Arabic as a MENA developer actually writes to founders and tech leads — written natively, not translated from English. Banned calques: `أنابيب الوسائط`, `ميزانية الذاكرة`, `سلامة الذاكرة`, `هندسة الإطلاق`, `تهيئة دافئة`, `حارس` for a code guard, `بوابة تحقق لطلبات السحب`, `الوكالات البرمجية`, `المهندس المنفرد`, `مهندس Flutter المنفرد`. Preferred natural phrasings: `معالجة الفيديو والصور وضبط استهلاك الذاكرة`, `هيكلة الكود، كفاءة الأداء، وأتمتة النشر`, `شركات البرمجة وفرق العمل`, `طوّرت المشروع بالكامل بنفسي`, `تهيئة مسبقة للمقطع التالي`. Standard developer terms (`Flutter`, `BLoC`, `MediaCodec`, `CI/CD`, `PR`, `API`) stay in English inside smooth Arabic sentences. Inline Latin code tokens in Arabic prose are wrapped in `<bdi dir="ltr">` at render time (`src/utils/rich-text.ts`) so `droppable()`, `[i-1, i, i+1]`, `_debounceRestartable`, and `async*` keep LTR order mid-sentence; standalone symbols also live in isolated `.tech-tag` chips.
 
 ### Canonical EN ↔ AR Technical Glossary
 
@@ -122,7 +134,7 @@ Saleem builds production-minded Flutter clients focused on runtime stability, cl
 1. **Option A — Direct Systems Engineer (v1, retired):** Matter-of-fact tone centered on runtime stability, clean module boundaries, memory budgets, and testable delivery. Best fit for agency technical leads and senior hiring managers. Retired in v2: it clashed with the honest ~2-years-post-grad positioning and read as senior cosplay.
 2. **Option B — Agency Delivery Partner:** Emphasizes dropping into existing client repositories, resolving technical debt incrementally, and hitting sprint milestones.
 3. **Option C — Product-Minded Builder:** Balances mobile UX craft and Arabic/English product polish with architectural rigor for direct MENA founders.
-4. **Option D — Honest builder with visible proof (Shipped in v2):** Plain-spoken Flutter developer (~2 yrs post-graduation); headline promise is apps that hold up on real phones; three real phone screenshots sit in the hero; every claim traces to linked repos.
+4. **Option D — Honest builder with visible proof (Shipped in v2):** Plain-spoken Flutter developer building since 2022; headline promise is apps that hold up on real phones; three real phone screenshots sit in the hero; claims link to the named repositories.
 
 ### Custom Tagline Candidates (EN + AR)
 1. **Candidate 1 (v1, retired):**
@@ -142,7 +154,7 @@ Saleem builds production-minded Flutter clients focused on runtime stability, cl
    - AR: `هندسة برمجية لتطبيقات Flutter مختبرة تحت قيود الأجهزة والشبكات الحقيقية.`
 
 ### Avatar / Headshot Status
-- **Current Status:** No headshot asset is committed in v1. The portfolio uses the `"SM"` architectural monogram mark cleanly without broken or stock imagery.
+- **Current Status:** No headshot asset is committed. The v3 navbar is a plain text wordmark only (the earlier `"SM"` monogram was removed in the redesign).
 - **Recommendation:** Add a crisp, neutral-background portrait photo later if desired for direct MENA client trust; keep it optional so layout balance never depends on an image.
 
 ### Open Decisions for Saleem Tracker
@@ -151,11 +163,11 @@ Saleem builds production-minded Flutter clients focused on runtime stability, cl
 | :--- | :--- | :--- | :--- | :--- |
 | `OD-01` | Bio Tone | Option A (Direct Systems Engineer) | Keep A, or shift emphasis toward Option B (Agency Partner) / Option C (Product Builder) | Pending review |
 | `OD-02` | Tagline Pair | Candidate 1 | Pick from Candidates 1–4 or supply custom line | Pending review |
-| `OD-03` | Availability Label | "Available for new Flutter work · Remote" | Customize to specific availability window or contract-only / full-time-only | Decided 2026-12-15: keep general label; no price, timezone, start date, or hours published yet (never invent these) |
-| `OD-04` | Headshot Photo | Monogram `"SM"` only | Provide high-res portrait (`public/media/avatar.jpg`) or keep typographic mark | Pending review |
+| `OD-03` | Availability Label | "Available for new work · Remote" folded into the hero role line | Customize to specific availability window or contract-only / full-time-only | Decided 2026-12-15: keep general label; no price, timezone, start date, or hours published yet (never invent these) |
+| `OD-04` | Headshot Photo | Plain text wordmark only (no monogram, no headshot) | Provide high-res portrait (`public/media/avatar.jpg`) or keep wordmark | Pending review |
 | `OD-05` | GIF Caption Verification | Frame-verified captions for `home-feed-demo` (offline launch + SWR feed) and `offline-mode-demo` (double-tap to like) | Canonical IDs kept synced with `media-manifest.ts`; optional file rename post-v1 | Verified & aligned |
 | `OD-06` | Resume / CV Link | Omitted (not fabricated) | Add `public/resume.pdf` (EN and optional AR) and wire CTA | Decided 2026-12-15: omitted for now; add only when a real file exists |
-| `OD-07` | Contact Mechanism | Visible email text + copy-email button + `mailto:` + LinkedIn/GitHub | Keep zero-backend static contact, or add static form endpoint (Formspree/Web3Forms) | Decided 2026-12-15: keep zero-backend static contact with visible address |
+| `OD-07` | Contact Mechanism | Visible email text + copy-email button + `mailto:` + LinkedIn/GitHub brand rows | Keep zero-backend static contact, or add static form endpoint (Formspree/Web3Forms) | Decided 2026-12-15: keep zero-backend static contact with visible address |
 | `OD-08` | Custom Domain & Canonical URL | No `site` key in Astro config yet; canonical/hreflang fall back to relative paths | Set final production domain as `site:` for absolute `og:url`, `hreflang` canonicals, sitemap, and `og:image` | Pending deploy: domain still needed from Saleem; do not invent one |
 
 ---

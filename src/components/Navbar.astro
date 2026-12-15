@@ -1,5 +1,5 @@
 ---
-import { Sun, Moon, Globe, Menu, X, ArrowUpRight } from '@lucide/astro';
+import { Globe, Menu, X, ArrowUpRight } from '@lucide/astro';
 import type { NavContent } from '../i18n/types';
 
 interface Props {
@@ -14,11 +14,7 @@ const targetLang = nav.langToggle.targetHref.includes('/ar') ? 'ar' : 'en';
 <header class="site-header" id="top">
   <div class="container nav-bar">
     <a class="brand-link" href={homeHref}>
-      <span class="brand-mark" aria-hidden="true">{nav.brandMark}</span>
-      <span class="brand-meta">
-        <span class="brand-name">{nav.brandName}</span>
-        <span class="brand-sub">{nav.brandSublabel}</span>
-      </span>
+      <span class="brand-name">{nav.brandName}</span>
     </a>
 
     <nav class="nav-links" aria-label={nav.primaryLabel}>
@@ -32,22 +28,6 @@ const targetLang = nav.langToggle.targetHref.includes('/ar') ? 'ar' : 'en';
     </nav>
 
     <div class="nav-actions">
-      <button
-        type="button"
-        class="icon-btn"
-        data-theme-toggle
-        data-label-to-light={nav.themeToggle.toLight}
-        data-label-to-dark={nav.themeToggle.toDark}
-        aria-label={nav.themeToggle.toLight}
-      >
-        <span class="theme-icon-light" aria-hidden="true">
-          <Sun size={18} />
-        </span>
-        <span class="theme-icon-dark" aria-hidden="true">
-          <Moon size={18} />
-        </span>
-      </button>
-
       <a
         class="icon-btn"
         href={nav.langToggle.targetHref}
@@ -87,11 +67,7 @@ const targetLang = nav.langToggle.targetHref.includes('/ar') ? 'ar' : 'en';
     <div class="mobile-drawer-inner">
       <div class="mobile-drawer-head">
         <div class="brand-link">
-          <span class="brand-mark" aria-hidden="true">{nav.brandMark}</span>
-          <span class="brand-meta">
-            <span class="brand-name">{nav.brandName}</span>
-            <span class="brand-sub">{nav.brandSublabel}</span>
-          </span>
+          <span class="brand-name">{nav.brandName}</span>
         </div>
         <button
           type="button"
@@ -138,45 +114,7 @@ const targetLang = nav.langToggle.targetHref.includes('/ar') ? 'ar' : 'en';
 
 <script is:inline>
   (function () {
-    // 1. Theme toggle & cross-tab sync
-    var themeBtn = document.querySelector('[data-theme-toggle]');
-    var metaTheme = document.querySelector('meta[name="color-scheme"]');
-
-    function applyTheme(theme) {
-      if (metaTheme) metaTheme.setAttribute('content', theme);
-      document.documentElement.dataset.theme = theme;
-      if (themeBtn) {
-        var nextLabel =
-          theme === 'light'
-            ? themeBtn.getAttribute('data-label-to-dark')
-            : themeBtn.getAttribute('data-label-to-light');
-        if (nextLabel) themeBtn.setAttribute('aria-label', nextLabel);
-      }
-    }
-
-    var currentTheme =
-      (metaTheme && metaTheme.getAttribute('content')) === 'light' ? 'light' : 'dark';
-    applyTheme(currentTheme);
-
-    if (themeBtn) {
-      themeBtn.addEventListener('click', function () {
-        var active =
-          document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
-        var next = active === 'light' ? 'dark' : 'light';
-        applyTheme(next);
-        try {
-          localStorage.setItem('portfolio-theme', next);
-        } catch (e) {}
-      });
-    }
-
-    window.addEventListener('storage', function (event) {
-      if (event.key === 'portfolio-theme') {
-        applyTheme(event.newValue === 'light' ? 'light' : 'dark');
-      }
-    });
-
-    // 2. Language toggle preserving section hash, and remember the choice
+    // 1. Language toggle preserving section hash, and remember the choice
     var langLinks = document.querySelectorAll('[data-lang-toggle]');
     langLinks.forEach(function (link) {
       link.addEventListener('click', function (event) {
@@ -194,7 +132,7 @@ const targetLang = nav.langToggle.targetHref.includes('/ar') ? 'ar' : 'en';
       });
     });
 
-    // 3. Mobile drawer native <dialog>
+    // 2. Mobile drawer native <dialog>
     var drawer = document.getElementById('mobile-drawer');
     var openBtn = document.getElementById('mobile-menu-open');
     var closeBtn = document.getElementById('mobile-menu-close');

@@ -12,6 +12,7 @@ import {
 } from '@lucide/astro';
 import type { FlagshipCaseStudiesContent, Locale } from '../i18n/types';
 import { MEDIA_BY_ID, type MediaAsset } from '../data/media-manifest';
+import RichText from './RichText.astro';
 
 interface Props {
   caseStudies: FlagshipCaseStudiesContent;
@@ -90,11 +91,11 @@ function codeSearchUrl(repoUrl: string, symbol: string): string {
       {
         projects.map((project) => {
           const gifs = project.mediaCaptions.filter((m) => m.kind === 'gif');
-          const screenshots = project.mediaCaptions.filter(
-            (m) =>
-              m.kind === 'screenshot' &&
-              (project.id !== 'instagram-client' || FEATURED_SCREENSHOT_IDS.has(m.id)),
-          );
+          const screenshots = project.mediaCaptions.filter((m) => m.kind === 'screenshot');
+          // Flagship 01: 6 best screens by default, the rest behind a toggle.
+          const hasExtraScreenshots =
+            project.id === 'instagram-client' &&
+            screenshots.some((m) => !FEATURED_SCREENSHOT_IDS.has(m.id));
           const allProjectMedia = [...gifs, ...screenshots];
 
           return (
@@ -137,7 +138,7 @@ function codeSearchUrl(repoUrl: string, symbol: string): string {
                   </div>
                   <div class="meta-pair">
                     <span class="meta-label">{labels.scope}</span>
-                    <span class="meta-value">{project.scopeNote}</span>
+                    <span class="meta-value"><RichText text={project.scopeNote} /></span>
                   </div>
                 </div>
               </div>
@@ -147,7 +148,7 @@ function codeSearchUrl(repoUrl: string, symbol: string): string {
                   <div class="metric-cell">
                     <span class="metric-label">{metric.label}</span>
                     <span class="metric-value">{metric.value}</span>
-                    <span class="metric-detail">{metric.detail}</span>
+                    <span class="metric-detail"><RichText text={metric.detail} /></span>
                   </div>
                 ))}
               </div>
@@ -205,7 +206,7 @@ function codeSearchUrl(repoUrl: string, symbol: string): string {
                   <div class="tab-panel-body">
                     <div class="overview-grid">
                       <div class="overview-summary">
-                        <p class="overview-prose">{project.summary}</p>
+                        <p class="overview-prose"><RichText text={project.summary} /></p>
                         <div class="matrix-cell-foot">
                           <span class="matrix-stack-label">{labels.stack}</span>
                           <ul class="tag-cluster">
@@ -222,7 +223,7 @@ function codeSearchUrl(repoUrl: string, symbol: string): string {
                           {project.engineeringHighlights.map((item) => (
                             <li class="check-item">
                               <Check size={16} class="check-icon" aria-hidden="true" />
-                              <span>{item}</span>
+                              <span><RichText text={item} /></span>
                             </li>
                           ))}
                         </ul>
@@ -275,15 +276,15 @@ function codeSearchUrl(repoUrl: string, symbol: string): string {
                               <div class="arch-spec-grid">
                                 <div class="arch-spec-block">
                                   <span class="arch-spec-label">{labels.problemLabel}</span>
-                                  <p class="arch-spec-text">{subTab.problem}</p>
+                                  <p class="arch-spec-text"><RichText text={subTab.problem} /></p>
                                 </div>
                                 <div class="arch-spec-block">
                                   <span class="arch-spec-label">{labels.mechanismLabel}</span>
-                                  <p class="arch-spec-text">{subTab.mechanism}</p>
+                                  <p class="arch-spec-text"><RichText text={subTab.mechanism} /></p>
                                 </div>
                                 <div class="arch-spec-block">
                                   <span class="arch-spec-label">{labels.outcomeLabel}</span>
-                                  <p class="arch-spec-text">{subTab.outcome}</p>
+                                  <p class="arch-spec-text"><RichText text={subTab.outcome} /></p>
                                 </div>
                               </div>
 
@@ -388,7 +389,7 @@ function codeSearchUrl(repoUrl: string, symbol: string): string {
                                 <div class="media-card-body">
                                   <div>
                                     <h5 class="media-card-title">{item.title}</h5>
-                                    <p class="media-card-caption">{item.caption}</p>
+                                    <p class="media-card-caption"><RichText text={item.caption} /></p>
                                   </div>
                                   <div class="media-card-actions">
                                     <button
@@ -423,9 +424,16 @@ function codeSearchUrl(repoUrl: string, symbol: string): string {
                           {screenshots.map((item) => {
                             const asset = resolveProjectMedia(item.id);
                             if (!asset) return null;
+                            const isExtraScreenshot =
+                              project.id === 'instagram-client' &&
+                              !FEATURED_SCREENSHOT_IDS.has(item.id);
 
                             return (
-                              <article class="media-card">
+                              <article
+                                class={isExtraScreenshot ? 'media-card media-card--extra' : 'media-card'}
+                                hidden={isExtraScreenshot || undefined}
+                                data-extra-screenshot={isExtraScreenshot || undefined}
+                              >
                                 <button
                                   type="button"
                                   class="media-trigger"
@@ -457,13 +465,25 @@ function codeSearchUrl(repoUrl: string, symbol: string): string {
                                 <div class="media-card-body">
                                   <div>
                                     <h5 class="media-card-title">{item.title}</h5>
-                                    <p class="media-card-caption">{item.caption}</p>
+                                    <p class="media-card-caption"><RichText text={item.caption} /></p>
                                   </div>
                                 </div>
                               </article>
                             );
                           })}
                         </div>
+                        {hasExtraScreenshots && (
+                          <button
+                            type="button"
+                            class="btn btn--ghost media-expand-btn"
+                            data-media-expand
+                            data-show-all-label={labels.showAllMedia}
+                            data-show-fewer-label={labels.showFewerMedia}
+                            aria-expanded="false"
+                          >
+                            <span data-media-expand-text>{labels.showAllMedia}</span>
+                          </button>
+                        )}
                       </div>
                     )}
                   </div>
@@ -662,7 +682,28 @@ function codeSearchUrl(repoUrl: string, symbol: string): string {
       });
     });
 
-    // 3. Native <dialog> Lightbox
+    // 3. Expand/collapse the curated screenshot gallery (Flagship 01)
+    document.querySelectorAll('[data-media-expand]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var panel = btn.closest('[data-media-gallery]');
+        if (!panel) return;
+        var expanded = btn.getAttribute('aria-expanded') === 'true';
+        var next = !expanded;
+        panel.querySelectorAll('[data-extra-screenshot]').forEach(function (card) {
+          if (next) card.removeAttribute('hidden');
+          else card.setAttribute('hidden', '');
+        });
+        btn.setAttribute('aria-expanded', String(next));
+        var text = btn.querySelector('[data-media-expand-text]');
+        if (text) {
+          text.textContent = next
+            ? btn.getAttribute('data-show-fewer-label') || text.textContent
+            : btn.getAttribute('data-show-all-label') || text.textContent;
+        }
+      });
+    });
+
+    // 4. Native <dialog> Lightbox
     var dialog = document.getElementById('media-lightbox');
     var dialogImg = document.getElementById('lightbox-img');
     var dialogTitle = document.getElementById('lightbox-title');
@@ -692,9 +733,13 @@ function codeSearchUrl(repoUrl: string, symbol: string): string {
       trigger.addEventListener('click', function () {
         if (!dialog) return;
         var galleryName = trigger.getAttribute('data-gallery');
-        activeGalleryItems = Array.prototype.slice.call(
-          document.querySelectorAll('[data-lightbox-open][data-gallery="' + galleryName + '"]')
-        );
+        activeGalleryItems = Array.prototype.slice
+          .call(
+            document.querySelectorAll('[data-lightbox-open][data-gallery="' + galleryName + '"]')
+          )
+          .filter(function (el) {
+            return !el.closest('[hidden]');
+          });
         activeIndex = Math.max(0, activeGalleryItems.indexOf(trigger));
         renderLightboxItem();
         dialog.showModal();

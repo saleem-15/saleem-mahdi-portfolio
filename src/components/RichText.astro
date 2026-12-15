@@ -1,0 +1,11 @@
+---
+import { richHtml } from '../utils/rich-text';
+
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+---
+
+<Fragment set:html={richHtml(text)} />
