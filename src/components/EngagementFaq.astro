@@ -1,5 +1,4 @@
 ---
-import { ChevronDown } from '@lucide/astro';
 import type { FaqContent } from '../i18n/types';
 import RichText from './RichText.astro';
 
@@ -20,38 +19,23 @@ const { faq } = Astro.props;
       <p class="section-intro"><RichText text={faq.sectionIntro} /></p>
     </div>
 
-    <div class="engagement-faq-grid">
-      <div>
-        <h3 class="sub-heading">{faq.modelsHeading}</h3>
-        <div class="engagement-list">
-          {
-            faq.engagementModels.map((model) => (
-              <article class="engagement-card">
-                <h4 class="engagement-title">{model.title}</h4>
-                <span class="engagement-fit">{model.fit}</span>
-                <p class="engagement-details"><RichText text={model.details} /></p>
-              </article>
-            ))
-          }
-        </div>
-      </div>
-
-      <div>
-        <h3 class="sub-heading">{faq.faqHeading}</h3>
-        <div class="faq-list">
-          {
-            faq.items.map((item, idx) => (
-              <details class="faq-item" open={idx === 0}>
-                <summary class="faq-summary">
-                  <span>{item.question}</span>
-                  <ChevronDown size={18} class="faq-chevron" aria-hidden="true" />
-                </summary>
-                <p class="faq-answer"><RichText text={item.answer} /></p>
-              </details>
-            ))
-          }
-        </div>
-      </div>
+    <div class="engagement-grid">
+      {
+        faq.engagementModels.map((model) => (
+          <article class="engagement-card">
+            <span class="engagement-fit">{model.fit}</span>
+            <h3 class="engagement-title">{model.title}</h3>
+            <p class="engagement-details"><RichText text={model.details} /></p>
+          </article>
+        ))
+      }
     </div>
+
+    <div class="starter-offer-box">
+      <span class="starter-offer-label">{faq.starterOffer.label}</span>
+      <p class="starter-offer-text"><RichText text={faq.starterOffer.text} /></p>
+    </div>
+
+    <p class="engagement-honesty-note"><RichText text={faq.honestyNote} /></p>
   </div>
 </section>

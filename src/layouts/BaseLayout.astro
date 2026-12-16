@@ -31,10 +31,28 @@ const alternateLocale = meta.lang === 'ar' ? 'en_US' : 'ar_SA';
           if (document.documentElement.lang !== 'en') return;
           if (window.location.pathname !== '/') return;
           var savedLocale = localStorage.getItem('portfolio-locale');
-          var prefersArabic =
-            savedLocale === 'ar' ||
-            (!savedLocale && (navigator.language || '').toLowerCase().indexOf('ar') === 0);
-          if (prefersArabic) window.location.replace('/ar/' + window.location.hash);
+          var detected = null;
+          if (!savedLocale) {
+            var langs =
+              navigator.languages && navigator.languages.length
+                ? navigator.languages
+                : [navigator.language || ''];
+            for (var i = 0; i < langs.length; i++) {
+              var code = (langs[i] || '').toLowerCase();
+              if (code.indexOf('ar') === 0) {
+                detected = 'ar';
+                break;
+              }
+              if (code.indexOf('en') === 0) {
+                detected = 'en';
+                break;
+              }
+            }
+          }
+          var targetLocale = savedLocale || detected || 'en';
+          if (targetLocale === 'ar') {
+            window.location.replace('/ar/' + window.location.search + window.location.hash);
+          }
         } catch (e) {}
       })();
     </script>
@@ -73,7 +91,7 @@ const alternateLocale = meta.lang === 'ar' ? 'en_US' : 'ar_SA';
     <noscript>
       <style>
         [role='tabpanel'][hidden] { display: block !important; }
-        [data-lightbox-open], [data-gif-toggle] { display: none !important; }
+        [data-lightbox-open], [data-video-toggle] { display: none !important; }
       </style>
     </noscript>
   </head>

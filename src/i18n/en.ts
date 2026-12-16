@@ -6,10 +6,10 @@ export const en: PortfolioDictionary = {
     dir: 'ltr',
     title: 'Saleem Mahdi | Flutter Developer',
     description:
-      'Flutter developer since 2022. I build apps that stay stable on modest Android phones, work offline, and are easy to hand over. Arabic and English.',
+      'Flutter developer since 2022. I build apps that stay stable on 3 GB Android phones, work offline, and hand over cleanly. Arabic and English.',
     ogTitle: 'Saleem Mahdi | Flutter Developer',
     ogDescription:
-      'Flutter apps tested on real phones: stable video feeds on 3 GB RAM phones, a bilingual news app, tests and automated releases on GitHub.',
+      'Flutter apps tested on real phones: stable video feeds on 3 GB RAM phones, a bilingual news app, 11 test suites, and 3 GitHub Actions workflows.',
     localeName: 'English',
     alternateLocaleName: 'العربية',
     skipToContent: 'Skip to main content',
@@ -20,7 +20,7 @@ export const en: PortfolioDictionary = {
       { id: 'capabilities', label: 'Capabilities', href: '#capabilities' },
       { id: 'work', label: 'Case Studies', href: '#work' },
       { id: 'workflow', label: 'Workflow', href: '#workflow' },
-      { id: 'faq', label: 'Engagement', href: '#faq' },
+      { id: 'faq', label: 'Working Together', href: '#faq' },
       { id: 'contact', label: 'Contact', href: '#contact' },
     ],
     langToggle: {
@@ -37,35 +37,14 @@ export const en: PortfolioDictionary = {
     primaryCta: 'Start a conversation',
   },
   hero: {
-    eyebrow: 'Flutter developer',
-    name: 'Saleem Mahdi',
     role: 'Flutter Developer · Available for new work · Remote',
     headline: 'I build Flutter apps that hold up on real phones.',
     subheadline:
-      'I help agencies and MENA teams fix video feeds that crash on phones with 3 GB of RAM, add offline caching, and set up tests and releases for a clean handover. Building Flutter apps since 2022, I am now looking for my first agency or client work. I work in Arabic and English.',
+      'I help agencies and MENA teams fix video feeds that crash on 3 GB phones, add offline caching, and ship tested releases. Building Flutter since 2022, looking for my first agency or client work. Arabic and English.',
     primaryCta: 'See the apps',
     secondaryCta: 'Start a conversation',
-    credentials: [
-      { label: 'Focus', value: 'Flutter (Mobile)' },
-      { label: 'Experience', value: 'Building Flutter apps since 2022' },
-      { label: 'How I structure apps', value: 'BLoC / Cubit · GetIt · Clean Architecture · GetX' },
-      { label: 'Languages', value: 'Arabic (native) · English (fluent)' },
-    ],
-    proofChips: [
-      { label: 'No OOM crashes seen in my Samsung A12 (3 GB) test', href: '#instagram-client' },
-      { label: 'EN/AR runtime RTL switch in Nuntium', href: '#nuntium' },
-      { label: '11 test suites · 3 CI workflows in Nuntium', href: '#nuntium' },
-    ],
-    focusStackLabel: 'Tools I use every week, across the two projects below',
-    focusStackItems: [
-      'Dart 3 / Flutter',
-      'BLoC & Cubit',
-      'GetIt Scoped DI',
-      'Isar / Hive',
-      'Dio Interceptors',
-      'GitHub Actions CI/CD',
-      'Firebase Auth & Crashlytics',
-    ],
+    proofLine:
+      'Samsung A12 (3 GB): 100+ scrolls, no OOM crash · 11 test suites & 3 CI workflows · Native EN/AR RTL.',
     showcaseLabel: 'Recent work. Tap a phone to open the case study.',
     showcaseItems: [
       {
@@ -85,83 +64,55 @@ export const en: PortfolioDictionary = {
       },
     ],
   },
-  positioning: {
-    sectionEyebrow: 'Who I work with',
-    sectionTitle: 'Two ways I usually work with people',
-    sectionIntro:
-      'I am looking for my first agency or client work, with software agencies and small product teams in the Gulf and the wider MENA region. The projects below show the kind of work I am ready to do:',
-    audiences: [
+  metricsBand: {
+    ariaLabel: 'Key engineering facts',
+    items: [
       {
-        id: 'agencies',
-        tag: 'Agencies · contract work or extra hands',
-        title: 'Help shipping a client app, or untangling one that keeps breaking',
-        summary:
-          'I can join a sprint, take a module off your plate, or look into why an app crashes on cheaper Android phones. I keep changes small enough to review quickly, and I add tests around the parts I touch.',
-        outcomes: [
-          'Find and fix the memory crashes that show up on 3 GB phones, then show you the scroll test that proves it.',
-          'Add offline caching, secure token storage, and better network error handling to an existing app, in place, without stopping your roadmap for a rewrite.',
-          'Open pull requests that pass flutter analyze and tests in GitHub Actions before you even review them.',
-        ],
+        value: '3 GB',
+        label: 'test phone (Samsung A12): no OOM crash seen in 100+ scrolls',
       },
       {
-        id: 'mena-clients',
-        tag: 'Founders & teams · Gulf / MENA, remote',
-        title: 'An Arabic-and-English app, built and handed over properly',
-        summary:
-          'For a new app I build the Flutter side end to end: the screens, the connection to your backend or Firebase, Arabic RTL layout that actually mirrors, and a release build you can put in front of users. You get documented code the next developer can continue with.',
-        outcomes: [
-          'Arabic (RTL) and English (LTR) in one app, switchable at runtime. I test the layout in both directions.',
-          'Works on shaky connections: content shows from the local cache while fresh data loads behind it.',
-          'A handover I would want to receive: short decision notes, a clean dependency tree, and no surprise files.',
-        ],
+        value: 'Max 3',
+        label: 'live video players at any moment (Rule of 3)',
+      },
+      {
+        value: '11',
+        label: 'test suites in Nuntium (21 files under test/)',
+      },
+      {
+        value: '3',
+        label: 'GitHub Actions workflows: PR gate, dev, release',
       },
     ],
   },
   capabilities: {
     sectionEyebrow: 'What I can do for you',
-    sectionTitle: 'Four things I do, shown in the projects below',
-    sectionIntro:
-      'These come up in almost every project below. Use the link on each card to jump to the project proof.',
-    stackLabel: 'Tools in active use',
+    sectionTitle: 'Four things I do, each shown in a real project.',
+    sectionIntro: 'Jump from any capability straight to the project code and screens.',
     proofLinkLabel: 'See the project proof',
     pillars: [
       {
         id: 'architecture-state',
         code: '01',
-        title: 'Structuring an app so it stays easy to change',
+        title: 'Apps that stay easy to change',
         summary:
-          'I split apps into features with clear layers (data, domain, presentation) and use BLoC/Cubit for state. Errors come back as typed values, so a screen does not have to guess what went wrong.',
-        highlights: [
-          'Session-scoped GetIt containers (pushNewScope / popScope) for atomic logout cleanup',
-          'bloc_concurrency droppable() pagination and 300ms restartable search debouncing',
-          'Optimistic UI updates with snapshot rollback and cross-screen reactive streams',
-        ],
+          'Feature-first layers (data, domain, presentation), BLoC/Cubit state, and typed errors so a screen never has to guess what went wrong.',
         stackTags: ['flutter_bloc', 'bloc_concurrency', 'get_it', 'equatable'],
       },
       {
         id: 'performance-media',
         code: '02',
-        title: 'Video and images without the crashes',
+        title: 'Video and images without crashes',
         summary:
-          'Phones run out of memory when too many video players stay alive or images decode at full size. I cap both, dispose controllers the moment they leave the screen, and test on a 3 GB phone.',
-        highlights: [
-          'Ref-counted VideoService with strict Rule of 3 active controller windows',
-          'Nullable controller disposal with pending-pause guards against mid-init races',
-          'memCacheWidth / memCacheHeight decode budgets and separated disk cache managers',
-        ],
+          'Ref-counted players, a strict window of live controllers, and images decoded at display size. Tested on a 3 GB phone.',
         stackTags: ['video_player', 'cached_network_image', 'flutter_cache_manager', 'visibility_detector'],
       },
       {
         id: 'offline-security',
         code: '03',
-        title: 'Offline support and safe login storage',
+        title: 'Offline support, safe login storage',
         summary:
-          'Content saved on the phone shows instantly when the app opens, then refreshes in the background. Login tokens live in the device keychain, not in plaintext files.',
-        highlights: [
-          'Isar async* Stale-While-Revalidate (SWR) streams with flicker-free page patching',
-          'Hive-backed local bookmarks and clear network-state handling offline',
-          'OS keychain tokens (flutter_secure_storage) and compile-time envied XOR obfuscation',
-        ],
+          'Cached content shows instantly, then refreshes behind it. Tokens live in the device keychain, not plaintext.',
         stackTags: ['isar', 'hive', 'dio', 'flutter_secure_storage', 'envied'],
       },
       {
@@ -169,35 +120,34 @@ export const en: PortfolioDictionary = {
         code: '04',
         title: 'Tests and automated releases',
         summary:
-          'In Nuntium, every pull request runs analysis and tests before merging. GitHub Actions builds releases with obfuscation and uploads crash-report symbols, so anyone on the team can rebuild them.',
-        highlights: [
-          'Unit, repository, Dio adapter, and BLoC tests with mockito and bloc_test',
-          'PR validation gates running analyze and test without exposing release secrets',
-          'Obfuscated arm64 release APKs with automated Firebase Crashlytics symbol uploads',
-        ],
+          'Every pull request runs analysis and tests. Releases are obfuscated, with Crashlytics symbols uploaded.',
         stackTags: ['bloc_test', 'mockito', 'http_mock_adapter', 'GitHub Actions', 'Crashlytics'],
       },
     ],
   },
   caseStudies: {
     sectionEyebrow: 'Case studies',
-    sectionTitle: 'Two Flutter apps I built, explained plainly',
+    sectionTitle: 'Two Flutter apps, explained plainly.',
     sectionIntro:
-      'For each app: what was hard, what I did about it, and how I checked it worked. The source is on GitHub if you want to read the code yourself.',
+      'What broke, what I built, and what changed on real hardware. Full source is on GitHub.',
     labels: {
       role: 'Role',
-      scope: 'Project Scope',
-      stack: 'Stack used in this project',
-      viewRepo: 'View GitHub Repository',
+      scope: 'Scope',
+      stack: 'Stack used',
+      viewRepo: 'View GitHub Repo',
+      problemLabel: 'Problem',
+      whatIDidLabel: 'What I did',
+      resultLabel: 'Result',
+      screensHeading: 'Screens',
+      viewAllMediaLabel: 'Play demos & see all',
       overviewTab: 'Overview & Metrics',
       architectureTab: 'Architecture explained',
       mediaTab: 'Demos & Screenshots',
-      problemLabel: 'Problem',
       mechanismLabel: 'Implementation',
       outcomeLabel: 'Result',
       symbolsLabel: 'Key Symbols',
       highlightsHeading: 'Engineering details',
-      gifsHeading: 'Interactive Flow Demos (GIFs)',
+      videosHeading: 'Interactive Flow Demos (MP4)',
       screenshotsHeading: 'Screen Gallery',
       inspectMedia: 'Inspect full size',
       opensNewTab: '(opens in new tab)',
@@ -212,46 +162,58 @@ export const en: PortfolioDictionary = {
         id: 'instagram-client',
         badge: 'App 01 · Fixing crashes on low-end phones',
         title: 'Instagram-style social app',
-        subtitle: 'A feed-and-Reels app I built to stress-test keeping heavy media apps stable on cheap phones',
+        subtitle: 'A feed-and-Reels client built to stress-test heavy media on cheap Android phones.',
         role: 'Flutter client developer',
-        scopeNote:
-          'I built the Flutter app. Mohammed Al-Ajil, a backend developer I worked with, wrote the Laravel / MySQL / Sanctum API it talks to.',
+        scopeNote: 'I built the Flutter app; Mohammed Al-Ajil wrote the Laravel / MySQL / Sanctum API.',
         repoUrl: 'https://github.com/saleem-15/instagram-clone',
         secondaryRepoUrl: 'https://github.com/Mohammed-Alijl/instagram-API',
         secondaryRepoLabel: 'Backend by Mohammed Al-Ajil (Laravel)',
-        summary:
-          'I built this social feed and Reels app in Flutter, using the Laravel backend above. The first version crashed on phones with little RAM and showed a blank screen when opened offline. I fixed it piece by piece: video players that were never disposed, images decoding at full size, and no local cache. In my Samsung A12 test (3 GB RAM), it completed 100+ scrolls without an OOM crash, and the feed opens instantly from local storage.',
+        problem:
+          'Scrolling 50+ mixed-media posts and full-screen Reels exhausted video decoders and GPU memory, crashing a 3 GB Samsung A12 with Out of Memory errors and showing blank screens offline.',
+        whatIDid:
+          'Built a ref-counted VideoService with a strict [i-1, i, i+1] window of live players, nullable controllers with pending-pause guards, display-sized image decoding, OS keychain token storage, and an Isar stale-while-revalidate feed.',
+        result:
+          'No OOM crash seen across 100+ scrolls through the feed and Reels on the A12. The feed opens immediately from local cache, and the next Reel is pre-initialized.',
+        previewScreenIds: ['home', 'reel', 'story', 'explorer'],
+        ruleOfThreeDiagram: {
+          title: 'Rule of 3 · Reels & feed window',
+          slots: [
+            { label: 'i − 1', note: 'alive, paused', state: 'paused' },
+            { label: 'i · now playing', note: 'one decoder, in view', state: 'active' },
+            { label: 'i + 1', note: 'pre-initialized, ready', state: 'ready' },
+            { label: 'i + 2', note: 'disposed, memory freed', state: 'disposed' },
+          ],
+        },
         metrics: [
           {
             label: '3 GB RAM Stability',
             value: 'No OOM crashes seen',
-            detail: 'My test: 100+ scrolls through feed and Reels on a Samsung A12 (3 GB) after the MediaCodec fixes',
+            detail: '100+ scrolls on Samsung A12 (3 GB) after MediaCodec fixes',
           },
           {
             label: 'Active Decoders',
             value: 'Max 3 live',
-            detail: 'Strict [i-1, i, i+1] Rule of 3 controller window on Home & Reels',
+            detail: 'Strict [i-1, i, i+1] Rule of 3 controller window',
           },
           {
             label: 'Image Memory',
             value: 'Decode caps',
-            detail: 'Images decode at display size (memCacheWidth / memCacheHeight caps) instead of full resolution',
+            detail: 'memCacheWidth / memCacheHeight sized to display bounds',
           },
           {
             label: 'Pre-Caching',
             value: 'Next item ready',
-            detail: 'Next Reel pre-initialized (i+1), and the next video downloads in the background',
+            detail: 'Next Reel pre-initialized (i+1) while video downloads in background',
           },
         ],
         stack: [
-          'Flutter 3.x / Dart 3',
+          'Flutter 3 / Dart 3',
           'GetX 4.7',
           'Dio 5.9',
-          'Isar 3.1 (NoSQL)',
-          'flutter_secure_storage 10',
+          'Isar 3.1',
+          'flutter_secure_storage',
           'video_player',
           'cached_network_image',
-          'infinite_scroll_pagination 5.1',
           'Laravel Sanctum API',
         ],
         architectureTabs: [
@@ -260,11 +222,11 @@ export const en: PortfolioDictionary = {
             label: 'Video Memory & Rule of 3',
             headline: 'Fixing Android MediaCodec OOM crashes on 3 GB RAM phones',
             problem:
-              'Scrolling through 50+ mixed-media posts and full-screen Reels exhausted hardware MediaCodec decoder surfaces and GPU texture memory, causing Out of Memory crashes on my 3 GB Samsung A12 test phone.',
+              'Scrolling 50+ mixed-media posts and Reels exhausted hardware MediaCodec decoders and GPU texture memory on a 3 GB Samsung A12.',
             mechanism:
-              'I built a ref-counted VideoService backed by a custom cache manager (50 files, three-day expiry). Empty files are removed, and network failures fall back to fetching online. HomeController and ReelsController keep only the current player and its immediate neighbours alive, the [i-1, i, i+1] window. On disposal, MyVideoController sets its controller to null. A pending-pause guard and a 200 ms visibility debounce prevent playback during initialization.',
+              'VideoService tracks active players by ref-count over a 50-file, 3-day video cache. HomeController and ReelsController keep only [i-1, i, i+1] alive. MyVideoController sets its controller to null on disposal, with a pending-pause guard and 200 ms visibility debounce.',
             outcome:
-              'No OOM crash showed in my 100+ scroll test on the Samsung A12. The next Reel is pre-initialized, and switching tabs triggers cleanupAllVideos().',
+              'No OOM crash in 100+ scrolls on the A12. The next Reel pre-initializes ahead, and tab switches run cleanupAllVideos().',
             codeSymbols: [
               'VideoService',
               'MyVideoController',
@@ -278,11 +240,11 @@ export const en: PortfolioDictionary = {
             label: 'Isar SWR Stream',
             headline: 'Instant local feed startup, then a background refresh',
             problem:
-              'Direct API-only fetching left users staring at loading spinners on cold start or blank error screens on offline launches.',
+              'API-only fetching left users on loading spinners at cold start or blank error screens offline.',
             mechanism:
-              'fetchPostsService returns a Dart async* Stream<PaginatedResult<Post>>. For page 1, it yields the top 20 posts from FeedCacheService (Isar @collection schemas) immediately, then fetches fresh data over Dio, updates Isar inside writeTxn(), and emits a second result. HomeController resolves the PagingController future on the first emission and patches pages[0] in place via copyWith().',
+              'fetchPostsService returns an async* Stream<PaginatedResult<Post>>: page 1 yields the top 20 cached Isar posts immediately, fetches fresh data via Dio, writes inside writeTxn(), and patches pages[0] in place via copyWith().',
             outcome:
-              'The feed renders from local disk on launch, swaps in fresh API data without resetting scroll position or rebuilding the entire list, and falls back gracefully when offline.',
+              'The feed renders from disk on launch, swaps in fresh posts without resetting scroll position, and degrades cleanly offline.',
             codeSymbols: [
               'fetchPostsService',
               'FeedCacheService.cacheHomeFeed',
@@ -295,11 +257,11 @@ export const en: PortfolioDictionary = {
             label: 'Security & Error Boundary',
             headline: 'OS keychain auth and global zone crash containment',
             problem:
-              'Early prototype code stored auth tokens in plaintext SharedPreferences and left async errors unhandled.',
+              'Prototype code kept auth tokens in plaintext SharedPreferences and left async errors uncaught.',
             mechanism:
-              'StorageService moved Sanctum bearer tokens into FlutterSecureStorage (OS keychain) with an in-memory _cachedToken for synchronous Dio interceptor reads. main.dart wraps startup in runZonedGuarded, routes widget errors through FlutterError.onError and MyErrorWidget, and filters logs through environment-gated AppLogger.',
+              'StorageService moves Sanctum tokens to FlutterSecureStorage with an in-memory _cachedToken for synchronous Dio reads. Startup runs inside runZonedGuarded with FlutterError.onError routing to MyErrorWidget.',
             outcome:
-              'Tokens are stored in secure storage instead of plaintext preferences. API errors map to typed AppException / ApiResult<T> values, and unhandled async failures are caught before crashing.',
+              'Tokens never hit plaintext preferences, API errors map to typed AppException / ApiResult<T> values, and async failures are contained.',
             codeSymbols: [
               'StorageService.setUserToken',
               'ApiService',
@@ -310,45 +272,44 @@ export const en: PortfolioDictionary = {
           },
         ],
         engineeringHighlights: [
-          'I upgraded the networking, token storage, video cleanup, and offline cache one piece at a time. The screens already built kept working throughout.',
-          'Images and videos use separate caches (images: 200 files, 7 days; video: 50 files, 3 days), so scrolling photos does not evict a Reel that is about to play.',
-          'Like and save update instantly on screen, then roll back quietly if the server call fails.',
+          'Separated image cache (200 files, 7 days) and video cache (50 files, 3 days) so image scrolling never evicts the next Reel.',
+          'Optimistic like and save actions update immediately and roll back if the server request fails.',
         ],
         mediaCaptions: [
           {
             id: 'home-feed-demo',
-            kind: 'gif',
+            kind: 'video',
             title: 'Offline Launch & Isar SWR Feed',
-            caption: 'Launches without Wi-Fi, renders cached Isar posts immediately, and scrolls the feed cleanly.',
-            alt: 'Animated demo of offline app launch and cached Isar home feed scrolling',
+            caption: 'Launches without Wi-Fi, renders cached Isar posts immediately, and scrolls cleanly.',
+            alt: 'Video demo of offline app launch and cached Isar home feed scrolling',
           },
           {
             id: 'reels-demo',
-            kind: 'gif',
+            kind: 'video',
             title: 'Reels Pre-Initialized Playback',
-            caption: 'Vertical Reels swipe with warm i+1 pre-initialization and Rule of 3 controller disposal.',
-            alt: 'Animated demo of vertical Reels playback',
+            caption: 'Vertical Reels swipe with warm i+1 pre-initialization and Rule of 3 disposal.',
+            alt: 'Video demo of vertical Reels playback',
           },
           {
             id: 'stories-demo',
-            kind: 'gif',
+            kind: 'video',
             title: 'Stories Auto-Advance',
             caption: 'Story viewer with hold-to-pause and swipe navigation.',
-            alt: 'Animated demo of Stories viewer with pause and resume',
+            alt: 'Video demo of Stories viewer with pause and resume',
           },
           {
             id: 'quick-peek-demo',
-            kind: 'gif',
+            kind: 'video',
             title: 'Explorer Long-Press Quick Peek',
-            caption: 'Hold-to-preview gesture in the Explorer grid without leaving the scroll context.',
-            alt: 'Animated demo of Explorer long-press quick peek',
+            caption: 'Hold-to-preview gesture in Explorer without losing scroll position.',
+            alt: 'Video demo of Explorer long-press quick peek',
           },
           {
             id: 'offline-mode-demo',
-            kind: 'gif',
+            kind: 'video',
             title: 'Double-Tap to Like (Optimistic UI)',
-            caption: 'Animated heart overlay with immediate optimistic like state and rollback protection on failure.',
-            alt: 'Animated demo of double-tap to like interaction on a home feed post',
+            caption: 'Heart overlay with immediate optimistic like state and rollback on failure.',
+            alt: 'Video demo of double-tap to like interaction on a home feed post',
           },
           {
             id: 'home',
@@ -382,7 +343,7 @@ export const en: PortfolioDictionary = {
             id: 'explorer',
             kind: 'screenshot',
             title: 'Explorer Grid',
-            caption: 'Discovery grid constrained with memCacheWidth image decode budgets.',
+            caption: 'Discovery grid constrained with memCacheWidth decode budgets.',
             alt: 'Screenshot of the Explorer discovery grid',
           },
           {
@@ -425,34 +386,43 @@ export const en: PortfolioDictionary = {
       {
         id: 'nuntium',
         badge: 'App 02 · Built solo, Arabic + English',
-        title: 'Nuntium: a news reader app',
-        subtitle: 'A bilingual (Arabic/English) news app with bookmarks, tests, and automated releases',
-        role: 'Built it on my own: app, tests, and release setup',
-        scopeNote:
-          'Solo project in Flutter 3.38 / Dart 3.10. I kept notes on the testing and CI decisions in the repo (docs/TESTING_DECISIONS.md, docs/CI_DECISIONS.md).',
+        title: 'Nuntium: a bilingual news reader',
+        subtitle: 'Designed and built solo: app, 11 test suites, and 3 CI/CD workflows.',
+        role: 'Solo developer (app, tests, CI/CD)',
+        scopeNote: 'Flutter 3.38 / Dart 3.10. Decision notes live in docs/TESTING_DECISIONS.md and docs/CI_DECISIONS.md.',
         repoUrl: 'https://github.com/saleem-15/new_nuntium',
-        summary:
-          'A news reader I designed and built on my own to stress-test how a larger Flutter app is structured: features split into data, domain, and presentation layers, each user session cleaned up on logout, bookmarks that update instantly and stay in sync between screens, and three GitHub Actions workflows that check, distribute, and release the app. It switches between Arabic (RTL) and English (LTR) at runtime.',
+        problem:
+          'Global singletons leak the previous user state after logout, and rapid scrolling or typing fires duplicate pagination calls and out-of-order search results.',
+        whatIDid:
+          'Built Feature-First Clean Architecture with BLoC/Cubit, session-scoped GetIt containers disposed on logout, droppable() pagination, 300 ms restartable search, optimistic Hive bookmarks, and a runtime EN/AR (LTR/RTL) switch.',
+        result:
+          'Logout clears user state in one call. 11 test suites (21 files under test/) and 3 GitHub Actions workflows gate PRs and ship obfuscated builds with Crashlytics symbols.',
+        previewScreenIds: [
+          'nuntium-articles-poster',
+          'nuntium-bookmark-poster',
+          'nuntium-language-poster',
+          'nuntium-signin-poster',
+        ],
         metrics: [
           {
             label: 'Test Coverage',
             value: '11 test suites',
-            detail: '21 files under test/ (suites, mockito mocks, http_mock_adapter, fakes)',
+            detail: '21 files under test/ (suites, mockito, http_mock_adapter, fakes)',
           },
           {
             label: 'CI/CD Pipeline',
             value: '3 workflows',
-            detail: 'PR validation gate, dev Firebase Distribution, obfuscated prod release',
+            detail: 'PR gate, dev Firebase Distribution, obfuscated release APK',
           },
           {
             label: 'Session Isolation',
             value: 'Atomic popScope',
-            detail: 'User-specific BLoCs & repos disposed cleanly on logout via GetIt scopes',
+            detail: 'User-scoped BLoCs and repos disposed on logout via GetIt',
           },
           {
             label: 'Localization',
             value: 'EN + AR (LTR/RTL)',
-            detail: 'Runtime locale and layout direction switching via easy_localization',
+            detail: 'Runtime locale and layout mirroring via easy_localization',
           },
         ],
         stack: [
@@ -462,7 +432,7 @@ export const en: PortfolioDictionary = {
           'get_it 9.2 (Scopes)',
           'Hive 2.2',
           'Firebase Auth & Crashlytics',
-          'easy_localization 3.0',
+          'easy_localization',
           'envied 1.3',
           'bloc_test & mockito',
           'GitHub Actions',
@@ -471,13 +441,13 @@ export const en: PortfolioDictionary = {
           {
             id: 'clean-bloc-di',
             label: 'Scoped DI & BLoC Concurrency',
-            headline: 'No user state carries over after logout, and pagination and search stay predictable under rapid input',
+            headline: 'Clean logout teardown and predictable pagination and search',
             problem:
-              'Global singletons leak previous user state after logout, while rapid scrolling or typing fires duplicate pagination calls and out-of-order search responses.',
+              'Global singletons carry stale user state across logins, and fast scrolling or typing creates duplicate requests and race conditions.',
             mechanism:
-              'dependency_injection.dart separates app-level services (Firebase, ApiClient, AuthRepository, CrashReporter) from session dependencies inside GetIt.pushNewScope(scopeName: "user_session"). On sign-out, popScope() removes that scope. In HomeBloc, HomeNextPageRequested uses bloc_concurrency droppable() to ignore overlapping scroll triggers. HomeSearchSubmitted uses a custom 300 ms _debounceRestartable transformer.',
+              'dependency_injection.dart isolates user dependencies inside GetIt.pushNewScope(scopeName: "user_session") and disposes them via popScope() on sign-out. HomeBloc pairs droppable() pagination with a 300 ms _debounceRestartable search transformer.',
             outcome:
-              'Signing out clears user-scoped state in one call without resetting app-level services. Feed pagination and search stay predictable under rapid input.',
+              'Logout clears user state in one call without resetting app services, and feed requests stay ordered under rapid input.',
             codeSymbols: [
               'initSession',
               'resetSession',
@@ -489,13 +459,13 @@ export const en: PortfolioDictionary = {
           {
             id: 'optimistic-sync-auth',
             label: 'Optimistic Sync & Auth',
-            headline: 'Instant bookmark state across screens and auto-polled email verification',
+            headline: 'Instant cross-screen bookmarks and auto-polled email verification',
             problem:
-              'Waiting on storage writes before updating bookmark icons makes feeds feel sluggish, and toggling a bookmark inside Article Details can leave the Home feed out of sync.',
+              'Blocking UI on storage writes feels slow, and bookmark edits in Article Details can leave the feed out of sync.',
             mechanism:
-              'HomeBloc tracks _inFlightToggles to block double-taps, flips isSaved optimistically, and rolls back to the pre-toggle snapshot on failure. It subscribes to WatchBookmarksChangesUseCase so edits on ArticleDetailsView sync back to the feed. Bookmarks persist offline in Hive. Auth supports Google and email/password, with EmailVerificationCubit polling Firebase every 3 seconds via Timer.periodic.',
+              'HomeBloc tracks _inFlightToggles, toggles isSaved optimistically with snapshot rollback on failure, and listens to WatchBookmarksChangesUseCase over Hive. EmailVerificationCubit polls Firebase every 3 seconds via Timer.periodic.',
             outcome:
-              'Bookmark interactions respond on tap and stay in sync between screens. New users advance past email verification automatically, without a manual refresh.',
+              'Bookmarks respond on tap and sync across screens; verified accounts advance without manual refresh.',
             codeSymbols: [
               '_onBookmarkToggled',
               '_inFlightToggles',
@@ -507,13 +477,13 @@ export const en: PortfolioDictionary = {
           {
             id: 'testing-cicd',
             label: 'Tests, Security & 3-Stage CI/CD',
-            headline: 'Secrets encoded at build time, documented test decisions, and obfuscated APKs',
+            headline: 'Build-time obfuscated secrets and gated Android releases',
             problem:
-              'Bundling .env files as Flutter assets leaks API keys inside APKs, and running release workflows on PRs wastes CI minutes and risks secret exposure.',
+              'Bundled .env assets leak API keys inside APKs, and running release workflows on PRs wastes CI minutes and risks secrets.',
             mechanism:
-              'I replaced flutter_dotenv with envied (@EnviedField(obfuscate: true)) so secrets are XOR-obfuscated at compile time. GitHub Actions is split into three workflows. validate-pr.yml uses mock secrets, backs up and restores generated files around build_runner --force-jit, then runs flutter analyze and flutter test. release-dev.yml distributes to Firebase App Distribution. release-main.yml builds an obfuscated arm64 APK, uploads Crashlytics symbols, and creates a GitHub Release.',
+              'envied XOR-obfuscates keys at compile time. GitHub Actions splits into validate-pr.yml (mock secrets, build_runner --force-jit, analyze, test), release-dev.yml (Firebase App Distribution), and release-main.yml (obfuscated arm64 APK + Crashlytics symbols).',
             outcome:
-              '11 unit, data-source (http_mock_adapter), and BLoC test suites verify behavior before merge, with non-obvious fixes captured in docs/TESTING_DECISIONS.md and docs/CI_DECISIONS.md.',
+              '11 test suites verify unit, API mock, and BLoC behavior before merge, with tradeoffs logged in docs/TESTING_DECISIONS.md and docs/CI_DECISIONS.md.',
             codeSymbols: [
               'validate-pr.yml',
               'release-dev.yml',
@@ -524,38 +494,37 @@ export const en: PortfolioDictionary = {
           },
         ],
         engineeringHighlights: [
-          'I caught a real timing bug in BookmarksCubit (it emitted state before listeners were ready) and fixed it with scheduleMicrotask instead of weakening the test.',
-          'Crash reporting sits behind a small CrashReporter interface, so unit tests use a fake instead of Firebase.',
-          'I tested the Arabic/English switch on the feed, bookmarks, and login screens. The layout mirrors properly in both.',
+          'Fixed a real BookmarksCubit timing race with scheduleMicrotask instead of loosening the test.',
+          'Abstracted crash reporting behind CrashReporter so unit tests swap in FakeCrashReporter without Firebase.',
         ],
         mediaCaptions: [
           {
             id: 'articles-infinite-scrolling-demo',
-            kind: 'gif',
+            kind: 'video',
             title: 'Paginated Infinite Scrolling',
             caption: 'HomeBloc pagination uses droppable() so duplicate page requests are dropped.',
-            alt: 'Animated demo of infinite article scrolling in Nuntium',
+            alt: 'Video demo of infinite article scrolling in Nuntium',
           },
           {
             id: 'bookmark-article-demo',
-            kind: 'gif',
+            kind: 'video',
             title: 'Optimistic Bookmarks & Offline Sync',
-            caption: 'Instant bookmark toggle backed by Hive storage and reactive cross-screen stream sync.',
-            alt: 'Animated demo of optimistic article bookmarking in Nuntium',
+            caption: 'Instant bookmark toggle backed by Hive storage and cross-screen sync.',
+            alt: 'Video demo of optimistic article bookmarking in Nuntium',
           },
           {
             id: 'change-language-demo',
-            kind: 'gif',
+            kind: 'video',
             title: 'Runtime EN / AR (LTR / RTL) Switch',
-            caption: 'Instant language and layout direction switching, using easy_localization.',
-            alt: 'Animated demo of runtime LTR and RTL language switching in Nuntium',
+            caption: 'Instant language and layout direction switching via easy_localization.',
+            alt: 'Video demo of runtime LTR and RTL language switching in Nuntium',
           },
           {
             id: 'google-sign-in-demo',
-            kind: 'gif',
+            kind: 'video',
             title: 'Google Sign-In & Scoped Session Init',
             caption: 'Firebase Auth flow initializing the user_session GetIt scope upon login.',
-            alt: 'Animated demo of Google Sign-In flow in Nuntium',
+            alt: 'Video demo of Google Sign-In flow in Nuntium',
           },
         ],
       },
@@ -564,130 +533,93 @@ export const en: PortfolioDictionary = {
   workflow: {
     sectionEyebrow: 'My process',
     sectionTitle: 'How I work on a project',
-    sectionIntro:
-      'Three habits I follow on every project, in this order.',
+    sectionIntro: 'Three habits I follow in order.',
     principles: [
       {
         step: '01',
-        title: 'Plan for failure first',
+        title: 'Plan state and memory first',
         description:
-          'Before I write widgets, I decide how state lives and dies, what depends on what, how errors come back to the screen, and what the phone can actually afford in memory. Most bugs I meet later are design questions I skipped here.',
+          'Map state lifetimes, typed errors, and device RAM limits before writing widgets.',
       },
       {
         step: '02',
-        title: 'Fix in small steps',
+        title: 'Refactor in small steps',
         description:
-          'On an existing app I start with the riskiest part (usually token storage, network errors, or undisposed video controllers) and change one thing at a time. Working screens keep working while I do it.',
+          'Fix the riskiest layer first (tokens, errors, or video disposal) while working screens keep running.',
       },
       {
         step: '03',
-        title: 'Write decisions down, automate the checks',
+        title: 'Document decisions, automate checks',
         description:
-          'Tricky fixes and CI workarounds go into a short note in the repo. In Nuntium, analysis and tests run in GitHub Actions on every pull request, so the next person does not make the same mistake.',
+          'Log tricky fixes in repo notes and gate every PR with flutter analyze and tests.',
       },
     ],
     aiDelivery: {
       eyebrow: 'AI tools',
       title: 'How I use AI coding tools',
       summary:
-        'I use AI tools for boilerplate and test scaffolding, in Flutter and in web work outside it (this site included). The architecture decisions stay mine, and I review everything a tool generates before it goes in.',
+        'AI handles boilerplate and test scaffolding; architecture stays mine and every line is reviewed.',
       guardrails: [
         {
-          title: 'A written spec before any code is generated',
-          detail:
-            'The tool follows layer rules, naming conventions, and an edge-case checklist that I wrote.',
+          title: 'Written spec first',
+          detail: 'Tools follow layer boundaries and edge-case checklists I define.',
         },
         {
-          title: 'I check state and cleanup paths by hand',
-          detail:
-            'Every BLoC event, GetIt scope, stream subscription, and controller disposal the tool produces gets read before merging.',
+          title: 'Hand-checked cleanup paths',
+          detail: 'I inspect every BLoC event, GetIt scope, stream, and controller disposal.',
         },
         {
-          title: 'Nothing merges on trust',
-          detail:
-            'Changes still have to pass flutter analyze, the test suite, and a run on a real phone before they land.',
+          title: 'Verified on CI and phone',
+          detail: 'Changes pass flutter analyze, tests, and a real device run before merging.',
         },
       ],
     },
   },
   faq: {
-    sectionEyebrow: 'Engagement',
-    sectionTitle: 'Working with me',
-    sectionIntro:
-      'Price and timing depend on the app, so I will not quote figures here. These are the questions people ask first, answered straight.',
-    modelsHeading: 'Ways we can work together',
+    sectionEyebrow: 'Working together',
+    sectionTitle: 'Three ways we can work.',
+    sectionIntro: 'Clear scope for agencies, MENA founders, and remote product teams.',
+    modelsHeading: 'Ways to work',
     engagementModels: [
       {
         id: 'agency-reinforcement',
-        title: 'Contract work for agencies',
-        fit: 'For agencies with Flutter work in their backlog',
+        title: 'Extra hands on a client app',
+        fit: 'Agencies · contract work',
         details:
-          'I join your Git workflow, sprint board, and code reviews. Good fits: shipping features, stabilizing a shaky module, or setting up tests and CI where there were none.',
+          'Join your Git workflow and PR reviews: ship features, fix 3 GB phone crashes, or add tests and CI.',
       },
       {
         id: 'project-delivery',
-        title: 'Building your app end to end',
-        fit: 'For founders in the Gulf/MENA with a REST backend or Firebase',
+        title: 'Your app, built and handed over',
+        fit: 'Founders · Gulf / MENA, remote',
         details:
-          'I build the Flutter app from the first screen to a distributable build: Arabic/English included, crash reporting wired up, and a handover note for whoever maintains it next.',
+          'The Flutter client end to end: mirrored EN/AR layouts, offline cache, Crashlytics, and handover notes.',
       },
       {
         id: 'full-time-remote',
-        title: 'A longer-term remote role',
-        fit: 'For product teams hiring a dedicated Flutter developer',
+        title: 'A longer-term Flutter role',
+        fit: 'Product teams · remote',
         details:
-          'Ongoing responsibility for the Flutter app, including new features, test coverage, and Android releases. I have not shipped an iOS build yet, so I would flag iOS needs before agreeing a timeline.',
+          'Ongoing Flutter ownership: new features, test coverage, and Android releases.',
       },
     ],
-    faqHeading: 'Common Questions',
-    items: [
-      {
-        question: 'Can you work inside an existing GetX or legacy codebase, or only greenfield Clean Architecture?',
-        answer:
-          'Both. Nuntium started from scratch with Feature-First Clean Architecture, BLoC/Cubit, and GetIt scopes. The Instagram-style social app started as a rough prototype in GetX. I upgraded it in place (Isar offline caching, Dio interceptors, keychain token storage, and the video memory fixes) without breaking the screens that already worked.',
-      },
-      {
-        question: 'How do you handle Arabic RTL and English LTR in Flutter apps?',
-        answer:
-          'I plan for direction from the start. The app switches locale at runtime with easy_localization or GetX translations, spacing and alignment follow the layout direction, and phone numbers and code strings keep their own direction. I test both layouts before release. This site itself is a live example: open the Arabic version.',
-      },
-      {
-        question: 'How do you verify stability before handing off a build to QA or clients?',
-        answer:
-          'In Nuntium, every PR passes flutter analyze and unit/BLoC tests in GitHub Actions. Dev branches deploy to Firebase App Distribution for device testing, and release builds enable Dart obfuscation plus Crashlytics symbol uploads. I use the same gates on client work.',
-      },
-      {
-        question: 'Do you build backends too, or collaborate with backend teams?',
-        answer:
-          'My focus is the Flutter client for mobile. I regularly integrate against custom REST APIs, such as working alongside a Laravel Sanctum backend engineer, as well as Firebase Auth, Crashlytics, and App Distribution.',
-      },
-      {
-        question: 'How long will my app take?',
-        answer:
-          'Honestly, it depends on the screens and the backend. A focused app (a feed, a list, a login, settings in two languages) usually takes weeks. Share what you picture and I will propose milestones with dates, and warn you early if a date is at risk.',
-      },
-      {
-        question: 'Can I try your apps before we talk?',
-        answer:
-          'Yes. Scroll to Case Studies above: each app has screenshots and short demos you can play, with file sizes shown before you load them. The full source is on GitHub too. If you would like an installable build to test on your own phone, email me and I will send the latest tester build.',
-      },
-      {
-        question: 'Where do you work, and how do we stay in touch day to day?',
-        answer:
-          'I work remotely and reply in Arabic or English. Send me your timezone, your deadline, and how your team communicates (GitHub, Jira, Linear, Slack). I can fit into your tools, and I will tell you plainly whether I can make your timeline before we agree anything.',
-      },
-    ],
+    starterOffer: {
+      label: 'Start small',
+      text: 'Prefer to judge my code before a bigger commitment? Start with one fixed-scope task: fix a crash or memory issue, add offline caching to one screen, or set up PR analysis and tests.',
+    },
+    honestyNote:
+      'I have not shipped an iOS build yet, so I flag iOS needs before agreeing a timeline. No price quotes here: they depend on the app.',
   },
   contact: {
     sectionEyebrow: 'Contact',
-    sectionTitle: 'Tell me about your app',
+    sectionTitle: 'Tell me about your app.',
     sectionSubtitle:
       'A few lines will do: what the app is, where the code stands, and when you need it. I reply in English or Arabic.',
     email: 'saleemmahdi10@gmail.com',
     copyEmailLabel: 'Copy email',
     copiedLabel: 'Email copied',
     copyFailedLabel: 'Copy did not work here. My email is:',
-    emailActionLabel: 'Send email',
+    emailActionLabel: 'saleemmahdi10@gmail.com',
     opensNewTab: '(opens in new tab)',
     links: [
       {
@@ -702,15 +634,19 @@ export const en: PortfolioDictionary = {
         handle: 'github.com/saleem-15',
         url: 'https://github.com/saleem-15',
       },
+      {
+        id: 'whatsapp',
+        label: 'WhatsApp',
+        handle: '+972 56 724 4416',
+        url: 'https://wa.me/972567244416?text=Hi%20Saleem%2C%20I%20saw%20your%20Flutter%20portfolio.%20App%20idea%20or%20codebase%20status%3A%20',
+      },
     ],
-    responseNote:
-      'Email is the fastest way to reach me. If you are hiring for a role, a line or two about the team and the codebase helps me reply properly.',
+    responseNote: 'Hiring? Add a line about the team and the codebase.',
   },
   footer: {
     name: 'Saleem Mahdi',
-    role: 'Flutter Developer',
-    copyright: 'Saleem Mahdi. Project figures link to the repositories named above.',
+    role: 'Flutter Developer · Remote',
+    copyright: 'Saleem Mahdi. Project figures link to the repositories above.',
     backToTop: 'Back to top',
-    localeNote: 'Switch to العربية',
   },
 };

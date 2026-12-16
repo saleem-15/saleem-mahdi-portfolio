@@ -36,51 +36,31 @@ export interface NavContent {
   primaryCta: string;
 }
 
-export interface CredentialItem {
-  label: string;
-  value: string;
-}
-
 export interface HeroShowcaseItem {
   assetId: string;
   title: string;
   alt: string;
 }
 
-export interface HeroProofChip {
-  label: string;
-  href: string;
-}
-
 export interface HeroContent {
-  eyebrow: string;
-  name: string;
   role: string;
   headline: string;
   subheadline: string;
   primaryCta: string;
   secondaryCta: string;
-  credentials: CredentialItem[];
-  proofChips: HeroProofChip[];
-  focusStackLabel: string;
-  focusStackItems: string[];
+  proofLine: string;
   showcaseLabel: string;
   showcaseItems: HeroShowcaseItem[];
 }
 
-export interface AudienceCard {
-  id: 'agencies' | 'mena-clients';
-  tag: string;
-  title: string;
-  summary: string;
-  outcomes: string[];
+export interface MetricBandItem {
+  value: string;
+  label: string;
 }
 
-export interface PositioningContent {
-  sectionEyebrow: string;
-  sectionTitle: string;
-  sectionIntro: string;
-  audiences: AudienceCard[];
+export interface MetricsBandContent {
+  ariaLabel: string;
+  items: MetricBandItem[];
 }
 
 export interface CapabilityPillar {
@@ -88,7 +68,6 @@ export interface CapabilityPillar {
   code: string;
   title: string;
   summary: string;
-  highlights: string[];
   stackTags: string[];
 }
 
@@ -96,7 +75,6 @@ export interface CapabilitiesContent {
   sectionEyebrow: string;
   sectionTitle: string;
   sectionIntro: string;
-  stackLabel: string;
   proofLinkLabel: string;
   pillars: CapabilityPillar[];
 }
@@ -119,10 +97,21 @@ export interface CaseStudyArchitectureTab {
 
 export interface CaseStudyMediaCaption {
   id: string;
-  kind: 'gif' | 'screenshot';
+  kind: 'video' | 'screenshot';
   title: string;
   caption: string;
   alt: string;
+}
+
+export interface RuleOfThreeSlot {
+  label: string;
+  note: string;
+  state: 'paused' | 'active' | 'ready' | 'disposed';
+}
+
+export interface RuleOfThreeDiagram {
+  title: string;
+  slots: RuleOfThreeSlot[];
 }
 
 export interface CaseStudy {
@@ -135,7 +124,11 @@ export interface CaseStudy {
   repoUrl: string;
   secondaryRepoUrl?: string;
   secondaryRepoLabel?: string;
-  summary: string;
+  problem: string;
+  whatIDid: string;
+  result: string;
+  previewScreenIds: string[];
+  ruleOfThreeDiagram?: RuleOfThreeDiagram;
   metrics: CaseStudyMetric[];
   stack: string[];
   architectureTabs: CaseStudyArchitectureTab[];
@@ -148,15 +141,19 @@ export interface CaseStudiesLabels {
   scope: string;
   stack: string;
   viewRepo: string;
+  problemLabel: string;
+  whatIDidLabel: string;
+  resultLabel: string;
+  screensHeading: string;
+  viewAllMediaLabel: string;
   overviewTab: string;
   architectureTab: string;
   mediaTab: string;
-  problemLabel: string;
   mechanismLabel: string;
   outcomeLabel: string;
   symbolsLabel: string;
   highlightsHeading: string;
-  gifsHeading: string;
+  videosHeading: string;
   screenshotsHeading: string;
   inspectMedia: string;
   opensNewTab: string;
@@ -206,23 +203,21 @@ export interface EngagementModel {
   details: string;
 }
 
-export interface FaqItem {
-  question: string;
-  answer: string;
-}
-
 export interface FaqContent {
   sectionEyebrow: string;
   sectionTitle: string;
   sectionIntro: string;
   modelsHeading: string;
   engagementModels: EngagementModel[];
-  faqHeading: string;
-  items: FaqItem[];
+  starterOffer: {
+    label: string;
+    text: string;
+  };
+  honestyNote: string;
 }
 
 export interface ContactLink {
-  id: 'email' | 'linkedin' | 'github';
+  id: 'email' | 'linkedin' | 'github' | 'whatsapp';
   label: string;
   handle: string;
   url: string;
@@ -247,14 +242,13 @@ export interface FooterContent {
   role: string;
   copyright: string;
   backToTop: string;
-  localeNote: string;
 }
 
 export interface PortfolioDictionary {
   meta: MetaContent;
   nav: NavContent;
   hero: HeroContent;
-  positioning: PositioningContent;
+  metricsBand: MetricsBandContent;
   capabilities: CapabilitiesContent;
   caseStudies: FlagshipCaseStudiesContent;
   workflow: WorkflowContent;

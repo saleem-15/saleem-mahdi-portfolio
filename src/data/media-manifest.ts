@@ -1,4 +1,4 @@
-export type MediaKind = 'gif' | 'screenshot';
+export type MediaKind = 'video' | 'screenshot';
 export type ProjectId = 'instagram' | 'nuntium';
 
 export interface MediaAsset {
@@ -16,10 +16,10 @@ export interface MediaAsset {
 export const INSTAGRAM_DEMOS: readonly MediaAsset[] = [
   {
     id: 'home-feed-demo',
-    path: '/media/instagram/home-feed-demo.gif',
-    kind: 'gif',
+    path: '/media/instagram/home-feed-demo.mp4',
+    kind: 'video',
     project: 'instagram',
-    fileSizeKb: 3202,
+    fileSizeKb: 581,
     width: 480,
     height: 800,
     defaultAlt:
@@ -27,10 +27,10 @@ export const INSTAGRAM_DEMOS: readonly MediaAsset[] = [
   },
   {
     id: 'reels-demo',
-    path: '/media/instagram/reels-demo.gif',
-    kind: 'gif',
+    path: '/media/instagram/reels-demo.mp4',
+    kind: 'video',
     project: 'instagram',
-    fileSizeKb: 4602,
+    fileSizeKb: 730,
     width: 480,
     height: 800,
     defaultAlt:
@@ -38,10 +38,10 @@ export const INSTAGRAM_DEMOS: readonly MediaAsset[] = [
   },
   {
     id: 'stories-demo',
-    path: '/media/instagram/stories-demo.gif',
-    kind: 'gif',
+    path: '/media/instagram/stories-demo.mp4',
+    kind: 'video',
     project: 'instagram',
-    fileSizeKb: 4778,
+    fileSizeKb: 648,
     width: 480,
     height: 800,
     defaultAlt:
@@ -49,10 +49,10 @@ export const INSTAGRAM_DEMOS: readonly MediaAsset[] = [
   },
   {
     id: 'quick-peek-demo',
-    path: '/media/instagram/quick-peek-demo.gif',
-    kind: 'gif',
+    path: '/media/instagram/quick-peek-demo.mp4',
+    kind: 'video',
     project: 'instagram',
-    fileSizeKb: 1031,
+    fileSizeKb: 156,
     width: 480,
     height: 800,
     defaultAlt:
@@ -60,10 +60,10 @@ export const INSTAGRAM_DEMOS: readonly MediaAsset[] = [
   },
   {
     id: 'offline-mode-demo',
-    path: '/media/instagram/offline-mode-demo.gif',
-    kind: 'gif',
+    path: '/media/instagram/offline-mode-demo.mp4',
+    kind: 'video',
     project: 'instagram',
-    fileSizeKb: 480,
+    fileSizeKb: 75,
     width: 480,
     height: 800,
     defaultAlt:
@@ -188,10 +188,10 @@ export const INSTAGRAM_MEDIA: readonly MediaAsset[] = [
 export const NUNTIUM_DEMOS: readonly MediaAsset[] = [
   {
     id: 'articles-infinite-scrolling-demo',
-    path: '/media/nuntium/articles-infinite-scrolling-demo.gif',
-    kind: 'gif',
+    path: '/media/nuntium/articles-infinite-scrolling-demo.mp4',
+    kind: 'video',
     project: 'nuntium',
-    fileSizeKb: 4755,
+    fileSizeKb: 1325,
     width: 480,
     height: 800,
     defaultAlt:
@@ -199,10 +199,10 @@ export const NUNTIUM_DEMOS: readonly MediaAsset[] = [
   },
   {
     id: 'bookmark-article-demo',
-    path: '/media/nuntium/bookmark-article-demo.gif',
-    kind: 'gif',
+    path: '/media/nuntium/bookmark-article-demo.mp4',
+    kind: 'video',
     project: 'nuntium',
-    fileSizeKb: 976,
+    fileSizeKb: 314,
     width: 480,
     height: 800,
     defaultAlt:
@@ -210,10 +210,10 @@ export const NUNTIUM_DEMOS: readonly MediaAsset[] = [
   },
   {
     id: 'change-language-demo',
-    path: '/media/nuntium/change-language-demo.gif',
-    kind: 'gif',
+    path: '/media/nuntium/change-language-demo.mp4',
+    kind: 'video',
     project: 'nuntium',
-    fileSizeKb: 142,
+    fileSizeKb: 73,
     width: 480,
     height: 800,
     defaultAlt:
@@ -221,10 +221,10 @@ export const NUNTIUM_DEMOS: readonly MediaAsset[] = [
   },
   {
     id: 'google-sign-in-demo',
-    path: '/media/nuntium/google-sign-in-demo.gif',
-    kind: 'gif',
+    path: '/media/nuntium/google-sign-in-demo.mp4',
+    kind: 'video',
     project: 'nuntium',
-    fileSizeKb: 473,
+    fileSizeKb: 171,
     width: 480,
     height: 800,
     defaultAlt:
@@ -234,7 +234,7 @@ export const NUNTIUM_DEMOS: readonly MediaAsset[] = [
 
 export const NUNTIUM_MEDIA: readonly MediaAsset[] = [...NUNTIUM_DEMOS];
 
-/** First-frame posters extracted from the Nuntium GIFs (page ~35%), shown before playback. */
+/** First-frame posters extracted from the Nuntium demos, shown before playback. */
 export const NUNTIUM_POSTERS: readonly MediaAsset[] = [
   {
     id: 'nuntium-articles-poster',

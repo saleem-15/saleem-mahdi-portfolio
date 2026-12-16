@@ -1,0 +1,23 @@
+---
+import type { MetricsBandContent } from '../i18n/types';
+import RichText from './RichText.astro';
+
+interface Props {
+  metricsBand: MetricsBandContent;
+}
+
+const { metricsBand } = Astro.props;
+---
+
+<section class="metrics-band" aria-label={metricsBand.ariaLabel}>
+  <div class="container metrics-band-grid">
+    {
+      metricsBand.items.map((item) => (
+        <div class="metrics-band-item">
+          <div class="metrics-band-value tabular"><RichText text={item.value} /></div>
+          <p class="metrics-band-label"><RichText text={item.label} /></p>
+        </div>
+      ))
+    }
+  </div>
+</section>

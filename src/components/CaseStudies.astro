@@ -9,6 +9,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Check,
+  ArrowDownRight,
 } from '@lucide/astro';
 import type { FlagshipCaseStudiesContent, Locale } from '../i18n/types';
 import { MEDIA_BY_ID, type MediaAsset } from '../data/media-manifest';
@@ -22,7 +23,7 @@ interface Props {
 const { caseStudies, lang } = Astro.props;
 const { labels, projects } = caseStudies;
 
-const POSTER_BY_GIF_ID: Record<string, string> = {
+const POSTER_BY_VIDEO_ID: Record<string, string> = {
   'home-feed-demo': 'home',
   'reels-demo': 'reel',
   'stories-demo': 'story',
@@ -32,6 +33,13 @@ const POSTER_BY_GIF_ID: Record<string, string> = {
   'bookmark-article-demo': 'nuntium-bookmark-poster',
   'change-language-demo': 'nuntium-language-poster',
   'google-sign-in-demo': 'nuntium-signin-poster',
+};
+
+const DEMO_BY_POSTER_ID: Record<string, string> = {
+  'nuntium-articles-poster': 'articles-infinite-scrolling-demo',
+  'nuntium-bookmark-poster': 'bookmark-article-demo',
+  'nuntium-language-poster': 'change-language-demo',
+  'nuntium-signin-poster': 'google-sign-in-demo',
 };
 
 /** Curated gallery: show the strongest screens instead of dumping all ten. */
@@ -49,23 +57,13 @@ const uiStrings =
     ? {
         playDemo: 'تشغيل العرض',
         stopDemo: 'إيقاف العرض',
-        loadingDemo: 'جارٍ تحميل العرض…',
-        gifLabel: 'GIF',
-        screenLabel: 'لقطة شاشة',
-        mbUnit: 'MB',
+        loadingDemo: 'جارٍ تحميل الفيديو…',
       }
     : {
         playDemo: 'Play demo',
         stopDemo: 'Stop demo',
-        loadingDemo: 'Loading demo…',
-        gifLabel: 'GIF',
-        screenLabel: 'Screen',
-        mbUnit: 'MB',
+        loadingDemo: 'Loading video…',
       };
-
-function formatSizeMb(sizeKb: number): string {
-  return `${(sizeKb / 1024).toFixed(1)} ${uiStrings.mbUnit}`;
-}
 
 function resolveProjectMedia(captionId: string): MediaAsset | undefined {
   return MEDIA_BY_ID[captionId];
@@ -90,13 +88,13 @@ function codeSearchUrl(repoUrl: string, symbol: string): string {
     <div class="case-studies-stack">
       {
         projects.map((project) => {
-          const gifs = project.mediaCaptions.filter((m) => m.kind === 'gif');
+          const videos = project.mediaCaptions.filter((m) => m.kind === 'video');
           const screenshots = project.mediaCaptions.filter((m) => m.kind === 'screenshot');
-          // Flagship 01: 6 best screens by default, the rest behind a toggle.
+          const captionById = new Map(project.mediaCaptions.map((c) => [c.id, c]));
           const hasExtraScreenshots =
             project.id === 'instagram-client' &&
             screenshots.some((m) => !FEATURED_SCREENSHOT_IDS.has(m.id));
-          const allProjectMedia = [...gifs, ...screenshots];
+          const allProjectMedia = [...videos, ...screenshots];
 
           return (
             <article class="case-study" id={project.id}>
@@ -153,6 +151,93 @@ function codeSearchUrl(repoUrl: string, symbol: string): string {
                 ))}
               </div>
 
+              {/* Zero-click summary: Problem / What I did / Result + first 4 screens */}
+              <div class="case-study-visible">
+                <div class="case-study-narrative-grid">
+                  <div class="case-study-narrative-blocks">
+                    <div class="narrative-block">
+                      <h4 class="narrative-label">{labels.problemLabel}</h4>
+                      <p class="narrative-text"><RichText text={project.problem} /></p>
+                    </div>
+                    <div class="narrative-block">
+                      <h4 class="narrative-label">{labels.whatIDidLabel}</h4>
+                      <p class="narrative-text"><RichText text={project.whatIDid} /></p>
+                    </div>
+                    <div class="narrative-block narrative-block--result">
+                      <h4 class="narrative-label">{labels.resultLabel}</h4>
+                      <p class="narrative-text"><RichText text={project.result} /></p>
+                    </div>
+                  </div>
+
+                  {project.ruleOfThreeDiagram && (
+                    <aside class="rule-diagram" aria-label={project.ruleOfThreeDiagram.title}>
+                      <p class="rule-diagram-title">{project.ruleOfThreeDiagram.title}</p>
+                      <div class="rule-diagram-slots">
+                        {project.ruleOfThreeDiagram.slots.map((slot) => (
+                          <div class={`rule-slot rule-slot--${slot.state}`}>
+                            <span class="rule-slot-label">
+                              <bdi dir="ltr">{slot.label}</bdi>
+                            </span>
+                            <span class="rule-slot-note">{slot.note}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </aside>
+                  )}
+                </div>
+
+                <div class="screens-preview">
+                  <div class="screens-preview-head">
+                    <h4 class="narrative-label">{labels.screensHeading}</h4>
+                    <button
+                      type="button"
+                      class="screens-jump-btn"
+                      data-jump-media-tab={`${project.id}-tab-media`}
+                    >
+                      <span>{labels.viewAllMediaLabel} ({allProjectMedia.length})</span>
+                      <ArrowDownRight size={14} class="flip-rtl" aria-hidden="true" />
+                    </button>
+                  </div>
+
+                  <div class="screens-preview-row">
+                    {project.previewScreenIds.map((screenId) => {
+                      const asset = resolveProjectMedia(screenId);
+                      if (!asset) return null;
+                      const linkedDemoId = DEMO_BY_POSTER_ID[screenId];
+                      const targetId = linkedDemoId ?? screenId;
+                      const captionItem = captionById.get(targetId);
+                      const title = captionItem?.title ?? asset.defaultAlt;
+
+                      return (
+                        <figure class="screen-preview-item">
+                          <button
+                            type="button"
+                            class="screen-preview-trigger"
+                            data-lightbox-preview
+                            data-gallery={project.id}
+                            data-target-media-id={targetId}
+                            aria-label={`${labels.inspectMedia}: ${title}`}
+                          >
+                            <span class="screen-preview-frame">
+                              <img
+                                src={asset.thumbPath ?? asset.path}
+                                alt=""
+                                width={asset.thumbPath ? 480 : asset.width}
+                                height={asset.thumbPath ? 1067 : asset.height}
+                                loading="eager"
+                                decoding="async"
+                              />
+                            </span>
+                          </button>
+                          <figcaption class="screen-preview-caption">{title}</figcaption>
+                        </figure>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+
+              {/* Depth tabs preserved below for full engineering inspection */}
               <div class="tabs-shell" data-tabs-root>
                 <div class="tabs-bar" role="tablist" aria-label={project.title}>
                   <button
@@ -197,7 +282,7 @@ function codeSearchUrl(repoUrl: string, symbol: string): string {
                   </button>
                 </div>
 
-                {/* Panel 1: Overview & Metrics */}
+                {/* Panel 1: Stack & Engineering Notes */}
                 <div
                   role="tabpanel"
                   id={`${project.id}-panel-overview`}
@@ -206,15 +291,12 @@ function codeSearchUrl(repoUrl: string, symbol: string): string {
                   <div class="tab-panel-body">
                     <div class="overview-grid">
                       <div class="overview-summary">
-                        <p class="overview-prose"><RichText text={project.summary} /></p>
-                        <div class="matrix-cell-foot">
-                          <span class="matrix-stack-label">{labels.stack}</span>
-                          <ul class="tag-cluster">
-                            {project.stack.map((item) => (
-                              <li class="tech-tag">{item}</li>
-                            ))}
-                          </ul>
-                        </div>
+                        <span class="matrix-stack-label">{labels.stack}</span>
+                        <ul class="tag-cluster">
+                          {project.stack.map((item) => (
+                            <li class="tech-tag">{item}</li>
+                          ))}
+                        </ul>
                       </div>
 
                       <div class="highlights-box">
@@ -314,7 +396,7 @@ function codeSearchUrl(repoUrl: string, symbol: string): string {
                   </div>
                 </div>
 
-                {/* Panel 3: Demos & Screenshots */}
+                {/* Panel 3: On-Demand MP4 Demos & Screenshots */}
                 <div
                   role="tabpanel"
                   id={`${project.id}-panel-media`}
@@ -322,69 +404,68 @@ function codeSearchUrl(repoUrl: string, symbol: string): string {
                   hidden="until-found"
                 >
                   <div class="tab-panel-body" data-media-gallery={project.id}>
-                    {gifs.length > 0 && (
+                    {videos.length > 0 && (
                       <div class="media-section">
-                        <h4 class="media-group-title">{labels.gifsHeading}</h4>
+                        <h4 class="media-group-title">{labels.videosHeading}</h4>
                         <div class="media-grid">
-                          {gifs.map((item) => {
+                          {videos.map((item) => {
                             const asset = resolveProjectMedia(item.id);
                             if (!asset) return null;
-                            const posterId = POSTER_BY_GIF_ID[asset.id];
+                            const posterId = POSTER_BY_VIDEO_ID[asset.id];
                             const posterAsset = posterId ? MEDIA_BY_ID[posterId] : undefined;
-                            const sizeLabel = formatSizeMb(asset.fileSizeKb);
+                            const posterUrl = posterAsset?.thumbPath ?? posterAsset?.path ?? '';
 
                             return (
                               <article
                                 class="media-card"
-                                data-gif-card
-                                data-gif-src={asset.path}
-                                data-poster-src={posterAsset?.path ?? ''}
-                                data-gif-alt={item.alt}
-                                data-play-label={`${uiStrings.playDemo} (${sizeLabel})`}
+                                data-video-card
+                                data-video-src={asset.path}
+                                data-poster-src={posterUrl}
+                                data-video-alt={item.alt}
+                                data-play-label={uiStrings.playDemo}
                                 data-stop-label={uiStrings.stopDemo}
                                 data-loading-label={uiStrings.loadingDemo}
                               >
-                                <button
-                                  type="button"
-                                  class="media-trigger"
-                                  data-lightbox-open
-                                  data-gallery={project.id}
-                                  data-media-src={asset.path}
-                                  data-media-title={item.title}
-                                  data-media-caption={item.caption}
-                                  data-media-alt={item.alt}
-                                  aria-label={`${labels.inspectMedia}: ${item.title}, ${uiStrings.gifLabel}, ${sizeLabel}`}
-                                >
-                                  <div class="media-frame" data-gif-stage>
-                                    {posterAsset ? (
-                                      <img
-                                        src={posterAsset.thumbPath ?? posterAsset.path}
-                                        alt=""
-                                        width={posterAsset.width}
-                                        height={posterAsset.height}
-                                        loading="lazy"
-                                        decoding="async"
-                                      />
-                                    ) : (
-                                      <div class="media-gif-poster">
-                                        <span class="media-gif-play-badge" aria-hidden="true">
-                                          <Play size={20} class="flip-rtl" />
-                                        </span>
-                                        <span class="media-gif-poster-title">{item.title}</span>
-                                        <span class="media-gif-poster-meta">
-                                          {uiStrings.gifLabel} · {sizeLabel}
-                                        </span>
-                                      </div>
-                                    )}
-                                    <span class="media-kind-badge">
-                                      {uiStrings.gifLabel} · {sizeLabel}
-                                    </span>
-                                    <span class="media-inspect-pill" aria-hidden="true">
-                                      <Maximize2 size={12} />
-                                      <span>{labels.inspectMedia}</span>
-                                    </span>
-                                  </div>
-                                </button>
+                                <div class="media-stage-wrap">
+                                  <button
+                                    type="button"
+                                    class="media-trigger"
+                                    data-lightbox-open
+                                    data-gallery={project.id}
+                                    data-media-id={item.id}
+                                    data-media-kind="video"
+                                    data-media-src={asset.path}
+                                    data-media-poster={posterUrl}
+                                    data-media-title={item.title}
+                                    data-media-caption={item.caption}
+                                    data-media-alt={item.alt}
+                                    aria-label={`${labels.inspectMedia}: ${item.title}`}
+                                  >
+                                    <div class="media-frame" data-video-stage>
+                                      {posterAsset ? (
+                                        <img
+                                          src={posterUrl}
+                                          alt=""
+                                          width={posterAsset.thumbPath ? 480 : posterAsset.width}
+                                          height={posterAsset.thumbPath ? 1067 : posterAsset.height}
+                                          loading="lazy"
+                                          decoding="async"
+                                        />
+                                      ) : (
+                                        <div class="media-gif-poster">
+                                          <span class="media-gif-play-badge" aria-hidden="true">
+                                            <Play size={20} class="flip-rtl" />
+                                          </span>
+                                          <span class="media-gif-poster-title">{item.title}</span>
+                                        </div>
+                                      )}
+                                      <span class="media-inspect-pill" aria-hidden="true">
+                                        <Maximize2 size={12} />
+                                        <span>{labels.inspectMedia}</span>
+                                      </span>
+                                    </div>
+                                  </button>
+                                </div>
 
                                 <div class="media-card-body">
                                   <div>
@@ -395,17 +476,17 @@ function codeSearchUrl(repoUrl: string, symbol: string): string {
                                     <button
                                       type="button"
                                       class="media-action-btn media-action-btn--accent"
-                                      data-gif-toggle
+                                      data-video-toggle
                                       aria-pressed="false"
                                     >
-                                      <span data-gif-icon-play aria-hidden="true">
+                                      <span data-video-icon-play aria-hidden="true">
                                         <Play size={13} class="flip-rtl" />
                                       </span>
-                                      <span data-gif-icon-stop hidden aria-hidden="true">
+                                      <span data-video-icon-stop hidden aria-hidden="true">
                                         <Square size={13} />
                                       </span>
-                                      <span data-gif-btn-text>
-                                        {uiStrings.playDemo} ({sizeLabel})
+                                      <span data-video-btn-text>
+                                        {uiStrings.playDemo}
                                       </span>
                                     </button>
                                   </div>
@@ -439,11 +520,13 @@ function codeSearchUrl(repoUrl: string, symbol: string): string {
                                   class="media-trigger"
                                   data-lightbox-open
                                   data-gallery={project.id}
+                                  data-media-id={item.id}
+                                  data-media-kind="screenshot"
                                   data-media-src={asset.path}
                                   data-media-title={item.title}
                                   data-media-caption={item.caption}
                                   data-media-alt={item.alt}
-                                  aria-label={`${labels.inspectMedia}: ${item.title}, ${formatSizeMb(asset.fileSizeKb)}`}
+                                  aria-label={`${labels.inspectMedia}: ${item.title}`}
                                 >
                                   <div class="media-frame media-frame--tall">
                                     <img
@@ -454,7 +537,6 @@ function codeSearchUrl(repoUrl: string, symbol: string): string {
                                       loading="lazy"
                                       decoding="async"
                                     />
-                                    <span class="media-kind-badge">{uiStrings.screenLabel}</span>
                                     <span class="media-inspect-pill" aria-hidden="true">
                                       <Maximize2 size={12} />
                                       <span>{labels.inspectMedia}</span>
@@ -516,9 +598,7 @@ function codeSearchUrl(repoUrl: string, symbol: string): string {
         </button>
       </div>
 
-      <div class="lightbox-stage">
-        <img id="lightbox-img" alt="" hidden />
-      </div>
+      <div class="lightbox-stage" id="lightbox-stage"></div>
 
       <div class="lightbox-footer">
         <p id="lightbox-caption" class="lightbox-caption"></p>
@@ -614,31 +694,64 @@ function codeSearchUrl(repoUrl: string, symbol: string): string {
       });
     });
 
-    // 2. On-demand GIF Demo Playback (Zero initial GIF download)
-    document.querySelectorAll('[data-gif-card]').forEach(function (card) {
-      var toggleBtn = card.querySelector('[data-gif-toggle]');
-      var stage = card.querySelector('[data-gif-stage]');
-      if (!toggleBtn || !stage) return;
+    // Jump from visible Screens preview row to the Media tab
+    document.querySelectorAll('[data-jump-media-tab]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var tabId = btn.getAttribute('data-jump-media-tab');
+        var tab = tabId ? document.getElementById(tabId) : null;
+        if (!tab) return;
+        activateTab(tab, false);
+        tab.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
 
-      var originalMarkup = stage.innerHTML;
-      var gifSrc = card.getAttribute('data-gif-src') || '';
-      var gifAlt = card.getAttribute('data-gif-alt') || '';
+    // 2. On-demand MP4 Demo Playback (poster-first <video controls preload="none">, zero initial download)
+    document.querySelectorAll('[data-video-card]').forEach(function (card) {
+      var toggleBtn = card.querySelector('[data-video-toggle]');
+      var stageWrap = card.querySelector('.media-stage-wrap');
+      if (!toggleBtn || !stageWrap) return;
+
+      var originalMarkup = stageWrap.innerHTML;
+      var videoSrc = card.getAttribute('data-video-src') || '';
+      var posterSrc = card.getAttribute('data-poster-src') || '';
+      var videoAlt = card.getAttribute('data-video-alt') || '';
       var playLabel = card.getAttribute('data-play-label') || 'Play demo';
       var stopLabel = card.getAttribute('data-stop-label') || 'Stop demo';
-      var loadingLabel = card.getAttribute('data-loading-label') || 'Loading demo…';
-      var playIcon = toggleBtn.querySelector('[data-gif-icon-play]');
-      var stopIcon = toggleBtn.querySelector('[data-gif-icon-stop]');
-      var btnText = toggleBtn.querySelector('[data-gif-btn-text]');
+      var loadingLabel = card.getAttribute('data-loading-label') || 'Loading video…';
+      var playIcon = toggleBtn.querySelector('[data-video-icon-play]');
+      var stopIcon = toggleBtn.querySelector('[data-video-icon-stop]');
+      var btnText = toggleBtn.querySelector('[data-video-btn-text]');
+
+      function resetToPoster() {
+        var existingVideo = stageWrap.querySelector('video');
+        if (existingVideo) {
+          existingVideo.pause();
+          existingVideo.removeAttribute('src');
+          existingVideo.load();
+        }
+        stageWrap.innerHTML = originalMarkup;
+        stageWrap.removeAttribute('aria-busy');
+        toggleBtn.setAttribute('aria-pressed', 'false');
+        if (stopIcon) stopIcon.setAttribute('hidden', '');
+        if (playIcon) playIcon.removeAttribute('hidden');
+        if (btnText) btnText.textContent = playLabel;
+      }
 
       toggleBtn.addEventListener('click', function () {
         var isPlaying = toggleBtn.getAttribute('aria-pressed') === 'true';
         if (!isPlaying) {
-          var badge = stage.querySelector('.media-kind-badge');
-          var pill = stage.querySelector('.media-inspect-pill');
-          var img = document.createElement('img');
-          img.src = gifSrc;
-          img.alt = gifAlt;
-          img.decoding = 'async';
+          var frame = document.createElement('div');
+          frame.className = 'media-frame';
+
+          var video = document.createElement('video');
+          video.className = 'media-video';
+          video.controls = true;
+          video.preload = 'auto';
+          video.playsInline = true;
+          if (posterSrc) video.poster = posterSrc;
+          if (videoAlt) video.setAttribute('aria-label', videoAlt);
+          video.src = videoSrc;
+
           var loader = document.createElement('div');
           loader.className = 'media-gif-loading';
           loader.setAttribute('role', 'status');
@@ -649,35 +762,39 @@ function codeSearchUrl(repoUrl: string, symbol: string): string {
           loaderText.textContent = loadingLabel;
           loader.appendChild(spinner);
           loader.appendChild(loaderText);
-          stage.setAttribute('aria-busy', 'true');
-          img.addEventListener('load', function () {
+
+          stageWrap.setAttribute('aria-busy', 'true');
+
+          video.addEventListener('canplay', function () {
             loader.remove();
-            stage.removeAttribute('aria-busy');
+            stageWrap.removeAttribute('aria-busy');
           });
-          img.addEventListener('error', function () {
-            stage.innerHTML = originalMarkup;
-            stage.removeAttribute('aria-busy');
-            toggleBtn.setAttribute('aria-pressed', 'false');
-            if (stopIcon) stopIcon.setAttribute('hidden', '');
-            if (playIcon) playIcon.removeAttribute('hidden');
-            if (btnText) btnText.textContent = playLabel;
+          video.addEventListener('loadeddata', function () {
+            loader.remove();
+            stageWrap.removeAttribute('aria-busy');
           });
-          stage.innerHTML = '';
-          stage.appendChild(img);
-          stage.appendChild(loader);
-          if (badge) stage.appendChild(badge);
-          if (pill) stage.appendChild(pill);
+          video.addEventListener('error', function () {
+            resetToPoster();
+          });
+
+          frame.appendChild(video);
+          frame.appendChild(loader);
+          stageWrap.innerHTML = '';
+          stageWrap.appendChild(frame);
+
+          video.load();
+          video.play().catch(function () {
+            // Controls remain visible so the user can start playback directly.
+            loader.remove();
+            stageWrap.removeAttribute('aria-busy');
+          });
 
           toggleBtn.setAttribute('aria-pressed', 'true');
           if (playIcon) playIcon.setAttribute('hidden', '');
           if (stopIcon) stopIcon.removeAttribute('hidden');
           if (btnText) btnText.textContent = stopLabel;
         } else {
-          stage.innerHTML = originalMarkup;
-          toggleBtn.setAttribute('aria-pressed', 'false');
-          if (stopIcon) stopIcon.setAttribute('hidden', '');
-          if (playIcon) playIcon.removeAttribute('hidden');
-          if (btnText) btnText.textContent = playLabel;
+          resetToPoster();
         }
       });
     });
@@ -703,9 +820,9 @@ function codeSearchUrl(repoUrl: string, symbol: string): string {
       });
     });
 
-    // 4. Native <dialog> Lightbox
+    // 4. Native <dialog> Lightbox (supports both screenshots and MP4 demos)
     var dialog = document.getElementById('media-lightbox');
-    var dialogImg = document.getElementById('lightbox-img');
+    var lightboxStage = document.getElementById('lightbox-stage');
     var dialogTitle = document.getElementById('lightbox-title');
     var dialogCaption = document.getElementById('lightbox-caption');
     var dialogCounter = document.getElementById('lightbox-counter');
@@ -716,12 +833,47 @@ function codeSearchUrl(repoUrl: string, symbol: string): string {
     var activeGalleryItems = [];
     var activeIndex = 0;
 
+    function resetLightboxMedia() {
+      if (!lightboxStage) return;
+      var existingVideo = lightboxStage.querySelector('video');
+      if (existingVideo) {
+        existingVideo.pause();
+        existingVideo.removeAttribute('src');
+        existingVideo.removeAttribute('poster');
+        existingVideo.load();
+      }
+      lightboxStage.innerHTML = '';
+    }
+
     function renderLightboxItem() {
       var trigger = activeGalleryItems[activeIndex];
-      if (!trigger || !dialogImg || !dialogTitle || !dialogCaption || !dialogCounter) return;
-      dialogImg.src = trigger.getAttribute('data-media-src') || '';
-      dialogImg.alt = trigger.getAttribute('data-media-alt') || '';
-      dialogImg.removeAttribute('hidden');
+      if (!trigger || !lightboxStage || !dialogTitle || !dialogCaption || !dialogCounter) return;
+      var kind = trigger.getAttribute('data-media-kind') || 'screenshot';
+      var src = trigger.getAttribute('data-media-src') || '';
+      var alt = trigger.getAttribute('data-media-alt') || '';
+      var poster = trigger.getAttribute('data-media-poster') || '';
+
+      resetLightboxMedia();
+
+      if (kind === 'video') {
+        var video = document.createElement('video');
+        video.id = 'lightbox-video';
+        video.controls = true;
+        video.playsInline = true;
+        video.preload = 'none';
+        if (poster) video.poster = poster;
+        if (alt) video.setAttribute('aria-label', alt);
+        video.src = src;
+        lightboxStage.appendChild(video);
+        video.play().catch(function () {});
+      } else {
+        var img = document.createElement('img');
+        img.id = 'lightbox-img';
+        img.src = src;
+        img.alt = alt;
+        lightboxStage.appendChild(img);
+      }
+
       dialogTitle.textContent = trigger.getAttribute('data-media-title') || '';
       dialogCaption.textContent = trigger.getAttribute('data-media-caption') || '';
       var numFmt = new Intl.NumberFormat(document.documentElement.lang || 'en');
@@ -729,21 +881,47 @@ function codeSearchUrl(repoUrl: string, symbol: string): string {
         numFmt.format(activeIndex + 1) + ' / ' + numFmt.format(activeGalleryItems.length);
     }
 
-    document.querySelectorAll('[data-lightbox-open]').forEach(function (trigger) {
-      trigger.addEventListener('click', function () {
-        if (!dialog) return;
-        var galleryName = trigger.getAttribute('data-gallery');
-        activeGalleryItems = Array.prototype.slice
-          .call(
-            document.querySelectorAll('[data-lightbox-open][data-gallery="' + galleryName + '"]')
-          )
-          .filter(function (el) {
-            return !el.closest('[hidden]');
-          });
-        activeIndex = Math.max(0, activeGalleryItems.indexOf(trigger));
-        renderLightboxItem();
-        dialog.showModal();
-      });
+    function openGalleryAt(galleryName, preferredTriggerOrId) {
+      if (!dialog) return;
+      activeGalleryItems = Array.prototype.slice
+        .call(document.querySelectorAll('[data-lightbox-open][data-gallery="' + galleryName + '"]'))
+        .filter(function (el) {
+          // Include items inside the Media tab (even if the Media tab panel is hidden),
+          // but exclude collapsed extra screenshots.
+          return !el.closest('[data-extra-screenshot][hidden]');
+        });
+
+      var idx = -1;
+      if (typeof preferredTriggerOrId === 'string') {
+        idx = activeGalleryItems.findIndex(function (el) {
+          return el.getAttribute('data-media-id') === preferredTriggerOrId;
+        });
+      } else {
+        idx = activeGalleryItems.indexOf(preferredTriggerOrId);
+      }
+      activeIndex = Math.max(0, idx);
+      renderLightboxItem();
+      dialog.showModal();
+    }
+
+    // Use event delegation so dynamically restored poster buttons also open the lightbox cleanly
+    document.addEventListener('click', function (event) {
+      var target = event.target instanceof Element ? event.target : null;
+      if (!target) return;
+
+      var openTrigger = target.closest('[data-lightbox-open]');
+      if (openTrigger) {
+        openGalleryAt(openTrigger.getAttribute('data-gallery'), openTrigger);
+        return;
+      }
+
+      var previewTrigger = target.closest('[data-lightbox-preview]');
+      if (previewTrigger) {
+        openGalleryAt(
+          previewTrigger.getAttribute('data-gallery'),
+          previewTrigger.getAttribute('data-target-media-id') || ''
+        );
+      }
     });
 
     function stepLightbox(delta) {
@@ -762,10 +940,7 @@ function codeSearchUrl(repoUrl: string, symbol: string): string {
 
     if (dialog) {
       dialog.addEventListener('close', function () {
-        if (dialogImg) {
-          dialogImg.removeAttribute('src');
-          dialogImg.setAttribute('hidden', '');
-        }
+        resetLightboxMedia();
       });
 
       dialog.addEventListener('keydown', function (event) {

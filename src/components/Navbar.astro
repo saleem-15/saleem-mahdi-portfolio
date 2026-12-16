@@ -125,9 +125,9 @@ const targetLang = nav.langToggle.targetHref.includes('/ar') ? 'ar' : 'en';
             baseHref && baseHref.indexOf('/ar') !== -1 ? 'ar' : 'en'
           );
         } catch (e) {}
-        if (baseHref && window.location.hash) {
+        if (baseHref && (window.location.search || window.location.hash)) {
           event.preventDefault();
-          window.location.assign(baseHref + window.location.hash);
+          window.location.assign(baseHref + window.location.search + window.location.hash);
         }
       });
     });

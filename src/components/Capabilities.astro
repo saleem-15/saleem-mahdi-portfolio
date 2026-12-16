@@ -35,16 +35,6 @@ const PROOF_HREF_BY_PILLAR: Record<string, string> = {
               <span class="matrix-code tabular">[{pillar.code}]</span>
               <h3 class="matrix-title">{pillar.title}</h3>
               <p class="matrix-summary"><RichText text={pillar.summary} /></p>
-              <ul class="matrix-highlights">
-                {pillar.highlights.map((highlight) => (
-                  <li class="matrix-highlight">
-                    <span class="matrix-highlight-bullet" aria-hidden="true">
-                      /
-                    </span>
-                    <span><RichText text={highlight} /></span>
-                  </li>
-                ))}
-              </ul>
             </div>
 
             <div class="matrix-cell-foot">
@@ -52,12 +42,9 @@ const PROOF_HREF_BY_PILLAR: Record<string, string> = {
                 <span>{capabilities.proofLinkLabel}</span>
                 <ArrowUpRight size={15} class="flip-rtl" aria-hidden="true" />
               </a>
-              <span class="matrix-stack-label">{capabilities.stackLabel}</span>
-              <ul class="tag-cluster">
-                {pillar.stackTags.map((tag) => (
-                  <li class="tech-tag">{tag}</li>
-                ))}
-              </ul>
+              <p class="matrix-tools mono" dir="ltr">
+                {pillar.stackTags.join(' · ')}
+              </p>
             </div>
           </article>
         ))

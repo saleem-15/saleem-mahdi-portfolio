@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navbar from './Navbar.astro';
 import Hero from './Hero.astro';
-import Positioning from './Positioning.astro';
+import MetricsBand from './MetricsBand.astro';
 import Capabilities from './Capabilities.astro';
 import CaseStudies from './CaseStudies.astro';
 import Workflow from './Workflow.astro';
@@ -24,7 +24,7 @@ const canonicalPath = dict.meta.lang === 'ar' ? '/ar/' : '/';
 
   <main id="main-content" tabindex="-1">
     <Hero hero={dict.hero} />
-    <Positioning positioning={dict.positioning} />
+    <MetricsBand metricsBand={dict.metricsBand} />
     <Capabilities capabilities={dict.capabilities} />
     <CaseStudies caseStudies={dict.caseStudies} lang={dict.meta.lang} />
     <Workflow workflow={dict.workflow} />
@@ -32,5 +32,5 @@ const canonicalPath = dict.meta.lang === 'ar' ? '/ar/' : '/';
     <Contact contact={dict.contact} />
   </main>
 
-  <Footer footer={dict.footer} nav={dict.nav} contact={dict.contact} />
+  <Footer footer={dict.footer} contact={dict.contact} />
 </BaseLayout>

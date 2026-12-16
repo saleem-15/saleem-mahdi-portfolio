@@ -1,8 +1,8 @@
 # Portfolio Source of Truth — Saleem Mahdi
 
-Last updated: 2026-12-15 (v3 Warm Studio Editorial redesign merged with deep-review honesty fixes)
+Last updated: 2026-12-16 (v4.2 polish: flat Case Study blocks, streamlined Media & Contact, FAQ removed)
 Owner: Saleem Mahdi (سليم مهدي)
-Status: Active. v3 shipped: light-only warm editorial theme, honest since-2022 / first-client-work positioning, hero visual proof, curated media, BiDi-safe Arabic prose (pending Saleem review on Open Decisions in Section 7)
+Status: Active. v4.2 shipped: decluttered hero, dark #15181D metrics band, flat zero-click Problem/What I did/Result + clean 4-screen rows (no overlay chips or file-size labels), 3-column Working together + Start small offer (FAQ accordion removed), dark #15181D contact with email-as-primary-button + Copy email + LinkedIn/GitHub/WhatsApp order, and sticky-navbar-only locale toggle.
 
 ---
 
@@ -14,6 +14,7 @@ Status: Active. v3 shipped: light-only warm editorial theme, honest since-2022 /
 - **Background:** Building Flutter applications since 2022; looking for first agency/client work (no professional client experience claimed yet).
 - **Contact & Profiles:**
   - Email: `saleemmahdi10@gmail.com`
+  - WhatsApp: `+972567244416` (`https://wa.me/972567244416`)
   - LinkedIn: `https://www.linkedin.com/in/saleem-mahdi`
   - GitHub: `https://github.com/saleem-15`
 
@@ -68,13 +69,13 @@ Saleem is a Flutter developer building since 2022, now looking for his first age
   - Arabic headings & body (`:lang(ar)`): `IBM Plex Sans Arabic` (400 / 500 / 600 max, generous line-height)
   - Code / technical tags: `IBM Plex Mono` (400 / 500)
   - Removed: `Space Grotesk`, `Plus Jakarta Sans`, `JetBrains Mono` (and the interim v2 `Bricolage Grotesque` / `Public Sans`).
-- **Hero (Visual Proof First):** The right column is a Visual Proof Preview — 2–3 real screenshots from `public/media/hero/` framed on `#F1EFE9` — with a compact credential strip (experience since 2022, core stack, languages) beneath. Real Flutter UI must be visible within 3 seconds above the fold; the old text-heavy `hero-dossier` wall is retired.
-- **v3.1 de-templating (shipped):** Navbar brand is a plain text wordmark only (no `SM` box, no sublabel — name/role appear once, in the hero). The availability pill is gone; availability is folded into the hero role line (`Flutter Developer · Available for new work · Remote`). Contact rows carry real LinkedIn/GitHub glyphs from `simple-icons` pinned to `^13.21.0` (v14+ dropped LinkedIn; Lucide ships no brand icons), supplemented — never replaced — by label + handle text. The footer “Built with Astro” line is removed.
-- **Layout variety:** Sections no longer repeat identical 2-column bordered card boxes. Positioning is an editorial hairline list, Capabilities keeps an aligned matrix (`.matrix-cell` uses `grid-template-rows: 1fr auto` so footers line up), Workflow is an open numbered list with a plain AI aside, and Engagement/FAQ uses hairline rows. `sectionEyebrow` / `.section-tag` is rendered cleanly in every section header.
+- **Hero (Visual Proof First, Decluttered v4):** Single eyebrow role line (`Flutter Developer · Available for new work · Remote`), dominant Newsreader `h1` (`I build Flutter apps that hold up on real phones.`), concise subheadline, 2 CTAs, and ONE short proof line underneath. The right column displays only the 3 real phone screenshots (`public/media/hero/`) framed on `#F1EFE9` with a 1-line label (the 4 credential rows and 7-tag stack wall were removed from the hero because that detail lives in Capabilities and Case Studies).
+- **Dark Metrics Band & Dark Contact Finale (v4.2):** Full-bleed `#15181D` metrics band directly after the hero (`3 GB`, `Max 3`, `11`, `3`) and a `#15181D` contact finale panel at the end of the page, using AA-verified `#F3F1EB` primary and `#B9BEC7` secondary text (≈ 9.5:1 contrast on `#15181D`). Contact shows the email address once as the primary `mailto:` button (`saleemmahdi10@gmail.com`) alongside a `Copy email` fallback button for webmail users, plus secondary rows ordered `LinkedIn` -> `GitHub` -> `WhatsApp` (`+972 56 724 4416`) with real `simple-icons@^13.21.0` glyphs. The footer omits the duplicate language toggle because the sticky navbar keeps `AR`/`EN` accessible everywhere.
+- **v3.1 / v4.2 de-templating & distillation:** Navbar brand is a plain text wordmark only (no `SM` box, no sublabel — name/role appear once). Availability is folded into the hero role line. Positioning's agency/founder framing is folded once into Engagement ("Working together") as a clean 3-column grid + `Start small` entry offer + iOS/pricing honesty note (the redundant FAQ accordion was removed). Capability cards show one plain sentence, a proof link, and a tool line.
+- **Case Studies (Zero-Click Summary + Depth Tabs):** Each case study displays header, 4-cell metrics strip, flat open **Problem / What I did / Result** blocks (no nested card containers), and a horizontal row of the first 4 screens with zero clicks. Case Study 01 also includes a compact Rule of 3 window diagram (`[i-1, i, i+1]` + `i+2 disposed`). The "Overview & Metrics / Architecture explained / Demos & Screenshots" tabs remain below for full engineering depth, with Tab 1 rendering Stack + open Engineering details (no nested box) and Media cards keeping clean `Play demo` buttons without file-size labels or corner status chips.
 - **LTR / RTL Parity:** Full CSS logical properties so `/ar` renders as a native RTL layout. Inline Latin identifiers inside Arabic prose (`droppable()`, `[i-1, i, i+1]`, `_debounceRestartable`, `async*`) are wrapped at render time in `<bdi dir="ltr">` by `src/utils/rich-text.ts` via the `RichText` component, so they never invert. Directional icons (`ArrowUpRight`, lightbox chevrons) flip correctly under `[dir="rtl"]`.
 - **Mobile ergonomics (390×844):** `.icon-btn` and `.media-action-btn` minimum touch targets `>= 44px`; `.tablist` bars get a scroll-fade cue when overflowing; `linkedin.com/in/saleem-mahdi` never wraps mid-handle (nowrap, isolated LTR).
-- **Media curation:** Flagship 01 shows its 6 best screenshots by default with a toggle to expand to all 10 screenshots (15 media items total incl. 5 GIFs). Nuntium's 4 GIFs have static first-frame posters in `public/media/nuntium/posters/`, mapped in `POSTER_BY_GIF_ID` (CaseStudies.astro) and `NUNTIUM_POSTERS` (`media-manifest.ts`). `.metrics-strip` is 2×2 on small screens, 4×1 on desktop — never an orphan tile.
-- **Contact:** One email presentation only — primary mailto CTA + copy button + the address shown once as text — plus LinkedIn/GitHub rows with real brand glyphs. No price, personal timezone, start date, or response-time promise is published until Saleem supplies those facts.
+- **Media curation & On-Demand MP4s (v4):** All 9 demo GIFs are converted to H.264 MP4s (`public/media/instagram/*.mp4` and `public/media/nuntium/*.mp4`), loaded strictly on demand behind static poster frames and an explicit `Play demo (X.X MB)` button (`<video controls preload="none">`), with stop/pause, loading state, error rollback, and `<video>` support in the lightbox. Nuntium's 4 demos keep their static first-frame posters in `public/media/nuntium/posters/`. Flagship 01 shows its 6 best screenshots in the Media tab by default with a toggle for all 10. `.metrics-strip` is 2×2 on small screens, 4×1 on desktop — never an orphan tile.
 
 ---
 
@@ -104,11 +105,11 @@ Saleem is a Flutter developer building since 2022, now looking for his first age
 
 | Project | Repo Source File | Canonical Media ID (`i18n` & Manifest) | Kind |
 | :--- | :--- | :--- | :--- |
-| Instagram | `docs/videos/home_feed_demo.gif` | `home-feed-demo` | `gif` |
-| Instagram | `docs/videos/reels_demo.gif` | `reels-demo` | `gif` |
-| Instagram | `docs/videos/stories_demo.gif` | `stories-demo` | `gif` |
-| Instagram | `docs/videos/quick_peek_demo.gif` | `quick-peek-demo` | `gif` |
-| Instagram | `docs/videos/offline_mode_demo.gif` | `offline-mode-demo` | `gif` |
+| Instagram | `docs/videos/home_feed_demo.gif` (transcoded to MP4) | `home-feed-demo` | `video` |
+| Instagram | `docs/videos/reels_demo.gif` (transcoded to MP4) | `reels-demo` | `video` |
+| Instagram | `docs/videos/stories_demo.gif` (transcoded to MP4) | `stories-demo` | `video` |
+| Instagram | `docs/videos/quick_peek_demo.gif` (transcoded to MP4) | `quick-peek-demo` | `video` |
+| Instagram | `docs/videos/offline_mode_demo.gif` (transcoded to MP4) | `offline-mode-demo` | `video` |
 | Instagram | `docs/screenshots/home.jpg` | `home` | `screenshot` |
 | Instagram | `docs/screenshots/post on home feed.jpg` | `post-on-home-feed` | `screenshot` |
 | Instagram | `docs/screenshots/reel.jpg` | `reel` | `screenshot` |
@@ -119,10 +120,10 @@ Saleem is a Flutter developer building since 2022, now looking for his first age
 | Instagram | `docs/screenshots/followers.jpg` | `followers` | `screenshot` |
 | Instagram | `docs/screenshots/edit profile.jpg` | `edit-profile` | `screenshot` |
 | Instagram | `docs/screenshots/Quick Peek.jpg` | `quick-peek` | `screenshot` |
-| Nuntium | `docs/media/articles_infinite_scrolling_demo.gif` | `articles-infinite-scrolling-demo` | `gif` |
-| Nuntium | `docs/media/bookmark_article_demo.gif` | `bookmark-article-demo` | `gif` |
-| Nuntium | `docs/media/change_language_demo.gif` | `change-language-demo` | `gif` |
-| Nuntium | `docs/media/google_sign_in_demo.gif` | `google-sign-in-demo` | `gif` |
+| Nuntium | `docs/media/articles_infinite_scrolling_demo.gif` (transcoded to MP4) | `articles-infinite-scrolling-demo` | `video` |
+| Nuntium | `docs/media/bookmark_article_demo.gif` (transcoded to MP4) | `bookmark-article-demo` | `video` |
+| Nuntium | `docs/media/change_language_demo.gif` (transcoded to MP4) | `change-language-demo` | `video` |
+| Nuntium | `docs/media/google_sign_in_demo.gif` (transcoded to MP4) | `google-sign-in-demo` | `video` |
 
 > **QA Note on Instagram GIFs (Verified):** In `instagram-clone/README.md`, the table headings placed "Offline Mode" above `home_feed_demo.gif` and "Double-Tap to Like" above `offline_mode_demo.gif`. Frame-level verification confirmed `home_feed_demo.gif` (113 frames) shows an offline launch from Android home screen loading and scrolling the Isar-cached feed, while `offline_mode_demo.gif` (30 frames) shows the double-tap-to-like heart animation on a feed post. Both `en.ts` and `ar.ts` captions are aligned with the actual GIF frames while preserving the canonical kebab-case IDs.
 
@@ -167,8 +168,8 @@ Saleem is a Flutter developer building since 2022, now looking for his first age
 | `OD-04` | Headshot Photo | Plain text wordmark only (no monogram, no headshot) | Provide high-res portrait (`public/media/avatar.jpg`) or keep wordmark | Pending review |
 | `OD-05` | GIF Caption Verification | Frame-verified captions for `home-feed-demo` (offline launch + SWR feed) and `offline-mode-demo` (double-tap to like) | Canonical IDs kept synced with `media-manifest.ts`; optional file rename post-v1 | Verified & aligned |
 | `OD-06` | Resume / CV Link | Omitted (not fabricated) | Add `public/resume.pdf` (EN and optional AR) and wire CTA | Decided 2026-12-15: omitted for now; add only when a real file exists |
-| `OD-07` | Contact Mechanism | Visible email text + copy-email button + `mailto:` + LinkedIn/GitHub brand rows | Keep zero-backend static contact, or add static form endpoint (Formspree/Web3Forms) | Decided 2026-12-15: keep zero-backend static contact with visible address |
-| `OD-08` | Custom Domain & Canonical URL | No `site` key in Astro config yet; canonical/hreflang fall back to relative paths | Set final production domain as `site:` for absolute `og:url`, `hreflang` canonicals, sitemap, and `og:image` | Pending deploy: domain still needed from Saleem; do not invent one |
+| `OD-07` | Contact Mechanism | Visible email text + copy-email button + `mailto:` + LinkedIn/GitHub/WhatsApp brand rows | Keep zero-backend static contact with visible address + pre-filled `wa.me` row | Decided 2026-12-16: added WhatsApp (`+972 56 724 4416`) as secondary contact row alongside LinkedIn and GitHub |
+| `OD-08` | Custom Domain & Canonical URL | `site: 'https://saleem-mahdi-portfolio.pages.dev'` set in `astro.config.mjs` | Update to custom domain if/when one is connected | Set to Cloudflare Pages origin (2026-12-16) |
 
 ---
 
